@@ -879,6 +879,15 @@ public class MainActivity extends Activity {
                 JSONArray todayTasks = new JSONArray();
                 AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
 
+                // Bersihkan seluruh alarm lama untuk semua agenda sebelum menjadwalkan ulang
+                for (int c = 0; c < tasks.length(); c++) {
+                    try {
+                        JSONObject ct = tasks.getJSONObject(c);
+                        String cId = ct.optString("id", "");
+                        cancelTaskAlarms(context, am, cId);
+                    } catch (Exception ignored) {}
+                }
+
                 int scheduled = 0;
                 for (int i = 0; i < tasks.length(); i++) {
                     try {
@@ -1006,48 +1015,66 @@ public class MainActivity extends Activity {
                         targetCal.set(Calendar.MILLISECOND, 0);
                         long triggerTimeStart = targetCal.getTimeInMillis();
 
-                        // Warning X minutes before
-                        if (ringBeforeMinutes > 0) {
+                        // 1. Warning X minutes before
+                        Intent beforeIntent = new Intent(context, AlarmReceiver.class);
+                        int reqCodeBefore = (taskId + "_before").hashCode() & 0x7fffffff;
+                        PendingIntent piBefore = PendingIntent.getBroadcast(
+                                context, reqCodeBefore, beforeIntent,
+                                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
+                        );
+                        if (ringBeforeMinutes > 0 && triggerTimeStart > System.currentTimeMillis()) {
                             long triggerBefore = triggerTimeStart - (ringBeforeMinutes * 60 * 1000L);
                             if (triggerBefore > System.currentTimeMillis()) {
-                                Intent intent = new Intent(context, AlarmReceiver.class);
-                                intent.putExtra(AlarmSoundService.EXTRA_TITLE, "⏰ Peringatan (" + ringBeforeMinutes + " Mnt): " + taskTitle);
-                                intent.putExtra(AlarmSoundService.EXTRA_TIME, timeStart + " - " + timeEnd);
-                                intent.putExtra(AlarmSoundService.EXTRA_TASK_ID, taskId + "_before");
-
-                                int reqCode = (taskId + "_before").hashCode() & 0x7fffffff;
-                                PendingIntent pi = PendingIntent.getBroadcast(
-                                        context, reqCode, intent,
-                                        PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
-                                );
-                                setExactAlarm(am, triggerBefore, pi);
+                                beforeIntent.putExtra(AlarmSoundService.EXTRA_TITLE, "Peringatan (" + ringBeforeMinutes + " Mnt): " + taskTitle);
+                                beforeIntent.putExtra(AlarmSoundService.EXTRA_TIME, timeStart + " - " + timeEnd);
+                                beforeIntent.putExtra(AlarmSoundService.EXTRA_TASK_ID, taskId + "_before");
+                                setExactAlarm(am, triggerBefore, piBefore);
                                 scheduled++;
                             }
+                        } else {
+                            if (am != null) am.cancel(piBefore);
                         }
 
-                        // Exact Alarm at Start: HANYA pasang alarm jika ini adalah alarm bangun tidur (ringOnWakeup),
+                        // 2. Exact Alarm at Start: HANYA pasang alarm jika ini adalah alarm bangun tidur (ringOnWakeup),
                         // atau jika ringOnStart diaktifkan secara manual oleh pengguna
                         boolean isWakeup = AlarmReceiver.isWakeupAlarm(taskId, taskTitle, timeStart);
                         boolean shouldTriggerStart = isWakeup ? ringOnWakeup : ringOnStart;
 
-                        if (shouldTriggerStart && triggerTimeStart > System.currentTimeMillis()) {
-                            Intent intent = new Intent(context, AlarmReceiver.class);
-                            String alertTitle = isWakeup ? ("Alarm Bangun Tidur: " + taskTitle) : ("Agenda Dimulai: " + taskTitle);
-                            intent.putExtra(AlarmSoundService.EXTRA_TITLE, alertTitle);
-                            intent.putExtra(AlarmSoundService.EXTRA_TIME, timeStart + " - " + timeEnd);
-                            intent.putExtra(AlarmSoundService.EXTRA_TASK_ID, taskId + (isWakeup ? "_wakeup" : "_start"));
-                            intent.putExtra(AlarmSoundService.EXTRA_IS_WAKEUP, isWakeup);
+                        Intent startIntent = new Intent(context, AlarmReceiver.class);
+                        int reqCodeStart = (taskId + (isWakeup ? "_wakeup" : "_start")).hashCode() & 0x7fffffff;
+                        PendingIntent piStart = PendingIntent.getBroadcast(
+                                context, reqCodeStart, startIntent,
+                                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
+                        );
 
-                            int reqCode = (taskId + (isWakeup ? "_wakeup" : "_start")).hashCode() & 0x7fffffff;
-                            PendingIntent pi = PendingIntent.getBroadcast(
-                                    context, reqCode, intent,
-                                    PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
-                            );
-                            setExactAlarm(am, triggerTimeStart, pi);
+                        // Selalu batalkan varian lama _start agar tidak ada alarm agenda biasa tertinggal di sistem
+                        int reqCodeLegacyStart = (taskId + "_start").hashCode() & 0x7fffffff;
+                        PendingIntent piLegacyStart = PendingIntent.getBroadcast(
+                                context, reqCodeLegacyStart, startIntent,
+                                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
+                        );
+                        if (am != null) am.cancel(piLegacyStart);
+
+                        if (shouldTriggerStart && triggerTimeStart > System.currentTimeMillis()) {
+                            String alertTitle = isWakeup ? ("Alarm Bangun Tidur: " + taskTitle) : ("Agenda Dimulai: " + taskTitle);
+                            startIntent.putExtra(AlarmSoundService.EXTRA_TITLE, alertTitle);
+                            startIntent.putExtra(AlarmSoundService.EXTRA_TIME, timeStart + " - " + timeEnd);
+                            startIntent.putExtra(AlarmSoundService.EXTRA_TASK_ID, taskId + (isWakeup ? "_wakeup" : "_start"));
+                            startIntent.putExtra(AlarmSoundService.EXTRA_IS_WAKEUP, isWakeup);
+                            setExactAlarm(am, triggerTimeStart, piStart);
                             scheduled++;
+                        } else {
+                            if (am != null) am.cancel(piStart);
                         }
 
-                        // Alarm at End (Evaluation / Checklist)
+                        // 3. Alarm at End (Evaluation / Checklist)
+                        Intent endIntent = new Intent(context, AlarmReceiver.class);
+                        int reqCodeEnd = (taskId + "_end").hashCode() & 0x7fffffff;
+                        PendingIntent piEnd = PendingIntent.getBroadcast(
+                                context, reqCodeEnd, endIntent,
+                                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
+                        );
+
                         if (ringOnEnd && timeEnd.contains(":")) {
                             String[] endParts = timeEnd.split(":");
                             int endHour = Integer.parseInt(endParts[0]);
@@ -1061,19 +1088,16 @@ public class MainActivity extends Activity {
                             long triggerTimeEnd = endCal.getTimeInMillis();
 
                             if (triggerTimeEnd > System.currentTimeMillis()) {
-                                Intent intent = new Intent(context, AlarmReceiver.class);
-                                intent.putExtra(AlarmSoundService.EXTRA_TITLE, "✅ Waktu Selesai (Checklist/Evaluasi): " + taskTitle);
-                                intent.putExtra(AlarmSoundService.EXTRA_TIME, timeStart + " - " + timeEnd);
-                                intent.putExtra(AlarmSoundService.EXTRA_TASK_ID, taskId + "_end");
-
-                                int reqCode = (taskId + "_end").hashCode() & 0x7fffffff;
-                                PendingIntent pi = PendingIntent.getBroadcast(
-                                        context, reqCode, intent,
-                                        PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
-                                );
-                                setExactAlarm(am, triggerTimeEnd, pi);
+                                endIntent.putExtra(AlarmSoundService.EXTRA_TITLE, "Waktu Selesai (Checklist/Evaluasi): " + taskTitle);
+                                endIntent.putExtra(AlarmSoundService.EXTRA_TIME, timeStart + " - " + timeEnd);
+                                endIntent.putExtra(AlarmSoundService.EXTRA_TASK_ID, taskId + "_end");
+                                setExactAlarm(am, triggerTimeEnd, piEnd);
                                 scheduled++;
+                            } else {
+                                if (am != null) am.cancel(piEnd);
                             }
+                        } else {
+                            if (am != null) am.cancel(piEnd);
                         }
                     } catch (Exception ignored) {}
                 }
@@ -1196,6 +1220,20 @@ public class MainActivity extends Activity {
             return (code == 200);
         } catch (Exception e) {
             return false;
+        }
+    }
+
+    private static void cancelTaskAlarms(Context context, AlarmManager am, String taskId) {
+        if (am == null || context == null || taskId == null || taskId.isEmpty()) return;
+        String[] suffixes = {"", "_start", "_wakeup", "_before", "_end"};
+        for (String sfx : suffixes) {
+            Intent intent = new Intent(context, AlarmReceiver.class);
+            int reqCode = (taskId + sfx).hashCode() & 0x7fffffff;
+            PendingIntent pi = PendingIntent.getBroadcast(
+                    context, reqCode, intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
+            );
+            am.cancel(pi);
         }
     }
 
