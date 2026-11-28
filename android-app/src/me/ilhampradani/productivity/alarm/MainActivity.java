@@ -866,9 +866,9 @@ public class MainActivity extends Activity {
 
                 if (tasks == null) tasks = new JSONArray();
 
-                boolean ringOnStart = alarmConf != null ? alarmConf.optBoolean("ringOnStart", true) : true;
+                boolean ringOnStart = alarmConf != null ? alarmConf.optBoolean("ringOnStart", false) : false;
                 int ringBeforeMinutes = alarmConf != null ? alarmConf.optInt("ringBeforeMinutes", 0) : 0;
-                boolean ringOnEnd = alarmConf != null ? alarmConf.optBoolean("ringOnEnd", true) : true;
+                boolean ringOnEnd = alarmConf != null ? alarmConf.optBoolean("ringOnEnd", false) : false;
                 boolean ringOnWakeup = alarmConf != null ? alarmConf.optBoolean("ringOnWakeup", true) : true;
 
                 // 3. Filter and Schedule Exact Hardware Alarms for Today
@@ -1025,9 +1025,10 @@ public class MainActivity extends Activity {
                             }
                         }
 
-                        // Exact Alarm at Start
+                        // Exact Alarm at Start: HANYA pasang alarm jika ini adalah alarm bangun tidur (ringOnWakeup),
+                        // atau jika ringOnStart diaktifkan secara manual oleh pengguna
                         boolean isWakeup = AlarmReceiver.isWakeupAlarm(taskId, taskTitle, timeStart);
-                        boolean shouldTriggerStart = (isWakeup && ringOnWakeup) || (!isWakeup && ringOnStart);
+                        boolean shouldTriggerStart = isWakeup ? ringOnWakeup : ringOnStart;
 
                         if (shouldTriggerStart && triggerTimeStart > System.currentTimeMillis()) {
                             Intent intent = new Intent(context, AlarmReceiver.class);

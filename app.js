@@ -81,9 +81,9 @@ const DEFAULT_SYSTEM_DATA = {
     ]
   },
   alarmSettings: {
-    ringOnStart: true,
+    ringOnStart: false,
     ringBeforeMinutes: 0,
-    ringOnEnd: true,
+    ringOnEnd: false,
     ringOnWakeup: true
   },
   fiveYearPlan: [
@@ -305,9 +305,9 @@ class ProductivityApp {
           if (!parsed.notifications.missedTaskAlert) parsed.notifications.missedTaskAlert = { enabled: false };
           if (!parsed.alarmSettings) {
             parsed.alarmSettings = {
-              ringOnStart: true,
+              ringOnStart: false,
               ringBeforeMinutes: 0,
-              ringOnEnd: true,
+              ringOnEnd: false,
               ringOnWakeup: true
             };
           }
@@ -5312,14 +5312,14 @@ Semoga hari Bapak selalu lancar!
   }
 
   renderAlarmSettings() {
-    const alarm = this.data.alarmSettings || { ringOnStart: true, ringBeforeMinutes: 0, ringOnEnd: true, ringOnWakeup: true };
+    const alarm = this.data.alarmSettings || { ringOnStart: false, ringBeforeMinutes: 0, ringOnEnd: false, ringOnWakeup: true };
     const startEl = document.getElementById("alarm-ring-on-start");
     const beforeEl = document.getElementById("alarm-ring-before-minutes");
     const endEl = document.getElementById("alarm-ring-on-end");
     const wakeupEl = document.getElementById("alarm-ring-on-wakeup");
 
     if (startEl) {
-      startEl.checked = alarm.ringOnStart !== false;
+      startEl.checked = !!alarm.ringOnStart;
       startEl.onchange = () => this.autoSaveAlarmSettings(true);
     }
     if (beforeEl) {
@@ -5327,7 +5327,7 @@ Semoga hari Bapak selalu lancar!
       beforeEl.onchange = () => this.autoSaveAlarmSettings(true);
     }
     if (endEl) {
-      endEl.checked = alarm.ringOnEnd !== false;
+      endEl.checked = !!alarm.ringOnEnd;
       endEl.onchange = () => this.autoSaveAlarmSettings(true);
     }
     if (wakeupEl) {

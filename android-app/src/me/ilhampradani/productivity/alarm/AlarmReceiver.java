@@ -23,9 +23,9 @@ public class AlarmReceiver extends BroadcastReceiver {
     public static final String CHANNEL_AGENDA_VIBRATE = "aura_channel_agenda_vibrate";
 
     /**
-     * Memeriksa apakah alarm ini adalah Alarm Bangun Tidur / Subuh.
-     * Hanya Alarm Bangun Tidur yang membunyikan audio sirene keras dan membuka popup layar penuh.
-     * Semua agenda lainnya hanya berupa getaran dan notifikasi tanpa suara berisik.
+     * Memeriksa apakah alarm ini adalah Alarm Bangun Tidur.
+     * HANYA Alarm Bangun Tidur yang membunyikan audio sirene keras dan membuka popup layar penuh.
+     * Agenda kerja lainnya 100% bebas dari suara alarm dering.
      */
     public static boolean isWakeupAlarm(String taskId, String title) {
         return isWakeupAlarm(taskId, title, null);
@@ -34,34 +34,18 @@ public class AlarmReceiver extends BroadcastReceiver {
     public static boolean isWakeupAlarm(String taskId, String title, String time) {
         if (taskId != null) {
             String lowerId = taskId.toLowerCase();
-            if (lowerId.contains("sleep_wakeup") || lowerId.contains("wakeup") || lowerId.contains("bangun") || "t-1".equals(taskId) || taskId.startsWith("t-1_")) {
+            if (lowerId.contains("sleep_wakeup") || lowerId.equals("wakeup") || lowerId.equals("alarm_bangun")) {
                 return true;
             }
         }
         if (title != null) {
-            String lowerTitle = title.toLowerCase();
-            if (lowerTitle.contains("bangun") || lowerTitle.contains("wake up") || lowerTitle.contains("wakeup")
-                    || lowerTitle.contains("subuh") || lowerTitle.contains("sholat") || lowerTitle.contains("morning")
-                    || lowerTitle.contains("routine") || lowerTitle.contains("tidur") || lowerTitle.contains("istirahat")
-                    || lowerTitle.contains("fajar") || lowerTitle.contains("sahur")) {
+            String lowerTitle = title.toLowerCase().trim();
+            // Hanya cocok jika secara eksplisit adalah agenda bangun tidur
+            if (lowerTitle.equals("bangun") || lowerTitle.equals("bangun tidur")
+                    || lowerTitle.contains("alarm bangun") || lowerTitle.contains("wake up")
+                    || lowerTitle.equals("waktu bangun")) {
                 return true;
             }
-        }
-        if (time != null && time.contains(":")) {
-            try {
-                String cleanTime = time.replaceAll("[^0-9:]", " ").trim();
-                String firstPart = cleanTime.split("\\s+")[0];
-                if (firstPart.contains(":")) {
-                    String[] p = firstPart.split(":");
-                    int h = Integer.parseInt(p[0]);
-                    int m = Integer.parseInt(p[1]);
-                    int totalM = h * 60 + m;
-                    // Antara jam 04:00 (240 menit) sampai 06:15 (375 menit) adalah rentang waktu bangun tidur & subuh
-                    if (totalM >= 240 && totalM <= 375) {
-                        return true;
-                    }
-                }
-            } catch (Exception ignored) {}
         }
         return false;
     }
@@ -157,48 +141,32 @@ public class AlarmReceiver extends BroadcastReceiver {
             context.startActivity(alertIntent);
         } else {
             // ========================================================
-            // AGENDA BIASA: HANYA NOTIFIKASI + GETARAN (TIDAK BERISIK, 0% SUARA SIRENE)
+            // AGENDA BIASA: HANYA NOTIFIKASI STATUS BAR (100% BEBAS SUARA DERIK)
             // ========================================================
-            showAgendaNotificationWithVibration(context, title, time, taskId);
+            showAgendaNotificationQuiet(context, title, time, taskId);
         }
     }
 
-    private void showAgendaNotificationWithVibration(Context context, String title, String time, String taskId) {
+    private void showAgendaNotificationQuiet(Context context, String title, String time, String taskId) {
         if (title == null || title.isEmpty()) title = "Agenda Eksekutif";
         if (time == null || time.isEmpty()) time = "Sekarang";
 
-        // 1. Getaran Haptic Jelas & Terasa (3 pulsa getar mantap tanpa suara berisik)
-        try {
-            Vibrator v = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
-            if (v != null && v.hasVibrator()) {
-                long[] pattern = {0, 600, 250, 600, 250, 600};
-                if (Build.VERSION.SDK_INT >= 26) {
-                    v.vibrate(VibrationEffect.createWaveform(pattern, -1));
-                } else {
-                    v.vibrate(pattern, -1);
-                }
-            }
-        } catch (Exception ignored) {}
-
-        // 2. Tampilkan Notifikasi Heads-up Elegan di Status Bar
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
 
+        String channelId = "aura_channel_agenda_quiet";
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel channel = nm.getNotificationChannel(CHANNEL_AGENDA_VIBRATE);
+            NotificationChannel channel = nm.getNotificationChannel(channelId);
             if (channel == null) {
                 channel = new NotificationChannel(
-                        CHANNEL_AGENDA_VIBRATE,
-                        "Pengingat Agenda (Getar & Notifikasi)",
-                        NotificationManager.IMPORTANCE_HIGH
+                        channelId,
+                        "Pengingat Agenda (Hening)",
+                        NotificationManager.IMPORTANCE_LOW
                 );
-                channel.setDescription("Pengingat getar dan notifikasi heads-up untuk agenda kerja tanpa suara berisik");
-                channel.enableVibration(true);
-                channel.setVibrationPattern(new long[]{0, 450, 200, 450});
-                channel.setSound(null, null); // 100% hening tanpa audio sirene
-                channel.enableLights(true);
-                channel.setLightColor(Color.parseColor("#4F46E5"));
-                channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+                channel.setDescription("Pengingat visual hening untuk agenda kerja");
+                channel.enableVibration(false);
+                channel.setSound(null, null);
+                channel.setShowBadge(true);
                 nm.createNotificationChannel(channel);
             }
         }
@@ -226,15 +194,14 @@ public class AlarmReceiver extends BroadcastReceiver {
         );
 
         Notification.Builder builder = (Build.VERSION.SDK_INT >= 26)
-                ? new Notification.Builder(context, CHANNEL_AGENDA_VIBRATE)
+                ? new Notification.Builder(context, channelId)
                 : new Notification.Builder(context);
 
         builder.setContentTitle(title)
-                .setContentText(time + " WIB • Pengingat Agenda Eksekutif")
+                .setContentText(time + " WIB • Agenda Eksekutif")
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setContentIntent(appPi)
                 .setAutoCancel(true)
-                .setPriority(Notification.PRIORITY_HIGH)
                 .addAction(android.R.drawable.checkbox_on_background, "Coret Selesai", donePi);
 
         int notifId = (taskId != null ? taskId.hashCode() : 8800) & 0x7fffffff;

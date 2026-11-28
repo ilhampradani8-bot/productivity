@@ -1126,7 +1126,7 @@ Salam hormat,
           tasks: sanitizedTasks,
           settings: {
             notifications: localData.notifications || {},
-            alarm: localData.alarmSettings || { ringOnStart: true, ringBeforeMinutes: 0, ringOnEnd: true, ringOnWakeup: true },
+            alarm: localData.alarmSettings || { ringOnStart: false, ringBeforeMinutes: 0, ringOnEnd: false, ringOnWakeup: true },
             labels: localData.labels || [],
             customDailyOrder: localData.customDailyOrder || {}
           },
