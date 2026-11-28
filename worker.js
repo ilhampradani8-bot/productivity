@@ -123,21 +123,46 @@ async function handleApi(url, request, env) {
 
     // Ambil seluruh tugas untuk tanggal ini
     const { results } = await db.prepare(
-      "SELECT time_start, time_end, title, recurrence, status, raw_json FROM tasks WHERE status != 'cancelled'"
+      "SELECT time_start, time_end, title, recurrence, status, target_date, raw_json FROM tasks WHERE status != 'cancelled'"
     ).all();
 
     const occupiedIntervals = [];
 
     (results || []).forEach(r => {
       let applies = false;
+      const targetDate = r.target_date || "";
+
+      // 1. Batasan Tanggal Mulai: Agenda tidak pernah berlaku sebelum tanggal mulai
+      if (targetDate && date < targetDate) {
+        return;
+      }
+
       if (!r.recurrence || r.recurrence === "none") {
-        if (r.target_date === date) applies = true;
+        if (targetDate === date) applies = true;
       } else if (r.recurrence === "daily") {
         applies = true;
       } else if (r.recurrence === "weekdays") {
         const parts = date.split("-");
         const dow = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)).getDay();
         if (dow >= 1 && dow <= 5) applies = true;
+      } else if (r.recurrence === "weekends") {
+        const parts = date.split("-");
+        const dow = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)).getDay();
+        if (dow === 0 || dow === 6) applies = true;
+      } else if (r.recurrence && r.recurrence.startsWith("weekly_")) {
+        const parts = date.split("-");
+        const dow = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)).getDay();
+        const dayMap = {
+          "weekly_sunday": 0, "weekly_monday": 1, "weekly_tuesday": 2,
+          "weekly_wednesday": 3, "weekly_thursday": 4, "weekly_friday": 5, "weekly_saturday": 6
+        };
+        if (dayMap[r.recurrence] !== undefined) {
+          applies = (dow === dayMap[r.recurrence]);
+        } else if (r.recurrence === "weekly_day" && targetDate) {
+          const p2 = targetDate.split("-");
+          const dow2 = new Date(parseInt(p2[0], 10), parseInt(p2[1], 10) - 1, parseInt(p2[2], 10)).getDay();
+          applies = (dow === dow2);
+        }
       } else {
         applies = true;
       }

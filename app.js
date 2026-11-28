@@ -1540,6 +1540,34 @@ class ProductivityApp {
     if (task.isDone || task.isCancelled || this.isSleepTask(task)) return false;
     const today = this.getTodayDateString();
 
+    // 1. Batasan Tanggal Mulai: Agenda tidak pernah berlaku sebelum tanggal mulainya
+    if (task.date && dateStr < task.date) return false;
+
+    // 2. Batasan Masa Berlaku (validUntil)
+    if (task.validUntil && dateStr > task.validUntil) return false;
+
+    // 3. Batasan Jam Pembuatan ("dalam jam juga"):
+    // Jika agenda baru dibuat pada tanggal target (atau hari ini) setelah jam jadwal selesai,
+    // maka agenda tersebut berlaku untuk masa depan (tidak mengisi masa lalu)
+    if (task.date === dateStr || dateStr === today) {
+      const createdTs = task.createdAt || (task.id && task.id.startsWith("t-") ? parseInt(task.id.replace("t-", ""), 10) : null);
+      if (createdTs && !isNaN(createdTs)) {
+        const createdDate = new Date(createdTs);
+        const y = createdDate.getFullYear();
+        const m = String(createdDate.getMonth() + 1).padStart(2, "0");
+        const d = String(createdDate.getDate()).padStart(2, "0");
+        const createdDateStr = `${y}-${m}-${d}`;
+
+        if (createdDateStr === dateStr) {
+          const createdMins = createdDate.getHours() * 60 + createdDate.getMinutes();
+          const taskEndMins = this.timeToMinutes(task.timeEnd || task.timeStart || "23:59");
+          if (createdMins >= taskEndMins) {
+            return false;
+          }
+        }
+      }
+    }
+
     if (dateStr < today) {
       return true;
     }
@@ -1841,12 +1869,16 @@ Semoga hari Bapak selalu lancar!
     return this.data.dailyTasks.filter(task => {
       if (task.deletedDates && task.deletedDates.includes(targetDate)) return false;
 
+      // 1. Batasan Tanggal Mulai: Agenda tidak pernah berlaku sebelum tanggal mulainya
+      if (task.date && targetDate < task.date) return false;
+
+      // 2. Batasan Masa Berlaku (validUntil)
+      if (task.validUntil && targetDate > task.validUntil) return false;
+
       if (!task.recurrence || task.recurrence === "none") {
         return task.date === targetDate;
       }
       if (task.recurrence === "daily") {
-        if (targetDate < task.date) return false;
-        if (task.validUntil && targetDate > task.validUntil) return false;
         return true;
       }
       if (task.recurrence === "weekdays") {
@@ -3862,6 +3894,7 @@ Semoga hari Bapak selalu lancar!
     } else {
       const newTask = {
         id: "t-" + Date.now(),
+        createdAt: Date.now(),
         date: targetDate,
         timeStart: formData.timeStart || "09:00",
         timeEnd: formData.timeEnd || "10:00",

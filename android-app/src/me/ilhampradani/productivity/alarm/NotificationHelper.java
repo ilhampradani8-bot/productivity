@@ -100,6 +100,12 @@ public class NotificationHelper {
             String status = t.optString("status", "");
             if ("cancelled".equals(status)) continue;
 
+            // 1. Validasi Batasan Tanggal Mulai: Jangan pernah tandai agenda masa depan sebagai terlewat
+            String taskDate = t.optString("date", "");
+            if (taskDate != null && !taskDate.isEmpty() && todayDate.compareTo(taskDate) < 0) {
+                continue;
+            }
+
             // Periksa apakah sudah diselesaikan hari ini
             boolean isCompletedToday = false;
             String recurrence = t.optString("recurrence", "none");
@@ -126,6 +132,31 @@ public class NotificationHelper {
 
             int startMins = parseMins(timeStart);
             int endMins = timeEnd.contains(":") ? parseMins(timeEnd) : (startMins + 60);
+
+            // 2. Batasan Jam Pembuatan ("dalam jam juga"):
+            // Jika agenda baru dibuat hari ini setelah jam jadwal selesai,
+            // maka agenda tersebut berlaku untuk masa depan (tidak retroaktif mengisi masa lalu)
+            long createdTs = t.optLong("createdAt", 0);
+            if (createdTs == 0) {
+                String tId = t.optString("id", "");
+                if (tId.startsWith("t-")) {
+                    try {
+                        createdTs = Long.parseLong(tId.substring(2));
+                    } catch (Exception ignored) {}
+                }
+            }
+            if (createdTs > 0) {
+                Calendar cCreate = Calendar.getInstance(TimeZone.getTimeZone("Asia/Jakarta"));
+                cCreate.setTimeInMillis(createdTs);
+                SimpleDateFormat sdfCreate = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+                sdfCreate.setTimeZone(TimeZone.getTimeZone("Asia/Jakarta"));
+                if (todayDate.equals(sdfCreate.format(cCreate.getTime()))) {
+                    int createMins = cCreate.get(Calendar.HOUR_OF_DAY) * 60 + cCreate.get(Calendar.MINUTE);
+                    if (createMins >= endMins) {
+                        continue;
+                    }
+                }
+            }
 
             // 1. Agenda Terlewat: Waktu selesai sudah lewat dan belum dicoret
             if (nowMins > endMins) {

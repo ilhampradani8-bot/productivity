@@ -889,6 +889,31 @@ public class MainActivity extends Activity {
 
                         if ("cancelled".equals(status)) continue;
 
+                        // 1. Batasan Tanggal Mulai: Jika tanggal hari ini sebelum tanggal mulai agenda,
+                        // jangan pernah tampilkan di hari ini dan jangan pasang alarm!
+                        if (date != null && !date.isEmpty() && todayDate.compareTo(date) < 0) {
+                            continue;
+                        }
+
+                        // 2. Batasan Masa Berlaku (validUntil):
+                        String validUntil = t.optString("validUntil", "");
+                        if (validUntil != null && !validUntil.isEmpty() && todayDate.compareTo(validUntil) > 0) {
+                            continue;
+                        }
+
+                        // 3. Batasan Penghapusan Parsial (deletedDates):
+                        JSONArray delDates = t.optJSONArray("deletedDates");
+                        if (delDates != null) {
+                            boolean isDel = false;
+                            for (int d = 0; d < delDates.length(); d++) {
+                                if (todayDate.equals(delDates.optString(d))) {
+                                    isDel = true;
+                                    break;
+                                }
+                            }
+                            if (isDel) continue;
+                        }
+
                         boolean isCompletedToday = false;
                         boolean isRecurring = (recurrence != null && !recurrence.isEmpty() && !"none".equals(recurrence));
                         if (!isRecurring) {

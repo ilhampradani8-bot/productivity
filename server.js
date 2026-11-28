@@ -264,6 +264,18 @@ async function checkServerMissedTasks() {
       // Waktu istirahat & tidur eksekutif adalah waktu pemulihan, BUKAN agenda terlewat / gagal
       if (isDone || isCancelled || isSleepTask(task)) continue;
 
+      // Cek batas jam pembuatan ("dalam jam juga"): Jika dibuat hari ini setelah jam selesai, jangan spam
+      const createdTs = task.createdAt || (task.id && task.id.startsWith("t-") ? parseInt(task.id.replace("t-", ""), 10) : null);
+      if (createdTs && !isNaN(createdTs)) {
+        const cDate = new Date(createdTs);
+        const cDateStr = `${cDate.getFullYear()}-${String(cDate.getMonth()+1).padStart(2, "0")}-${String(cDate.getDate()).padStart(2, "0")}`;
+        if (cDateStr === dateStr) {
+          const cMins = cDate.getHours() * 60 + cDate.getMinutes();
+          const taskEndMins = timeToMins(task.timeEnd || task.timeStart || "23:59");
+          if (cMins >= taskEndMins) continue;
+        }
+      }
+
       // Cek apakah sudah lewat batas waktu (timeEnd + 15 menit)
       const taskEndMins = timeToMins(task.timeEnd || task.timeStart || "23:59");
       if (currentMins >= taskEndMins + 15) {
