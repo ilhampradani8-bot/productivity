@@ -278,6 +278,157 @@
   },
   "dailyTasks": [
     {
+      "id": "t-1796099508166",
+      "createdAt": 1796099508166,
+      "date": "2026-12-02",
+      "timeStart": "12:30",
+      "timeEnd": "13:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "SCANER BERKAS CPNS",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-01T04:32:01.746Z"
+    },
+    {
+      "id": "t-1796026422673",
+      "createdAt": 1796026422673,
+      "date": "2026-11-30",
+      "timeStart": "10:00",
+      "timeEnd": "11:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Update web cpns + marketing di X",
+      "note": "",
+      "label": "Sistem & Dev",
+      "waReminder": false,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-30T08:13:46.561Z",
+      "alertSentDates": [
+        "2026-11-30"
+      ]
+    },
+    {
+      "id": "t-1796016307842",
+      "createdAt": 1796016307842,
+      "date": "2026-12-01",
+      "timeStart": "10:30",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Persiapan Berkas Cpns di SSCASN",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-01_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-01_s1"
+      ],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-01T04:31:13.855Z",
+      "alertSentDates": [
+        "2026-12-01"
+      ]
+    },
+    {
+      "id": "t-1795943217773",
+      "createdAt": 1795943217773,
+      "date": "2026-11-29",
+      "timeStart": "14:30",
+      "timeEnd": "15:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS H4 - TRYOUT",
+      "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
+      "label": "cpns",
+      "waReminder": false,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T09:07:00.258Z",
+      "alertSentDates": [
+        "2026-11-29"
+      ]
+    },
+    {
+      "id": "t-1795910441592",
+      "createdAt": 1795910441592,
+      "date": "2027-01-20",
+      "timeStart": "06:00",
+      "timeEnd": "07:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR 22 JAN BAYAR/REGISTRASI UT - CEK JANGAN TELAT",
+      "note": "",
+      "label": "Ujian & Studi",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T00:01:02.567Z"
+    },
+    {
+      "id": "t-1795910401816",
+      "createdAt": 1795910401816,
+      "date": "2027-01-22",
+      "timeStart": "10:30",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR BAYAR/REGISTRASI UT - CEK JANGAN TELAT",
+      "note": "",
+      "label": "Ujian & Studi",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T00:01:02.567Z"
+    },
+    {
       "id": "t-1795883416959",
       "date": "2026-12-02",
       "timeStart": "06:00",
@@ -333,21 +484,34 @@
       "note": "",
       "label": "Eksekutif & Prioritas",
       "waReminder": true,
-      "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "upcomingAlertSentDates": [
+        "2026-12-01_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-01_s1"
+      ],
       "recurrence": "weekly_tuesday",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z"
+      "updated_at": "2026-11-28T16:30:19.605Z",
+      "alertSentDates": [
+        "2026-12-01"
+      ],
+      "cancelledDates": [
+        "2026-12-01"
+      ],
+      "cancellationReasons": {
+        "2026-12-01": "GEMINI PRO LIMIT SEMUA TODAY - LAPORAN KE MIJ AJA ERP AMAN UNTUK MEET LANJUTAN"
+      }
     },
     {
       "id": "t-1795882701175",
       "date": "2026-11-30",
-      "timeStart": "08:45",
-      "timeEnd": "09:45",
+      "timeStart": "14:00",
+      "timeEnd": "15:00",
       "hasSecondSession": false,
       "session2Start": "",
       "session2End": "",
@@ -355,15 +519,24 @@
       "note": "UPDATE, CEK BUG, PERBAIKAN, OPTIMALKAN, SAMPAI PUBLISH PLAYSTORE DAN STABIL  UNTUK PUBLIC",
       "label": "Sistem & Dev",
       "waReminder": true,
-      "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "upcomingAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-30_s1"
+      ],
       "recurrence": "weekly_monday",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
-      "completedDates": [],
+      "completedDates": [
+        "2026-11-30"
+      ],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z"
+      "updated_at": "2026-11-30T15:58:29.081Z",
+      "alertSentDates": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "t-1795882538801",
@@ -520,13 +693,18 @@
       "recurrence": "none",
       "validityType": "until_completed",
       "validUntil": "",
-      "status": "todo",
+      "status": "done",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-11-27T09:19:46.393Z",
+      "updated_at": "2026-11-29T01:40:02.610Z",
       "label": "Ujian & Studi",
       "waReminder": true,
-      "alertSentDates": []
+      "alertSentDates": [
+        "2026-11-29"
+      ],
+      "cancellationReasons": {
+        "2026-11-29": "TGL BERUBAH KE 28 , JADI TGL 29 GA ADA UJIAN"
+      }
     },
     {
       "id": "t-1",
@@ -546,7 +724,9 @@
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01"
       ],
       "deletedDates": [
         "2026-11-26"
@@ -555,11 +735,19 @@
         "2026-11-26",
         "2026-11-27",
         "2026-11-28",
-        "2026-11-29"
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01"
       ],
-      "updated_at": "2026-11-28T22:26:56.499Z",
+      "updated_at": "2026-11-30T22:02:59.777Z",
       "label": "",
-      "waReminder": true
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-30_s1"
+      ]
     },
     {
       "id": "t-2",
@@ -602,20 +790,30 @@
       "completedDates": [
         "2026-11-26",
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30"
       ],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:27:53.243Z",
+      "updated_at": "2026-11-30T15:58:30.301Z",
       "alertSentDates": [
         "2026-11-27",
-        "2026-11-28"
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30"
       ],
       "label": "",
       "upcomingAlertSentDates": [
-        "2026-11-28_s1"
+        "2026-11-28_s1",
+        "2026-11-29_s1",
+        "2026-11-30_s1",
+        "2026-12-01_s1"
       ],
       "startAlertSentDates": [
-        "2026-11-28_s1"
+        "2026-11-28_s1",
+        "2026-11-29_s1",
+        "2026-11-30_s1",
+        "2026-12-01_s1"
       ],
       "waReminder": true
     },
@@ -722,15 +920,24 @@
       "note": "catat bug jika ada",
       "label": "Sistem & Dev",
       "waReminder": true,
-      "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "upcomingAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-30_s1"
+      ],
       "recurrence": "weekly_monday",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
-      "completedDates": [],
+      "completedDates": [
+        "2026-11-30"
+      ],
       "deletedDates": [],
-      "updated_at": "2026-11-27T15:27:16.246Z"
+      "updated_at": "2026-11-30T05:24:21.602Z",
+      "alertSentDates": [
+        "2026-11-30"
+      ]
     },
     {
       "id": "t-1795792624784",
@@ -753,11 +960,13 @@
       "recurrence": "none",
       "validityType": "until_completed",
       "validUntil": "",
-      "status": "todo",
+      "status": "done",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-11-27T15:27:16.246Z",
-      "alertSentDates": []
+      "updated_at": "2026-11-28T23:47:45.369Z",
+      "alertSentDates": [
+        "2026-11-29"
+      ]
     },
     {
       "id": "t-1795792552842",
@@ -830,12 +1039,14 @@
       "recurrence": "none",
       "validityType": "until_completed",
       "validUntil": "",
-      "status": "todo",
+      "status": "done",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-11-27T12:33:31.199Z",
+      "updated_at": "2026-11-29T09:05:15.981Z",
       "waReminder": true,
-      "alertSentDates": []
+      "alertSentDates": [
+        "2026-11-29"
+      ]
     },
     {
       "id": "t-1795782702119",
@@ -935,9 +1146,9 @@
   "device_heartbeat": {
     "online": true,
     "device": "Samsung Galaxy A10s (SM-A107F)",
-    "battery": "99%",
-    "last_sync": "2026-11-28T23:23:22.554Z",
-    "timestamp": 1795908202554
+    "battery": "88%",
+    "last_sync": "2026-11-30T09:01:50.269Z",
+    "timestamp": 1796029310269
   },
   "sync_signal": {
     "sync_at": "2026-11-28T00:17:33.768Z",
