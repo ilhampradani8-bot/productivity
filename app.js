@@ -1537,7 +1537,9 @@ class ProductivityApp {
   }
 
   isTaskMissed(task, dateStr) {
-    if (task.isDone || task.isCancelled || this.isSleepTask(task)) return false;
+    const isDone = task.isDone || task.status === "done" || (Array.isArray(task.completedDates) && task.completedDates.includes(dateStr));
+    const isCancelled = task.isCancelled || task.status === "cancelled" || (Array.isArray(task.cancelledDates) && task.cancelledDates.includes(dateStr));
+    if (isDone || isCancelled || this.isSleepTask(task)) return false;
     const today = this.getTodayDateString();
 
     // 1. Batasan Tanggal Mulai: Agenda tidak pernah berlaku sebelum tanggal mulainya
@@ -3750,18 +3752,24 @@ Semoga hari Bapak selalu lancar!
       });
       items = items.filter(t => counts[t.title] >= 2 || t.recurrence !== 'none');
     } else if (this.historyFilter === "missed") {
-      items = items.filter(t => t.missedReason || this.isTaskMissed(t, t.date));
+      items = items.filter(t => {
+        const hasCancelReason = !!(t.cancelReason || (t.cancellationReasons && Object.keys(t.cancellationReasons).length > 0));
+        const isCancelled = t.status === "cancelled" || (Array.isArray(t.cancelledDates) && t.cancelledDates.length > 0) || hasCancelReason;
+        return !!(t.missedReason || isCancelled || this.isTaskMissed(t, t.date));
+      });
     } else if (this.historyFilter === "done") {
       items = items.filter(t => t.status === "done" || (t.completedDates && t.completedDates.length > 0));
     }
 
     if (this.historySearch.trim()) {
       const q = this.historySearch;
-      items = items.filter(t => 
-        t.title.toLowerCase().includes(q) || 
-        (t.note && t.note.toLowerCase().includes(q)) ||
-        (t.missedReason && t.missedReason.toLowerCase().includes(q))
-      );
+      items = items.filter(t => {
+        const cancelTxt = (t.cancellationReasons && Object.values(t.cancellationReasons).join(" ")) || t.cancelReason || "";
+        return t.title.toLowerCase().includes(q) ||
+          (t.note && t.note.toLowerCase().includes(q)) ||
+          (t.missedReason && t.missedReason.toLowerCase().includes(q)) ||
+          cancelTxt.toLowerCase().includes(q);
+      });
     }
 
     // Sort by date descending
@@ -3778,8 +3786,11 @@ Semoga hari Bapak selalu lancar!
     }
 
     list.innerHTML = items.map(t => {
-      const isDone = t.status === "done";
-      const isMissed = !isDone && (t.missedReason || this.isTaskMissed(t, t.date));
+      const isDone = t.status === "done" || (Array.isArray(t.completedDates) && t.completedDates.includes(t.date));
+      const savedCancelReason = (t.cancellationReasons && (t.cancellationReasons[t.date] || Object.values(t.cancellationReasons)[0])) || t.cancelReason || "";
+      const savedReason = t.missedReason || savedCancelReason;
+      const isCancelled = !isDone && (t.status === "cancelled" || (Array.isArray(t.cancelledDates) && t.cancelledDates.length > 0) || !!savedCancelReason);
+      const isMissed = !isDone && !isCancelled && (!!t.missedReason || this.isTaskMissed(t, t.date));
 
       return `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-slate-300 transition-all">
@@ -3793,6 +3804,11 @@ Semoga hari Bapak selalu lancar!
                   ${ICONS.checkCircle} Selesai
                 </span>
               ` : ''}
+              ${isCancelled ? `
+                <span class="text-[10px] sm:text-[11px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md font-semibold flex items-center gap-1">
+                  ${ICONS.alertTriangle} Dibatalkan / Kendala
+                </span>
+              ` : ''}
               ${isMissed ? `
                 <span class="text-[10px] sm:text-[11px] font-mono text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md font-semibold flex items-center gap-1">
                   ${ICONS.alertTriangle} Terlewat / Kendala
@@ -3803,16 +3819,16 @@ Semoga hari Bapak selalu lancar!
             <h4 class="text-xs sm:text-sm font-bold text-slate-900 break-words">${this.escapeHtml(t.title)}</h4>
             ${t.note ? `<p class="text-[11px] sm:text-xs text-slate-600 break-words">${this.escapeHtml(t.note)}</p>` : ''}
             
-            ${t.missedReason ? `
+            ${savedReason ? `
               <div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] sm:text-xs mt-1">
-                <span class="font-bold">Kendala:</span> ${this.escapeHtml(t.missedReason)}
+                <span class="font-bold">Kendala:</span> ${this.escapeHtml(savedReason)}
               </div>
             ` : ''}
           </div>
 
           <!-- Quick Action: Jadwalkan Lagi Hari Ini -->
           <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 self-end sm:self-center mt-1 sm:mt-0 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 w-full sm:w-auto justify-end">
-            ${isMissed && !t.missedReason ? `
+            ${(isMissed || isCancelled) && !savedReason ? `
               <button onclick="window.app.openMissedReasonModal('${t.id}', '${t.date}')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] sm:text-xs font-semibold cursor-pointer">
                 Isi Kendala
               </button>

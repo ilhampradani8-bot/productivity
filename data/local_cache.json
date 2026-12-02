@@ -278,9 +278,268 @@
   },
   "dailyTasks": [
     {
+      "id": "t-1796211229541",
+      "createdAt": 1796211229541,
+      "date": "2026-12-03",
+      "timeStart": "08:15",
+      "timeEnd": "09:45",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "CEK BUG ABMALAY PERSIAPAN KALO BESOK JUMAT GMEET",
+      "note": "PERSIAPAN BESOK",
+      "label": "Finansial & Bisnis",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210906797",
+      "createdAt": 1796210906797,
+      "date": "2026-12-03",
+      "timeStart": "19:30",
+      "timeEnd": "20:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "COBA PASANG IKLAN EASYMALL",
+      "note": "",
+      "label": "Finansial & Bisnis",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210856769",
+      "createdAt": 1796210856769,
+      "date": "2026-12-03",
+      "timeStart": "06:00",
+      "timeEnd": "07:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "FULL CPNS LEARN PEMAHAMAN FEYNMAN",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210625176",
+      "createdAt": 1796210625176,
+      "date": "2027-04-03",
+      "timeStart": "06:00",
+      "timeEnd": "07:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "3-12 APRIL SKB PELAKSANAAN",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210567590",
+      "createdAt": 1796210567590,
+      "date": "2027-02-21",
+      "timeStart": "08:15",
+      "timeEnd": "09:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PELAKSANAAN SKD CPNS 26",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210538659",
+      "createdAt": 1796210538659,
+      "date": "2027-02-01",
+      "timeStart": "06:00",
+      "timeEnd": "07:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PENGUMUMAN PESERTA SKD CPNS 26",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210500737",
+      "createdAt": 1796210500737,
+      "date": "2027-01-05",
+      "timeStart": "10:00",
+      "timeEnd": "11:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PENGUMUMAMAN HASIL ADMINISTRASI CPNS 26",
+      "note": "5-8 JAN",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210420156",
+      "createdAt": 1796210420156,
+      "date": "2027-01-04",
+      "timeStart": "06:15",
+      "timeEnd": "07:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR SELEKSI ADMINISTRASI 27 NOV - 4 JAN 27",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796210278876",
+      "createdAt": 1796210278876,
+      "date": "2026-12-21",
+      "timeStart": "06:30",
+      "timeEnd": "07:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR PENDAFTARAN CPNS 2026",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z"
+    },
+    {
+      "id": "t-1796184327412",
+      "createdAt": 1796184327412,
+      "date": "2026-12-02",
+      "timeStart": "10:00",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERBARUI WEB EASYMALL",
+      "note": "mlanjutkan update ui di rapikan",
+      "label": "Sistem & Dev",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T10:00:19.438Z",
+      "alertSentDates": [
+        "2026-12-02"
+      ]
+    },
+    {
+      "id": "t-1796125091830",
+      "createdAt": 1796125091830,
+      "date": "2026-12-01",
+      "timeStart": "19:30",
+      "timeEnd": "20:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERBARUI WEB EASYMALL",
+      "note": "Update - perbaikan dan optimalisasi notiifikasi pesan masuk web",
+      "label": "Sistem & Dev",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-01T11:38:15.894Z",
+      "alertSentDates": [
+        "2026-12-01"
+      ]
+    },
+    {
       "id": "t-1796099508166",
       "createdAt": 1796099508166,
-      "date": "2026-12-02",
+      "date": "2026-12-09",
       "timeStart": "12:30",
       "timeEnd": "13:00",
       "hasSecondSession": false,
@@ -298,7 +557,8 @@
       "status": "todo",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-12-01T04:32:01.746Z"
+      "updated_at": "2026-12-01T04:32:01.746Z",
+      "alertSentDates": []
     },
     {
       "id": "t-1796026422673",
@@ -441,14 +701,23 @@
       "label": "cpns",
       "waReminder": true,
       "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "startAlertSentDates": [
+        "2026-12-02_s1"
+      ],
       "recurrence": "none",
       "validityType": "until_completed",
       "validUntil": "",
-      "status": "todo",
+      "status": "cancelled",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z"
+      "updated_at": "2026-11-28T16:30:19.605Z",
+      "alertSentDates": [
+        "2026-12-02"
+      ],
+      "cancelReason": "meet batal minggu ini",
+      "cancellationReasons": {
+        "2026-12-02": "meet batal minggu ini"
+      }
     },
     {
       "id": "t-1795882904365",
@@ -607,7 +876,13 @@
       "status": "todo",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z"
+      "updated_at": "2026-11-28T16:30:19.605Z",
+      "cancelledDates": [
+        "2026-12-03"
+      ],
+      "cancellationReasons": {
+        "2026-12-03": "Jadwal ditunda / reschedule pihak lain"
+      }
     },
     {
       "id": "t-1795882362650",
@@ -651,7 +926,14 @@
       "status": "todo",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z"
+      "updated_at": "2026-11-28T16:30:19.605Z",
+      "alertSentDates": [],
+      "cancelledDates": [
+        "2026-12-02"
+      ],
+      "cancellationReasons": {
+        "2026-12-02": "minggu ini batal meet"
+      }
     },
     {
       "id": "t-1795857941099",
@@ -726,7 +1008,8 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
       "deletedDates": [
         "2026-11-26"
@@ -737,9 +1020,10 @@
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-02"
       ],
-      "updated_at": "2026-11-30T22:02:59.777Z",
+      "updated_at": "2026-12-02T01:15:55.334Z",
       "label": "",
       "waReminder": true,
       "upcomingAlertSentDates": [
@@ -792,28 +1076,33 @@
         "2026-11-27",
         "2026-11-28",
         "2026-11-29",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-01"
       ],
       "deletedDates": [],
-      "updated_at": "2026-11-30T15:58:30.301Z",
+      "updated_at": "2026-12-02T10:00:22.470Z",
       "alertSentDates": [
         "2026-11-27",
         "2026-11-28",
         "2026-11-29",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02"
       ],
       "label": "",
       "upcomingAlertSentDates": [
         "2026-11-28_s1",
         "2026-11-29_s1",
         "2026-11-30_s1",
-        "2026-12-01_s1"
+        "2026-12-01_s1",
+        "2026-12-02_s1"
       ],
       "startAlertSentDates": [
         "2026-11-28_s1",
         "2026-11-29_s1",
         "2026-11-30_s1",
-        "2026-12-01_s1"
+        "2026-12-01_s1",
+        "2026-12-02_s1"
       ],
       "waReminder": true
     },
@@ -1147,8 +1436,8 @@
     "online": true,
     "device": "Samsung Galaxy A10s (SM-A107F)",
     "battery": "88%",
-    "last_sync": "2026-11-30T09:01:50.269Z",
-    "timestamp": 1796029310269
+    "last_sync": "2026-12-02T05:26:57.348Z",
+    "timestamp": 1796189217348
   },
   "sync_signal": {
     "sync_at": "2026-11-28T00:17:33.768Z",
