@@ -238,6 +238,15 @@ class ProductivityApp {
     this.searchQuery = "";
     this.historyFilter = "all";
     this.historySearch = "";
+    this.archiveFilters = {
+      label: "all",
+      status: "all",
+      dateFrom: "",
+      dateTo: "",
+      recurrence: "all",
+      search: "",
+      sort: "date_desc"
+    };
     this.waBotOnline = false;
     this.isSpeaking = false;
     this.speechSynth = window.speechSynthesis || null;
@@ -3024,6 +3033,7 @@ Semoga hari Bapak selalu lancar!
     else if (this.activeTab === "monthly") this.renderMonthlyView();
     else if (this.activeTab === "roadmap") this.renderRoadmapView();
     else if (this.activeTab === "history") this.renderHistoryView();
+    else if (this.activeTab === "archive") this.renderArchiveView();
     else if (this.activeTab === "notifications") this.renderNotificationsView();
     else if (this.activeTab === "settings") this.renderSettingsView();
   }
@@ -3836,6 +3846,203 @@ Semoga hari Bapak selalu lancar!
             <button onclick="window.app.duplicateTaskToToday('${t.id}')" class="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-colors cursor-pointer flex items-center gap-1">
               ${ICONS.plus}
               <span>Jadwalkan Lagi Hari Ini</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // ===================== VIEW TAB ARSIP & FILTER LENGKAP =====================
+  populateArchiveLabelDropdown() {
+    const sel = document.getElementById("archive-filter-label");
+    if (!sel) return;
+    const prev = this.archiveFilters.label || "all";
+    const labels = this.data.labels || DEFAULT_LABELS;
+    const opts = [
+      `<option value="all">Semua Label</option>`,
+      `<option value="__none__">Tanpa Label</option>`,
+      ...labels.map(l => `<option value="${this.escapeHtml(l.name)}">${this.escapeHtml(l.name)}</option>`)
+    ];
+    sel.innerHTML = opts.join("");
+    sel.value = prev;
+  }
+
+  onArchiveFilterChange() {
+    this.archiveFilters = {
+      label: document.getElementById("archive-filter-label")?.value || "all",
+      status: document.getElementById("archive-filter-status")?.value || "all",
+      dateFrom: document.getElementById("archive-filter-date-from")?.value || "",
+      dateTo: document.getElementById("archive-filter-date-to")?.value || "",
+      recurrence: document.getElementById("archive-filter-recurrence")?.value || "all",
+      search: (document.getElementById("archive-filter-search")?.value || "").toLowerCase(),
+      sort: document.getElementById("archive-sort-by")?.value || "date_desc"
+    };
+    this.renderArchiveView();
+  }
+
+  setArchiveDatePreset(preset) {
+    const today = this.getTodayDateString();
+    let from = "";
+    let to = "";
+    if (preset === "today") {
+      from = today;
+      to = today;
+    } else if (preset === "7d") {
+      const d = new Date();
+      d.setDate(d.getDate() - 6);
+      from = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      to = today;
+    } else if (preset === "month") {
+      from = today.slice(0, 7) + "-01";
+      to = today;
+    }
+    const fromEl = document.getElementById("archive-filter-date-from");
+    const toEl = document.getElementById("archive-filter-date-to");
+    if (fromEl) fromEl.value = from;
+    if (toEl) toEl.value = to;
+    this.onArchiveFilterChange();
+  }
+
+  resetArchiveFilters() {
+    this.archiveFilters = {
+      label: "all",
+      status: "all",
+      dateFrom: "",
+      dateTo: "",
+      recurrence: "all",
+      search: "",
+      sort: "date_desc"
+    };
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal("archive-filter-label", "all");
+    setVal("archive-filter-status", "all");
+    setVal("archive-filter-date-from", "");
+    setVal("archive-filter-date-to", "");
+    setVal("archive-filter-recurrence", "all");
+    setVal("archive-filter-search", "");
+    setVal("archive-sort-by", "date_desc");
+    this.renderArchiveView();
+  }
+
+  openDateInDaily(dateStr) {
+    if (dateStr) this.selectedDate = dateStr;
+    this.switchTab("daily");
+  }
+
+  renderArchiveView() {
+    const list = document.getElementById("archive-list-container");
+    const badge = document.getElementById("archive-count-badge");
+    if (!list) return;
+
+    this.populateArchiveLabelDropdown();
+    const f = this.archiveFilters;
+    const recLabels = {
+      none: "Sekali Saja",
+      daily: "Harian",
+      weekly: "Mingguan",
+      weekdays: "Hari Kerja",
+      monthly: "Bulanan"
+    };
+
+    let items = (this.data.dailyTasks || []).map(t => {
+      const isDone = t.status === "done" || (Array.isArray(t.completedDates) && t.completedDates.includes(t.date));
+      const savedCancelReason = (t.cancellationReasons && (t.cancellationReasons[t.date] || Object.values(t.cancellationReasons)[0])) || t.cancelReason || "";
+      const savedReason = t.missedReason || savedCancelReason;
+      const isCancelled = !isDone && (t.status === "cancelled" || (Array.isArray(t.cancelledDates) && t.cancelledDates.length > 0) || !!savedCancelReason);
+      const isMissed = !isDone && !isCancelled && (!!t.missedReason || this.isTaskMissed(t, t.date));
+      const computedStatus = isDone ? "done" : (isCancelled ? "cancelled" : (isMissed ? "missed" : "todo"));
+      return { t, isDone, isCancelled, isMissed, savedReason, computedStatus };
+    });
+
+    if (f.label !== "all") {
+      items = items.filter(({ t }) => f.label === "__none__" ? !t.label : t.label === f.label);
+    }
+    if (f.status !== "all") {
+      items = items.filter(({ computedStatus }) => computedStatus === f.status);
+    }
+    if (f.dateFrom) {
+      items = items.filter(({ t }) => (t.date || "") >= f.dateFrom);
+    }
+    if (f.dateTo) {
+      items = items.filter(({ t }) => (t.date || "") <= f.dateTo);
+    }
+    if (f.recurrence !== "all") {
+      items = items.filter(({ t }) => (t.recurrence || "none") === f.recurrence);
+    }
+    if (f.search.trim()) {
+      const q = f.search.trim();
+      items = items.filter(({ t, savedReason }) =>
+        (t.title || "").toLowerCase().includes(q) ||
+        (t.note || "").toLowerCase().includes(q) ||
+        (t.label || "").toLowerCase().includes(q) ||
+        (savedReason || "").toLowerCase().includes(q)
+      );
+    }
+
+    items.sort((a, b) => {
+      if (f.sort === "date_asc") return (a.t.date || "").localeCompare(b.t.date || "") || (a.t.timeStart || "").localeCompare(b.t.timeStart || "");
+      if (f.sort === "time_asc") return (a.t.timeStart || "").localeCompare(b.t.timeStart || "") || (b.t.date || "").localeCompare(a.t.date || "");
+      if (f.sort === "title_asc") return (a.t.title || "").localeCompare(b.t.title || "");
+      return (b.t.date || "").localeCompare(a.t.date || "") || (b.t.timeStart || "").localeCompare(a.t.timeStart || "");
+    });
+
+    if (badge) badge.textContent = `${items.length} Agenda`;
+
+    if (items.length === 0) {
+      list.innerHTML = `
+        <div class="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-300 shadow-sm">
+          <p class="text-sm font-medium text-slate-600">Tidak ada agenda yang cocok dengan filter arsip.</p>
+          <p class="text-xs text-slate-500 mt-1">Ubah kombinasi label, rentang tanggal, atau klik Reset Filter.</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = items.map(({ t, isDone, isCancelled, isMissed, savedReason }) => {
+      const lblInfo = t.label ? this.getLabelInfo(t.label) : null;
+      const labelBadge = lblInfo
+        ? `<span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-mono px-2 py-0.5 rounded-md ${lblInfo.bg} ${lblInfo.text} border ${lblInfo.border} font-semibold">${this.escapeHtml(lblInfo.name)}</span>`
+        : '';
+      const recBadge = t.recurrence && t.recurrence !== "none"
+        ? `<span class="text-[10px] sm:text-[11px] font-mono text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md font-semibold">${recLabels[t.recurrence] || t.recurrence}</span>`
+        : '';
+      const statusBadge = isDone
+        ? `<span class="text-[10px] sm:text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md font-semibold flex items-center gap-1">${ICONS.checkCircle} Selesai</span>`
+        : isCancelled
+        ? `<span class="text-[10px] sm:text-[11px] font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md font-semibold flex items-center gap-1">${ICONS.alertTriangle} Dibatalkan / Kendala</span>`
+        : isMissed
+        ? `<span class="text-[10px] sm:text-[11px] font-mono text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md font-semibold flex items-center gap-1">${ICONS.alertTriangle} Terlewat</span>`
+        : `<span class="text-[10px] sm:text-[11px] font-mono text-sky-700 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md font-semibold">Terjadwal</span>`;
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-slate-300 transition-all">
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] sm:text-[11px] font-mono text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md font-semibold">
+                ${t.date || '-'} • ${t.timeStart || '--:--'} - ${t.timeEnd || '--:--'}
+              </span>
+              ${statusBadge}
+              ${labelBadge}
+              ${recBadge}
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 break-words">${this.escapeHtml(t.title)}</h4>
+            ${t.note ? `<p class="text-[11px] sm:text-xs text-slate-600 break-words">${this.escapeHtml(t.note)}</p>` : ''}
+            ${savedReason ? `
+              <div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] sm:text-xs mt-1">
+                <span class="font-bold">Kendala:</span> ${this.escapeHtml(savedReason)}
+              </div>
+            ` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0 self-end sm:self-center pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 w-full sm:w-auto justify-end">
+            ${t.date ? `
+              <button onclick="window.app.openDateInDaily('${t.date}')" class="px-2.5 py-1 sm:py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] sm:text-xs font-semibold cursor-pointer">
+                Buka Tgl
+              </button>
+            ` : ''}
+            <button onclick="window.app.duplicateTaskToToday('${t.id}')" class="px-3 py-1 sm:py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-semibold shadow-sm cursor-pointer flex items-center gap-1">
+              ${ICONS.plus}
+              <span>Jadwalkan Hari Ini</span>
             </button>
           </div>
         </div>
