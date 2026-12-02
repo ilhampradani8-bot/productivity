@@ -5086,45 +5086,101 @@ Semoga hari Bapak selalu lancar!
       // Target steps metrics
       const totalSteps = allSteps.length;
       const doneSteps = allSteps.filter(s => s.done).length;
-      const inProgSteps = allSteps.filter(s => !s.done && !s.failed && s.status !== "cancelled").length;
       const failedSteps = allSteps.filter(s => s.failed || s.status === "cancelled" || s.status === "failed").length;
+      const inProgSteps = allSteps.filter(s => !s.done && !s.failed && s.status !== "cancelled" && s.status !== "failed").length;
 
-      // Check daily tasks in that year
-      const yNum = parseInt(year.year, 10) || 2026;
+      // Hitung eksekusi agenda harian & berulang pada tahun yStr
+      const yNum = parseInt(year.year, 10) || new Date().getFullYear();
       const yStr = String(yNum);
-      const yearDailyTasks = (this.data.dailyTasks || []).filter(t => t.date && t.date.startsWith(yStr));
-      const doneDailyTasks = yearDailyTasks.filter(t => t.status === "done" || (t.completedDates && t.completedDates.some(d => d.startsWith(yStr)))).length;
-      const failedDailyTasks = yearDailyTasks.filter(t => t.status === "cancelled" || t.missedReason).length;
+      const yStart = `${yStr}-01-01`;
+      const yEnd = `${yStr}-12-31`;
 
-      const displayTotal = totalSteps > 0 ? totalSteps : yearDailyTasks.length;
-      const displayDone = totalSteps > 0 ? doneSteps : doneDailyTasks;
-      const displayFailed = totalSteps > 0 ? failedSteps : failedDailyTasks;
-      const displayInProg = totalSteps > 0 ? inProgSteps : Math.max(0, yearDailyTasks.length - doneDailyTasks - failedDailyTasks);
+      let dailyDone = 0;
+      let dailyFailed = 0;
+      let dailyInProg = 0;
+      const qDaily = {
+        1: { done: 0, failed: 0, inProg: 0 },
+        2: { done: 0, failed: 0, inProg: 0 },
+        3: { done: 0, failed: 0, inProg: 0 },
+        4: { done: 0, failed: 0, inProg: 0 }
+      };
+      const monthToQ = (mStr) => {
+        const m = parseInt(mStr, 10) || 1;
+        return m <= 3 ? 1 : m <= 6 ? 2 : m <= 9 ? 3 : 4;
+      };
+
+      (this.data.dailyTasks || []).forEach(t => {
+        const isRec = t.recurrence && t.recurrence !== "none";
+        if (!isRec) {
+          if (!t.date || !t.date.startsWith(yStr)) return;
+          const qIdx = monthToQ(t.date.slice(5, 7));
+          const isDone = t.status === "done" || (Array.isArray(t.completedDates) && t.completedDates.includes(t.date));
+          const hasCancelReason = !!(t.cancelReason || (t.cancellationReasons && Object.keys(t.cancellationReasons).length > 0));
+          const isFailed = !isDone && (t.status === "cancelled" || !!t.missedReason || hasCancelReason);
+          if (isDone) {
+            dailyDone++;
+            qDaily[qIdx].done++;
+          } else if (isFailed) {
+            dailyFailed++;
+            qDaily[qIdx].failed++;
+          } else {
+            dailyInProg++;
+            qDaily[qIdx].inProg++;
+          }
+        } else {
+          // Agenda berulang: hitung tanggal selesai & batal dalam tahun yStr
+          const compInYear = (t.completedDates || []).filter(d => d && d.startsWith(yStr));
+          const cancInYear = (t.cancelledDates || []).filter(d => d && d.startsWith(yStr));
+          compInYear.forEach(d => {
+            dailyDone++;
+            qDaily[monthToQ(d.slice(5, 7))].done++;
+          });
+          cancInYear.forEach(d => {
+            dailyFailed++;
+            qDaily[monthToQ(d.slice(5, 7))].failed++;
+          });
+          if (t.missedReason && t.date && t.date.startsWith(yStr) && !cancInYear.includes(t.date)) {
+            dailyFailed++;
+            qDaily[monthToQ(t.date.slice(5, 7))].failed++;
+          }
+          const activeInYear = (!t.date || t.date <= yEnd) && (!t.validUntil || t.validUntil >= yStart);
+          if (activeInYear && compInYear.length === 0 && cancInYear.length === 0 && !t.missedReason) {
+            const refMonth = (t.date && t.date.startsWith(yStr)) ? t.date.slice(5, 7) : "01";
+            dailyInProg++;
+            qDaily[monthToQ(refMonth)].inProg++;
+          }
+        }
+      });
+
+      const displayDone = doneSteps + dailyDone;
+      const displayFailed = failedSteps + dailyFailed;
+      const displayInProg = inProgSteps + dailyInProg;
+      const displayTotal = displayDone + displayFailed + displayInProg;
 
       const pctDone = displayTotal > 0 ? Math.round((displayDone / displayTotal) * 100) : 0;
       const failedRate = displayTotal > 0 ? Math.round((displayFailed / displayTotal) * 100) : 0;
       const inProgRate = displayTotal > 0 ? Math.max(0, 100 - pctDone - failedRate) : 0;
 
-      // Rata-rata per bulan
-      const avgPerMonth = (displayDone / 12).toFixed(1);
-      // Rata-rata per hari (pace beban kerja/target per hari dalam 365 hari)
-      const avgPerDay = (displayTotal / 365).toFixed(2);
+      // Pembagi bulan & hari berjalan yang akurat untuk tahun yNum
+      const now = new Date();
+      const currYear = now.getFullYear();
+      const elapsedMonths = yNum === currYear ? Math.max(1, now.getMonth() + 1) : 12;
+      const elapsedDays = yNum === currYear
+        ? Math.max(1, Math.floor((now - new Date(yNum, 0, 1)) / 86400000) + 1)
+        : 365;
+
+      const avgPerMonth = (displayDone / elapsedMonths).toFixed(1);
+      const avgPerDay = (displayDone / elapsedDays).toFixed(2);
 
       // 4 Quarters breakdown (Q1: Jan-Mar, Q2: Apr-Jun, Q3: Jul-Sep, Q4: Okt-Des)
       const getQuarterStats = (qIndex) => {
-        const qMonths = [
-          ['01', '02', '03'],
-          ['04', '05', '06'],
-          ['07', '08', '09'],
-          ['10', '11', '12']
-        ][qIndex - 1];
-        const qTasks = yearDailyTasks.filter(t => t.date && qMonths.includes(t.date.slice(5, 7)));
         const qSteps = allSteps.filter(s => {
           const qName = (s.quarterName || "").toUpperCase();
           return qName.includes(`Q${qIndex}`) || qName.includes(` ${qIndex}`);
         });
-        const qTotal = qSteps.length > 0 ? qSteps.length : qTasks.length;
-        const qDone = qSteps.length > 0 ? qSteps.filter(s => s.done).length : qTasks.filter(t => t.status === "done").length;
+        const qStepDone = qSteps.filter(s => s.done).length;
+        const qDone = qStepDone + qDaily[qIndex].done;
+        const qTotal = qSteps.length + qDaily[qIndex].done + qDaily[qIndex].failed + qDaily[qIndex].inProg;
         const qPct = qTotal > 0 ? Math.round((qDone / qTotal) * 100) : 0;
         return { total: qTotal, done: qDone, pct: qPct };
       };
@@ -5185,16 +5241,16 @@ Semoga hari Bapak selalu lancar!
                 <span class="text-base sm:text-xl font-black font-mono text-emerald-600">${avgPerMonth}</span>
                 <span class="text-[10px] sm:text-xs font-bold text-slate-400 font-mono">Target/Bln</span>
               </div>
-              <span class="text-[9px] sm:text-[10px] text-slate-500 block mt-0.5">Pace 12 bulan</span>
+              <span class="text-[9px] sm:text-[10px] text-slate-500 block mt-0.5">Pace ${elapsedMonths} bulan</span>
             </div>
 
             <div class="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <span class="text-[9px] sm:text-[10px] font-mono font-bold text-slate-400 uppercase block mb-0.5">Rata-Rata / Hari</span>
               <div class="flex items-baseline gap-1">
                 <span class="text-base sm:text-xl font-black font-mono text-slate-800">${avgPerDay}</span>
-                <span class="text-[10px] sm:text-xs font-bold text-slate-400 font-mono">Pace/Hari</span>
+                <span class="text-[10px] sm:text-xs font-bold text-slate-400 font-mono">Selesai/Hari</span>
               </div>
-              <span class="text-[9px] sm:text-[10px] text-slate-500 block mt-0.5">Basis 365 hari</span>
+              <span class="text-[9px] sm:text-[10px] text-slate-500 block mt-0.5">Basis ${elapsedDays} hari</span>
             </div>
 
             <div class="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/80">
@@ -5217,16 +5273,16 @@ Semoga hari Bapak selalu lancar!
                 <span class="font-bold text-emerald-700 font-mono">${pctDone}%</span>
               </div>
               <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden flex shadow-inner">
-                <div style="width: ${pctDone}%" class="bg-emerald-500 h-full transition-all" title="Selesai: ${displayDone}"></div>
-                <div style="width: ${inProgRate}%" class="bg-emerald-500 h-full transition-all" title="Dalam Proses: ${displayInProg}"></div>
+                <div style="width: ${pctDone}%" class="bg-emerald-600 h-full transition-all" title="Selesai: ${displayDone}"></div>
+                <div style="width: ${inProgRate}%" class="bg-amber-400 h-full transition-all" title="Dalam Proses: ${displayInProg}"></div>
                 <div style="width: ${failedRate}%" class="bg-rose-500 h-full transition-all" title="Kendala/Batal: ${displayFailed}"></div>
               </div>
               <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 pt-0.5 flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1 text-emerald-700 font-medium">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Selesai (${displayDone})
+                  <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Selesai (${displayDone})
                 </span>
-                <span class="inline-flex items-center gap-1 text-emerald-700 font-medium">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Proses (${displayInProg})
+                <span class="inline-flex items-center gap-1 text-amber-700 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span> Proses (${displayInProg})
                 </span>
                 <span class="inline-flex items-center gap-1 text-rose-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-rose-500"></span> Kendala (${displayFailed})
