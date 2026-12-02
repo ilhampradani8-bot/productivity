@@ -41,24 +41,19 @@
   </script>
   <link rel="stylesheet" href="./styles.css?v=20261127_04">
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-indigo-600 selection:text-white">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans selection:bg-emerald-600 selection:text-white">
 
   <!-- ================= TOP HEADER BAR ================= -->
-  <header class="w-full border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-40 px-2.5 sm:px-6 lg:px-8 h-12 sm:h-14 flex items-center justify-between gap-2 shadow-sm">
+  <header class="w-full border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-40 px-2 sm:px-3 h-11 sm:h-12 flex items-center justify-between gap-2 shadow-sm">
     
-    <!-- Brand -->
-    <div onclick="window.app.switchTab('daily')" class="flex items-center gap-2 cursor-pointer">
-      <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-indigo-600 flex items-center justify-center font-black text-xs text-white shadow-sm flex-shrink-0">
-        A
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="text-xs sm:text-sm font-black tracking-tight text-slate-900 font-mono">AURA<span class="text-indigo-600">.DESK</span></span>
-      </div>
+    <!-- Brand (No Logo) -->
+    <div onclick="window.app.switchTab('daily')" class="flex items-center cursor-pointer">
+      <span class="text-xs sm:text-sm font-black tracking-tight text-slate-900 font-mono">AGENDA<span class="text-emerald-700">.PRO</span></span>
     </div>
 
     <!-- Navigation Tab Pills (1 Kata Tiap Menu, Anti-Bentrok & Rapi) -->
     <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 flex-shrink-0">
-      <button onclick="window.app.switchTab('daily')" data-tab="daily" class="tab-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap">
+      <button onclick="window.app.switchTab('daily')" data-tab="daily" class="tab-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm transition-all cursor-pointer whitespace-nowrap">
         Harian
       </button>
       <button onclick="window.app.switchTab('meetings')" data-tab="meetings" class="tab-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
@@ -88,14 +83,14 @@
     <!-- Header Status, Action & Clock -->
     <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
       <!-- TAMBAH AGENDA BUTTON -->
-      <button onclick="window.app.openAddTaskModal()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] sm:text-xs shadow-sm transition-all flex items-center gap-1 sm:gap-1.5 cursor-pointer flex-shrink-0 whitespace-nowrap">
+      <button onclick="window.app.openAddTaskModal()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] sm:text-xs shadow-sm transition-all flex items-center gap-1 sm:gap-1.5 cursor-pointer flex-shrink-0 whitespace-nowrap">
         <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        <span>+ Agenda</span>
+        <span>Tambah</span>
       </button>
 
       <!-- Link Portal Publik -->
       <a href="/meet" target="_blank" title="Buka Portal Publik Pengajuan Jadwal" class="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors flex-shrink-0 whitespace-nowrap">
-        <svg class="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        <svg class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         <span>Portal</span>
       </a>
 
@@ -127,8 +122,8 @@
     
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
       <!-- 1. Harian -->
-      <button onclick="window.app.switchTabFromDrawer('daily')" data-drawer-tab="daily" class="drawer-pill flex items-center gap-2 p-2.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 transition-all cursor-pointer text-left">
-        <svg class="w-4 h-4 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      <button onclick="window.app.switchTabFromDrawer('daily')" data-drawer-tab="daily" class="drawer-pill flex items-center gap-2 p-2.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all cursor-pointer text-left">
+        <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         <span>Harian</span>
       </button>
 
@@ -155,13 +150,13 @@
 
       <!-- 5. Riwayat -->
       <button onclick="window.app.switchTabFromDrawer('history')" data-drawer-tab="history" class="drawer-pill flex items-center gap-2 p-2.5 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer text-left">
-        <svg class="w-4 h-4 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span>Riwayat</span>
       </button>
 
       <!-- 5b. Arsip -->
       <button onclick="window.app.switchTabFromDrawer('archive')" data-drawer-tab="archive" class="drawer-pill flex items-center gap-2 p-2.5 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer text-left">
-        <svg class="w-4 h-4 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+        <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
         <span>Arsip</span>
       </button>
 
@@ -173,7 +168,7 @@
 
       <!-- 7. Pengaturan -->
       <button onclick="window.app.switchTabFromDrawer('settings')" data-drawer-tab="settings" class="drawer-pill flex items-center gap-2 p-2.5 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer text-left">
-        <svg class="w-4 h-4 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         <span>Pengaturan</span>
       </button>
     </div>
@@ -181,19 +176,19 @@
     <!-- Quick Utilities inside Drawer -->
     <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
       <a href="/meet" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors">
-        <svg class="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        <svg class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         <span>Portal</span>
       </a>
       <button onclick="window.app.lockDashboard()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 cursor-pointer">
         <svg class="w-3.5 h-3.5 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        <span>Kunci PIN</span>
+        <span>Kunci</span>
       </button>
     </div>
   </div>
 
   <!-- Mobile Tab Navigation Bar -->
   <div class="lg:hidden flex items-center gap-1 bg-white border-b border-slate-200 px-2 py-1.5 overflow-x-auto shadow-2xs no-scrollbar">
-    <button onclick="window.app.switchTab('daily')" data-tab="daily" class="tab-pill px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white whitespace-nowrap flex-shrink-0 cursor-pointer">Harian</button>
+    <button onclick="window.app.switchTab('daily')" data-tab="daily" class="tab-pill px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white whitespace-nowrap flex-shrink-0 cursor-pointer">Harian</button>
     <button onclick="window.app.switchTab('meetings')" data-tab="meetings" class="tab-pill px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap flex-shrink-0 cursor-pointer">Permohonan</button>
     <button onclick="window.app.switchTab('monthly')" data-tab="monthly" class="tab-pill px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap flex-shrink-0 cursor-pointer">Bulanan</button>
     <button onclick="window.app.switchTab('roadmap')" data-tab="roadmap" class="tab-pill px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap flex-shrink-0 cursor-pointer">Roadmap</button>
@@ -204,7 +199,7 @@
   </div>
 
   <!-- ================= MAIN FULLWIDTH CONTAINER ================= -->
-  <main class="flex-1 w-full px-2.5 sm:px-6 lg:px-8 py-3 sm:py-5">
+  <main class="flex-1 w-full px-2 sm:px-3 py-2 sm:py-3">
     
     <!-- ================= VIEW 1: AGENDA HARIAN ================= -->
     <div id="view-daily" class="view-section">
@@ -220,24 +215,24 @@
               <span id="missed-tasks-banner-text" class="font-medium">Terdapat agenda yang terlewat belum dievaluasi kendalanya.</span>
             </div>
             <button onclick="window.app.openFirstUnaddressedMissedTask()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-[11px] whitespace-nowrap cursor-pointer shadow-sm">
-              Isi Kendala Sekarang
+              Kendala
             </button>
           </div>
 
           <!-- Daily Header & Quick Action Bar -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 bg-white border border-slate-200 rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 shadow-sm">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-indigo-600 flex-shrink-0"></span>
+              <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-600 flex-shrink-0"></span>
               <h2 class="text-xs sm:text-sm font-bold text-slate-900 font-mono tracking-tight truncate">AGENDA HARIAN EKSEKUTIF</h2>
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap sm:flex-nowrap justify-start sm:justify-end">
-              <button onclick="window.app.presetSleepSchedule()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[11px] sm:text-xs font-semibold flex items-center gap-1 cursor-pointer transition-all shadow-xs flex-shrink-0" title="Pasang alokasi waktu istirahat & tidur eksekutif rutin 23:00 - 05:00 WIB">
-                <svg class="w-3.5 h-3.5 text-purple-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                <span>Set Waktu Tidur</span>
+              <button onclick="window.app.presetSleepSchedule()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] sm:text-xs font-semibold flex items-center gap-1 cursor-pointer transition-all shadow-xs flex-shrink-0" title="Pasang alokasi waktu istirahat & tidur eksekutif rutin 23:00 - 05:00 WIB">
+                <svg class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <span>Tidur</span>
               </button>
-              <button onclick="window.app.openAddTaskModal()" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shadow-sm transition-all cursor-pointer flex-shrink-0">
+              <button onclick="window.app.openAddTaskModal()" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] sm:text-xs flex items-center gap-1 sm:gap-1.5 shadow-sm transition-all cursor-pointer flex-shrink-0">
                 <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                <span>+ Tambah Agenda</span>
+                <span>Tambah</span>
               </button>
             </div>
           </div>
@@ -251,7 +246,7 @@
               
               <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-lg px-2 sm:px-2.5 py-1 shadow-2xs">
                 <input type="date" id="date-input" class="bg-transparent text-slate-800 font-mono text-xs focus:outline-none cursor-pointer">
-                <span id="header-date-day-display" class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-bold font-mono text-[11px] sm:text-xs border border-indigo-200 whitespace-nowrap shadow-2xs">
+                <span id="header-date-day-display" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-bold font-mono text-[11px] sm:text-xs border border-emerald-200 whitespace-nowrap shadow-2xs">
                   <!-- e.g. Jumat, 27 Nov 2026 -->
                 </span>
               </div>
@@ -259,15 +254,15 @@
               <button id="btn-nav-next" title="Hari Berikutnya" class="p-1 sm:p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </button>
-              <button id="btn-nav-today" class="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-indigo-700 font-semibold cursor-pointer text-xs">Hari Ini</button>
+              <button id="btn-nav-today" class="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-emerald-700 font-semibold cursor-pointer text-xs">Hari</button>
               <button type="button" onclick="window.app.resetDailyOrder()" title="Reset urutan sesuai jam mulai kronologis" class="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer text-xs flex items-center gap-1 shadow-2xs">
                 <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span>Urut Jam</span>
+                <span>Urutkan</span>
               </button>
             </div>
 
             <div class="flex items-center gap-2">
-              <input type="text" id="search-input" placeholder="Cari agenda atau catatan..." class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-lg px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-600">
+              <input type="text" id="search-input" placeholder="Cari agenda atau catatan..." class="w-full sm:w-64 bg-slate-50 border border-slate-200 rounded-lg px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-600">
             </div>
           </div>
 
@@ -283,8 +278,8 @@
           <!-- Briefing Sekertaris & Suara -->
           <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
             <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-              <span class="text-xs font-bold uppercase tracking-wider font-mono text-indigo-700">Briefing Harian</span>
-              <button id="btn-voice-briefing" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors flex items-center gap-1 cursor-pointer font-medium">
+              <span class="text-xs font-bold uppercase tracking-wider font-mono text-emerald-700">Briefing Harian</span>
+              <button id="btn-voice-briefing" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors flex items-center gap-1 cursor-pointer font-medium">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                 Dengarkan
               </button>
@@ -305,7 +300,7 @@
               </div>
               <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
                 <span class="text-[10px] text-slate-500 block">Total Agenda</span>
-                <span id="stat-daily-total" class="text-base font-bold text-indigo-700">0</span>
+                <span id="stat-daily-total" class="text-base font-bold text-emerald-700">0</span>
               </div>
               <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
                 <span class="text-[10px] text-slate-500 block">5Y Plan</span>
@@ -324,7 +319,7 @@
               Semua agenda terlaksana atau belum ada tugas yang terlewat.
             </p>
             <button onclick="window.app.switchTab('history')" class="w-full py-1.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-xs rounded-xl transition-colors flex items-center justify-center gap-1 cursor-pointer border border-slate-200">
-              <span>Buka Riwayat & Evaluasi Kendala</span>
+              <span>Riwayat</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </div>
@@ -351,15 +346,15 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-slate-200 rounded-xl p-3 sm:p-4 shadow-sm">
         <div>
           <div class="flex items-center gap-2">
-            <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-indigo-600"></span>
+            <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-emerald-600"></span>
             <h2 class="text-xs sm:text-sm font-bold text-slate-900 font-mono tracking-tight uppercase">Roadmap Strategis</h2>
           </div>
           <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Kelola target dan rencana kerja tahunan mandiri. Bebas diedit kapan saja.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="window.app.openAdd5YYearModal()" class="px-3 py-1.5 rounded-lg sm:rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
+          <button onclick="window.app.openAdd5YYearModal()" class="px-3 py-1.5 rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            <span>+ Tambah Tahun</span>
+            <span>Tambah</span>
           </button>
         </div>
       </div>
@@ -375,7 +370,7 @@
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 flex-shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 flex-shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div>
@@ -388,12 +383,12 @@
         <!-- Filter Pills & Search in History -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 mt-3 border-t border-slate-200">
           <div class="flex items-center gap-1.5 flex-wrap text-xs">
-            <button onclick="window.app.setHistoryFilter('all')" id="btn-hist-all" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-medium cursor-pointer shadow-sm">Semua</button>
-            <button onclick="window.app.setHistoryFilter('frequent')" id="btn-hist-frequent" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer border border-slate-200">Sering Diulang</button>
-            <button onclick="window.app.setHistoryFilter('missed')" id="btn-hist-missed" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer border border-slate-200">Ada Kendala / Terlewat</button>
+            <button onclick="window.app.setHistoryFilter('all')" id="btn-hist-all" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-medium cursor-pointer shadow-sm">Semua</button>
+            <button onclick="window.app.setHistoryFilter('frequent')" id="btn-hist-frequent" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer border border-slate-200">Berulang</button>
+            <button onclick="window.app.setHistoryFilter('missed')" id="btn-hist-missed" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer border border-slate-200">Kendala</button>
             <button onclick="window.app.setHistoryFilter('done')" id="btn-hist-done" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer border border-slate-200">Selesai</button>
           </div>
-          <input type="text" id="history-search-input" oninput="window.app.onHistorySearch(event)" placeholder="Cari dalam riwayat..." class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-600 w-full sm:w-64">
+          <input type="text" id="history-search-input" oninput="window.app.onHistorySearch(event)" placeholder="Cari dalam riwayat..." class="bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-600 w-full sm:w-64">
         </div>
       </div>
 
@@ -408,7 +403,7 @@
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 flex-shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 flex-shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
             </div>
             <div>
@@ -417,32 +412,32 @@
             </div>
           </div>
           <div class="flex items-center gap-2 self-start sm:self-center flex-wrap">
-            <span id="archive-count-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-mono font-bold">0 Agenda</span>
-            <button type="button" onclick="window.app.downloadArchiveJson()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer shadow-sm">Download JSON (AI)</button>
-            <button type="button" onclick="window.app.resetArchiveFilters()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer">Reset Filter</button>
+            <span id="archive-count-badge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-bold">0 Agenda</span>
+            <button type="button" onclick="window.app.downloadArchiveJson()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer shadow-sm">Unduh</button>
+            <button type="button" onclick="window.app.resetArchiveFilters()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer">Reset</button>
           </div>
         </div>
 
         <!-- Quick Date Presets & Label Pills -->
         <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-slate-200 text-xs">
           <span class="text-[11px] font-mono font-bold text-slate-500 uppercase mr-1">Cepat:</span>
-          <button type="button" onclick="window.app.setArchiveDatePreset('all')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">Semua Tanggal</button>
-          <button type="button" onclick="window.app.setArchiveDatePreset('today')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">Hari Ini</button>
-          <button type="button" onclick="window.app.setArchiveDatePreset('7d')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">7 Hari Terakhir</button>
-          <button type="button" onclick="window.app.setArchiveDatePreset('month')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">Bulan Ini</button>
+          <button type="button" onclick="window.app.setArchiveDatePreset('all')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">Semua</button>
+          <button type="button" onclick="window.app.setArchiveDatePreset('today')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">Hari</button>
+          <button type="button" onclick="window.app.setArchiveDatePreset('7d')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">7Hari</button>
+          <button type="button" onclick="window.app.setArchiveDatePreset('month')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium cursor-pointer">Bulan</button>
         </div>
 
         <!-- Multi-Filter Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
           <div>
             <label class="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">Label</label>
-            <select id="archive-filter-label" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600">
+            <select id="archive-filter-label" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600">
               <option value="all">Semua Label</option>
             </select>
           </div>
           <div>
             <label class="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">Status</label>
-            <select id="archive-filter-status" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600">
+            <select id="archive-filter-status" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600">
               <option value="all">Semua Status</option>
               <option value="done">Selesai</option>
               <option value="todo">Terjadwal / Aktif</option>
@@ -452,15 +447,15 @@
           </div>
           <div>
             <label class="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">Dari Tanggal</label>
-            <input type="date" id="archive-filter-date-from" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600">
+            <input type="date" id="archive-filter-date-from" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600">
           </div>
           <div>
             <label class="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">Sampai Tanggal</label>
-            <input type="date" id="archive-filter-date-to" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600">
+            <input type="date" id="archive-filter-date-to" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600">
           </div>
           <div>
             <label class="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">Pengulangan</label>
-            <select id="archive-filter-recurrence" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600">
+            <select id="archive-filter-recurrence" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600">
               <option value="all">Semua</option>
               <option value="none">Sekali Saja</option>
               <option value="daily">Harian</option>
@@ -471,7 +466,7 @@
           </div>
           <div>
             <label class="block text-[10px] font-mono font-bold text-slate-500 uppercase mb-1">Urutkan</label>
-            <select id="archive-sort-by" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600">
+            <select id="archive-sort-by" onchange="window.app.onArchiveFilterChange()" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600">
               <option value="date_desc">Tanggal Terbaru</option>
               <option value="date_asc">Tanggal Terlama</option>
               <option value="time_asc">Jam Mulai</option>
@@ -481,7 +476,7 @@
         </div>
 
         <div>
-          <input type="text" id="archive-filter-search" oninput="window.app.onArchiveFilterChange()" placeholder="Cari judul, catatan, label, atau isi kendala..." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-600">
+          <input type="text" id="archive-filter-search" oninput="window.app.onArchiveFilterChange()" placeholder="Cari judul, catatan, label, atau isi kendala..." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-600">
         </div>
       </div>
 
@@ -511,37 +506,37 @@
           <div class="flex items-center gap-2 flex-wrap">
             <button onclick="window.app.sendTestUpcomingTaskWA()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm" title="Kirim uji coba pengingat agenda ke nomor WhatsApp Anda">
               <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-              Tes Pengingat Agenda
+              Uji
             </button>
             <button onclick="window.app.sendTestMissedTaskWA()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold border border-rose-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
               <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-              Tes Alert Terlewat
+              Uji
             </button>
             <button onclick="window.app.sendDailyBriefingToWA()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-              Briefing Pagi
+              Pagi
             </button>
-            <button onclick="window.app.sendEveningRecapToWA()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <button onclick="window.app.sendEveningRecapToWA()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-              Rekap Malam
+              Malam
             </button>
           </div>
         </div>
       </div>
 
       <!-- ================= KARTU PENGATURAN ALARM HP SAMSUNG A10s ================= -->
-      <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700 text-white rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+      <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 border border-slate-700 text-white rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
         
         <!-- Header Kartu Alarm HP -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-700/80 pb-3.5">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-400 flex-shrink-0 shadow-inner">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 flex-shrink-0 shadow-inner">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0zM7 3l-4 4m18-4l-4 4"/></svg>
             </div>
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="text-sm sm:text-base font-black tracking-tight text-white font-mono uppercase">Pusat Kontrol & Aturan Alarm HP Samsung A10s</h2>
-                <span class="px-2 py-0.5 rounded-full bg-indigo-500/30 border border-indigo-400/50 text-indigo-300 text-[10px] font-mono font-bold">SM-A107F</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-[10px] font-mono font-bold">SM-A107F</span>
               </div>
               <p class="text-xs text-slate-300 mt-0.5">Konfigurasi kapan alarm berdering otomatis di HP Samsung dan sinkronisasi live ke database.</p>
             </div>
@@ -561,7 +556,7 @@
 
         <!-- Callout Penjelasan Kapan Alarm Nyala -->
         <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-2 text-xs">
-          <div class="flex items-center gap-2 text-indigo-300 font-bold font-mono uppercase tracking-wide text-[11px] sm:text-xs">
+          <div class="flex items-center gap-2 text-emerald-300 font-bold font-mono uppercase tracking-wide text-[11px] sm:text-xs">
             <svg class="w-4 h-4 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Kapan Saja Alarm di HP Samsung Anda Berdering?</span>
           </div>
@@ -575,11 +570,11 @@
               <span>Alarm berdering 5, 10, atau 15 menit sebelum agenda dimulai untuk persiapan berkas atau transit.</span>
             </div>
             <div class="flex items-start gap-1.5">
-              <span class="text-indigo-400 font-bold flex-shrink-0">3. Saat Agenda Berakhir:</span>
+              <span class="text-emerald-400 font-bold flex-shrink-0">3. Saat Agenda Berakhir:</span>
               <span>Alarm berdering saat durasi tugas selesai sebagai pengingat evaluasi atau checklist selesai.</span>
             </div>
             <div class="flex items-start gap-1.5">
-              <span class="text-purple-400 font-bold flex-shrink-0">4. Bangun Tidur Pagi:</span>
+              <span class="text-emerald-400 font-bold flex-shrink-0">4. Bangun Tidur Pagi:</span>
               <span>Alarm berdering tepat saat waktu alokasi tidur dinamis (6 jam / istirahat) berakhir.</span>
             </div>
           </div>
@@ -603,7 +598,7 @@
               <span class="text-xs font-bold text-white block">Peringatan Persiapan Awal</span>
               <span class="text-[11px] text-slate-400">Alarm berdering beberapa menit sebelum agenda dimulai.</span>
             </div>
-            <select id="alarm-ring-before-minutes" class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-indigo-400 cursor-pointer">
+            <select id="alarm-ring-before-minutes" class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-emerald-400 cursor-pointer">
               <option value="0">0 Menit (Hanya Mulai)</option>
               <option value="5">5 Menit Sebelum</option>
               <option value="10">10 Menit Sebelum</option>
@@ -634,20 +629,20 @@
         <!-- Tombol Aksi Kontrol HP -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-700/80">
           <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap">
-            <button onclick="window.app.saveAlarmSettings()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <button onclick="window.app.saveAlarmSettings()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Simpan Aturan Alarm HP</span>
+              <span>Simpan</span>
             </button>
             <button onclick="window.app.syncPhoneAlarms()" class="w-full sm:w-auto px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer" title="Paksa HP Samsung menarik jadwal terbaru">
-              <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Sinkronkan ke HP</span>
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Sinkron</span>
             </button>
           </div>
 
           <div class="flex items-center gap-2 w-full sm:w-auto justify-end flex-wrap">
             <button onclick="window.app.testDeviceAlarm()" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer" title="Kirim sinyal uji coba alarm ke HP Samsung">
               <svg class="w-4 h-4 text-rose-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              <span>Tes Alarm di HP</span>
+              <span>Uji</span>
             </button>
             <a href="/download/AuraDeskAlarm.apk" download class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow transition-all flex items-center justify-center gap-1.5 cursor-pointer" title="Unduh installer APK Android untuk HP Samsung">
               <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -687,7 +682,7 @@
 
         <!-- Kartu 2: Aturan Jadwal Otomatis & Notifikasi Terlewat -->
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
-          <h3 class="text-xs sm:text-sm font-bold text-indigo-700 flex items-center gap-2 font-mono uppercase">
+          <h3 class="text-xs sm:text-sm font-bold text-emerald-700 flex items-center gap-2 font-mono uppercase">
             <span>02.</span> Jadwal & Peringatan Otomatis
           </h3>
 
@@ -723,10 +718,10 @@
             </div>
           </div>
 
-          <!-- Aturan 1: Briefing Pagi -->
+          <!-- Aturan 1: Pagi -->
           <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
             <div>
-              <span class="text-xs font-bold text-slate-800 block">Briefing Pagi Hari</span>
+              <span class="text-xs font-bold text-slate-800 block">Pagi Hari</span>
               <span class="text-[11px] text-slate-500">Rekap seluruh agenda harian bebas bentrok.</span>
             </div>
             <div class="flex items-center gap-2">
@@ -738,7 +733,7 @@
           <!-- Aturan 2: Evaluasi Malam -->
           <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
             <div>
-              <span class="text-xs font-bold text-slate-800 block">Evaluasi & Rekap Malam</span>
+              <span class="text-xs font-bold text-slate-800 block">Evaluasi & Malam</span>
               <span class="text-[11px] text-slate-500">Laporan capaian tugas dan evaluasi produktivitas.</span>
             </div>
             <div class="flex items-center gap-2">
@@ -762,8 +757,8 @@
           </div>
 
           <!-- Tombol Simpan -->
-          <button onclick="window.app.saveNotificationSettings()" class="w-full py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors cursor-pointer text-center">
-            Simpan Seluruh Aturan Notifikasi
+          <button onclick="window.app.saveNotificationSettings()" class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-sm transition-colors cursor-pointer text-center">
+            Simpan
           </button>
         </div>
 
@@ -789,7 +784,7 @@
           </p>
           <div class="flex flex-col gap-2 pt-1">
             <button id="btn-export-backup" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors text-center cursor-pointer font-medium">
-              Ekspor File JSON
+              Ekspor
             </button>
             <label class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors text-center cursor-pointer font-medium block">
               Impor File JSON
@@ -814,16 +809,16 @@
                 <h2 class="text-sm sm:text-base font-bold text-slate-900">Permohonan Pertemuan & Konsultasi Publik</h2>
                 <span id="meetings-pending-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 font-mono">0 Menunggu</span>
               </div>
-              <p class="text-xs text-slate-600 mt-0.5">Pengajuan jadwal pertemuan atau konsultasi hukum dari klien via portal publik <span class="font-mono text-indigo-600 font-semibold">meet.ilhampradani.me</span>.</p>
+              <p class="text-xs text-slate-600 mt-0.5">Pengajuan jadwal pertemuan atau konsultasi hukum dari klien via portal publik <span class="font-mono text-emerald-600 font-semibold">meet.ilhampradani.me</span>.</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="window.app.fetchMeetingRequests()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <button onclick="window.app.fetchMeetingRequests()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
               <span>Segarkan</span>
             </button>
             <a href="/meet" target="_blank" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm">
-              <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               <span>Portal Publik</span>
             </a>
           </div>
@@ -832,8 +827,8 @@
 
       <!-- Meetings Filter Tabs -->
       <div class="flex items-center gap-1.5 border-b border-slate-200 pb-2">
-        <button onclick="window.app.filterMeetings('all')" data-meeting-filter="all" class="meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer shadow-sm">Semua</button>
-        <button onclick="window.app.filterMeetings('pending')" data-meeting-filter="pending" class="meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Menunggu Konfirmasi</button>
+        <button onclick="window.app.filterMeetings('all')" data-meeting-filter="all" class="meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white cursor-pointer shadow-sm">Semua</button>
+        <button onclick="window.app.filterMeetings('pending')" data-meeting-filter="pending" class="meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Menunggu</button>
         <button onclick="window.app.filterMeetings('approved')" data-meeting-filter="approved" class="meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Disetujui</button>
         <button onclick="window.app.filterMeetings('declined')" data-meeting-filter="declined" class="meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Ditolak</button>
       </div>
@@ -847,16 +842,16 @@
     <!-- ================= VIEW 7: PENGATURAN LABEL & KATEGORI ================= -->
     <div id="view-settings" class="view-section hidden space-y-5">
       <!-- Banner Halaman Pengaturan -->
-      <div class="bg-gradient-to-r from-indigo-50 via-white to-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="bg-gradient-to-r from-emerald-50 via-white to-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-100 border border-indigo-200 flex items-center justify-center text-indigo-700 flex-shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-700 flex-shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </div>
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="text-sm sm:text-base font-bold text-slate-900">Pengaturan Kategori & Label Agenda</h2>
-                <span id="settings-labels-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200 font-mono">5 Label Aktif</span>
+                <span id="settings-labels-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono">5 Label Aktif</span>
               </div>
               <p class="text-xs text-slate-600 mt-0.5">Kelola nama label, palet warna, dan kategori agenda kerja eksekutif secara terpusat.</p>
             </div>
@@ -864,7 +859,7 @@
           <div class="flex items-center gap-2">
             <button onclick="window.app.resetLabelsToDefault()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer border border-slate-200 shadow-2xs">
               <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Pulihkan Standar</span>
+              <span>Pulihkan</span>
             </button>
           </div>
         </div>
@@ -877,10 +872,10 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 pb-3">
             <h3 id="form-label-title" class="text-xs sm:text-sm font-bold text-slate-900 font-mono flex items-center gap-2">
-              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
               <span>TAMBAH LABEL BARU</span>
             </h3>
-            <button id="btn-cancel-edit-label" type="button" onclick="window.app.cancelEditLabel()" class="hidden text-xs text-slate-500 hover:text-slate-800 cursor-pointer font-medium">Batal Ubah</button>
+            <button id="btn-cancel-edit-label" type="button" onclick="window.app.cancelEditLabel()" class="hidden text-xs text-slate-500 hover:text-slate-800 cursor-pointer font-medium">Batal</button>
           </div>
 
           <form id="form-manage-label" onsubmit="window.app.saveLabelForm(event)" class="space-y-4">
@@ -889,7 +884,7 @@
             <div>
               <label class="block text-[11px] font-bold text-slate-600 uppercase font-mono mb-1.5">Nama Label:</label>
               <input type="text" id="label-form-name" required placeholder="Contoh: Belajar CPNS, Sidang Perdata, Proyek IT" 
-                     class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-sm font-medium">
+                     class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 shadow-sm font-medium">
             </div>
 
             <div>
@@ -902,15 +897,15 @@
             <div>
               <label class="block text-[11px] font-bold text-slate-600 uppercase font-mono mb-1.5">Pratinjau Badge:</label>
               <div id="label-preview-badge-container" class="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-center">
-                <span id="label-preview-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span id="label-preview-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Pratinjau Label
                 </span>
               </div>
             </div>
 
-            <button type="submit" id="btn-submit-label" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm cursor-pointer flex items-center justify-center gap-1.5">
+            <button type="submit" id="btn-submit-label" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm cursor-pointer flex items-center justify-center gap-1.5">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span id="btn-submit-label-text">Simpan Label</span>
+              <span id="btn-submit-label-text">Simpan</span>
             </button>
           </form>
         </div>
@@ -971,7 +966,7 @@
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1">
         <div class="flex items-center justify-between font-mono text-[11px] text-slate-500">
           <span id="missed-modal-date">Tanggal: --</span>
-          <span id="missed-modal-time" class="font-bold text-indigo-700">09:00 - 10:30 WIB</span>
+          <span id="missed-modal-time" class="font-bold text-emerald-700">09:00 - 10:30 WIB</span>
         </div>
         <h4 id="missed-modal-title" class="font-bold text-slate-900 text-sm">--</h4>
       </div>
@@ -980,11 +975,11 @@
       <div class="space-y-1.5">
         <label class="block text-[11px] font-bold text-slate-600 uppercase font-mono">Pilih Kendala Cepat:</label>
         <div class="flex flex-wrap gap-1.5 text-[11px]">
-          <button type="button" onclick="window.app.setMissedQuickReason('Kendala Teknis / Hardware / Jaringan')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Kendala Teknis</button>
-          <button type="button" onclick="window.app.setMissedQuickReason('Meeting / Panggilan Mendesak Tak Terduga')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Meeting Mendadak</button>
-          <button type="button" onclick="window.app.setMissedQuickReason('Prioritas Bergeser ke Urgensi Lain')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Prioritas Berubah</button>
-          <button type="button" onclick="window.app.setMissedQuickReason('Kondisi Kesehatan / Istirahat Eksekutif')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Kesehatan / Lelah</button>
-          <button type="button" onclick="window.app.setMissedQuickReason('Menunggu Konfirmasi / Data Pihak Ketiga')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Menunggu Pihak Lain</button>
+          <button type="button" onclick="window.app.setMissedQuickReason('Kendala Teknis / Hardware / Jaringan')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Teknis</button>
+          <button type="button" onclick="window.app.setMissedQuickReason('Meeting / Panggilan Mendesak Tak Terduga')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Meeting</button>
+          <button type="button" onclick="window.app.setMissedQuickReason('Prioritas Bergeser ke Urgensi Lain')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Prioritas</button>
+          <button type="button" onclick="window.app.setMissedQuickReason('Kondisi Kesehatan / Istirahat Eksekutif')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Lelah</button>
+          <button type="button" onclick="window.app.setMissedQuickReason('Menunggu Konfirmasi / Data Pihak Ketiga')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer">Menunggu</button>
         </div>
       </div>
 
@@ -992,21 +987,21 @@
       <div class="space-y-1">
         <label class="block text-[11px] font-bold text-slate-600 uppercase font-mono">Deskripsi Kendala & Solusi:</label>
         <textarea id="missed-modal-reason-input" rows="3" placeholder="Tuliskan kendala spesifik atau alasan mengapa agenda ini tidak dapat diselesaikan tepat waktu..." 
-          class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-sm leading-relaxed"></textarea>
+          class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 shadow-sm leading-relaxed"></textarea>
       </div>
 
       <!-- Modal Footer -->
       <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-200">
-        <button onclick="window.app.saveMissedReasonAndReschedule()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold cursor-pointer flex items-center justify-center gap-1.5">
-          <span>Jadwalkan Ulang ke Besok</span>
+        <button onclick="window.app.saveMissedReasonAndReschedule()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold cursor-pointer flex items-center justify-center gap-1.5">
+          <span>Besok</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
           <button onclick="window.app.closeMissedReasonModal()" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
             Batal
           </button>
-          <button onclick="window.app.saveMissedReason()" class="flex-1 sm:flex-initial px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
-            Simpan Alasan
+          <button onclick="window.app.saveMissedReason()" class="flex-1 sm:flex-initial px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+            Simpan
           </button>
         </div>
       </div>
@@ -1037,7 +1032,7 @@
       <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
         <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
           <span id="cancel-modal-date">Tanggal: --</span>
-          <span id="cancel-modal-time" class="font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">--</span>
+          <span id="cancel-modal-time" class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">--</span>
         </div>
         <h4 id="cancel-modal-title" class="font-bold text-slate-900 text-sm">--</h4>
       </div>
@@ -1048,20 +1043,20 @@
           Pilihan Cepat Alasan Pembatalan:
         </label>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="window.app.selectCancelReasonPreset('Kendala teknis mendadak')" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 border border-slate-200 transition-colors text-slate-700 font-medium cursor-pointer">
-            Kendala teknis mendadak
+          <button type="button" onclick="window.app.selectCancelReasonPreset('Teknis')" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 border border-slate-200 transition-colors text-slate-700 font-medium cursor-pointer">
+            Teknis
           </button>
-          <button type="button" onclick="window.app.selectCancelReasonPreset('Prioritas dialihkan ke urusan lain')" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 border border-slate-200 transition-colors text-slate-700 font-medium cursor-pointer">
-            Prioritas dialihkan
+          <button type="button" onclick="window.app.selectCancelReasonPreset('Prioritas ke urusan lain')" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 border border-slate-200 transition-colors text-slate-700 font-medium cursor-pointer">
+            Prioritas
           </button>
           <button type="button" onclick="window.app.selectCancelReasonPreset('Jadwal ditunda / reschedule pihak lain')" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 border border-slate-200 transition-colors text-slate-700 font-medium cursor-pointer">
-            Reschedule pihak lain
+            Reschedule
           </button>
           <button type="button" onclick="window.app.selectCancelReasonPreset('Kondisi fisik kurang fit / butuh istirahat')" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 border border-slate-200 transition-colors text-slate-700 font-medium cursor-pointer">
-            Kurang fit / butuh istirahat
+            Istirahat
           </button>
           <button type="button" onclick="window.app.selectCancelReasonPreset('Pekerjaan sudah selesai lebih awal')" class="px-2.5 py-1 rounded-lg text-xs bg-slate-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 border border-slate-200 transition-colors text-slate-700 font-medium cursor-pointer">
-            Selesai lebih awal
+            Selesai
           </button>
         </div>
       </div>
@@ -1082,7 +1077,7 @@
         </button>
         <button type="button" onclick="window.app.confirmCancelTask()" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          <span>Konfirmasi Batalkan</span>
+          <span>Batalkan</span>
         </button>
       </div>
 
@@ -1113,11 +1108,11 @@
       <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
         <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 flex-wrap gap-1">
           <span id="delete-modal-date" class="font-medium text-slate-600">Tanggal: --</span>
-          <span id="delete-modal-time" class="font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">--:-- WIB</span>
+          <span id="delete-modal-time" class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">--:-- WIB</span>
         </div>
         <h4 id="delete-modal-title" class="font-bold text-slate-900 text-sm">--</h4>
         <div class="flex items-center gap-2 pt-1 flex-wrap text-[11px]">
-          <span id="delete-modal-recurrence-badge" class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono font-semibold">Berulang</span>
+          <span id="delete-modal-recurrence-badge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-semibold">Berulang</span>
           <span id="delete-modal-completed-badge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-semibold">0 Riwayat Selesai</span>
         </div>
       </div>
@@ -1127,18 +1122,18 @@
         
         <!-- Opsi 1: Rekomendasi Utama (Amankan yang sudah dicoret, hapus masa depan/yang belum) -->
         <button type="button" onclick="window.app.confirmDeleteRecurringFuture()" 
-          class="w-full text-left p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/60 hover:bg-indigo-50 transition-all cursor-pointer group shadow-sm">
+          class="w-full text-left p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50/60 hover:bg-emerald-50 transition-all cursor-pointer group shadow-sm">
           <div class="flex items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono text-[9px] font-bold uppercase">Rekomendasi</span>
-                <span class="font-bold text-xs sm:text-sm text-indigo-950">Hapus Jadwal ke Depan Saja (Amankan Riwayat Selesai)</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono text-[9px] font-bold uppercase">Rekomendasi</span>
+                <span class="font-bold text-xs sm:text-sm text-emerald-950">Hapus Jadwal ke Depan Saja (Amankan Riwayat Selesai)</span>
               </div>
               <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">
                 Jadwal yang <b>sudah dicoret selesai</b> di masa lalu <b>TETAP TERSIMPAN AMAN</b> di riwayat. Hanya jadwal yang belum dicoret di hari ini dan masa depan yang dihapus.
               </p>
             </div>
-            <svg class="w-5 h-5 text-indigo-600 group-hover:translate-x-1 transition-transform flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <svg class="w-5 h-5 text-emerald-600 group-hover:translate-x-1 transition-transform flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </div>
         </button>
 
@@ -1189,7 +1184,7 @@
       <!-- Modal Header -->
       <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
           <h3 class="text-xs sm:text-sm font-bold text-slate-900 font-mono uppercase tracking-wider">PEMILIH JAM BULAT</h3>
         </div>
         <button onclick="window.app.closeClockPicker()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
@@ -1199,7 +1194,7 @@
 
       <!-- Digital Readout Display -->
       <div class="flex items-center justify-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl py-2.5 px-4 shadow-sm">
-        <button id="clock-btn-mode-hour" onclick="window.app.setClockUnit('hour')" class="text-3xl font-black font-mono text-indigo-700 bg-white border border-indigo-200 shadow-sm rounded-xl px-3 py-1 cursor-pointer transition-all">
+        <button id="clock-btn-mode-hour" onclick="window.app.setClockUnit('hour')" class="text-3xl font-black font-mono text-emerald-700 bg-white border border-emerald-200 shadow-sm rounded-xl px-3 py-1 cursor-pointer transition-all">
           09
         </button>
         <span class="text-2xl font-bold text-slate-400">:</span>
@@ -1214,7 +1209,7 @@
             SIANG
           </button>
           <button id="clock-btn-night" onclick="window.app.setClockPeriod('night')" class="px-2 py-1 rounded text-slate-500 hover:text-slate-800 cursor-pointer flex items-center gap-1">
-            <svg class="w-3 h-3 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg class="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
             MALAM
           </button>
         </div>
@@ -1244,8 +1239,8 @@
         <button onclick="window.app.closeClockPicker()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
           Batal
         </button>
-        <button onclick="window.app.applyClockPicker()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
-          Terapkan Jam
+        <button onclick="window.app.applyClockPicker()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+          Terapkan
         </button>
       </div>
 
@@ -1259,7 +1254,7 @@
       <!-- Header Modal Tanggal -->
       <div class="flex items-center justify-between border-b border-slate-200 px-4 py-3 bg-slate-50/80">
         <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           <h3 class="text-xs sm:text-sm font-bold text-slate-900 font-mono tracking-wide">PILIH TANGGAL (INDONESIA)</h3>
         </div>
         <button type="button" onclick="window.app.closeCustomDatePicker()" aria-label="Tutup Kalender" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer">
@@ -1272,19 +1267,19 @@
         
         <!-- Preset Cepat Tanggal -->
         <div class="flex items-center justify-between gap-1.5 flex-wrap">
-          <button type="button" onclick="window.app.setDatePickerPreset('today')" class="flex-1 py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Hari Ini</button>
-          <button type="button" onclick="window.app.setDatePickerPreset('tomorrow')" class="flex-1 py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Besok</button>
-          <button type="button" onclick="window.app.setDatePickerPreset('next_monday')" class="flex-1 py-1 px-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Senin Depan</button>
-          <button type="button" onclick="window.app.setDatePickerPreset('next_week')" class="flex-1 py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Minggu Depan</button>
+          <button type="button" onclick="window.app.setDatePickerPreset('today')" class="flex-1 py-1 px-2 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Hari</button>
+          <button type="button" onclick="window.app.setDatePickerPreset('tomorrow')" class="flex-1 py-1 px-2 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Besok</button>
+          <button type="button" onclick="window.app.setDatePickerPreset('next_monday')" class="flex-1 py-1 px-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Senin Depan</button>
+          <button type="button" onclick="window.app.setDatePickerPreset('next_week')" class="flex-1 py-1 px-2 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 text-[11px] font-semibold transition-all cursor-pointer text-center">Minggu Depan</button>
         </div>
 
         <!-- Month Navigation Bar -->
         <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <button type="button" onclick="window.app.prevDatePickerMonth()" title="Bulan Sebelumnya" class="p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer">
+          <button type="button" onclick="window.app.prevDatePickerMonth()" title="Bulan Sebelumnya" class="p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
           </button>
           <span id="date-picker-month-year" class="font-bold text-sm text-slate-900 font-mono tracking-wide">November 2026</span>
-          <button type="button" onclick="window.app.nextDatePickerMonth()" title="Bulan Berikutnya" class="p-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer">
+          <button type="button" onclick="window.app.nextDatePickerMonth()" title="Bulan Berikutnya" class="p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
@@ -1297,7 +1292,7 @@
           <span class="text-slate-600">Rab</span>
           <span class="text-slate-600">Kam</span>
           <span class="text-slate-600">Jum</span>
-          <span class="text-indigo-600">Sab</span>
+          <span class="text-emerald-600">Sab</span>
         </div>
 
         <!-- Grid Tanggal -->
@@ -1306,9 +1301,9 @@
         </div>
 
         <!-- Preview Tanggal Terpilih -->
-        <div class="p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-center">
+        <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-100 text-center">
           <span class="text-[10px] text-slate-500 font-mono block">Tanggal Terpilih:</span>
-          <span id="date-picker-selected-display" class="text-xs sm:text-sm font-bold text-indigo-900 font-mono">Jumat, 27 November 2026</span>
+          <span id="date-picker-selected-display" class="text-xs sm:text-sm font-bold text-emerald-900 font-mono">Jumat, 27 November 2026</span>
         </div>
 
       </div>
@@ -1318,8 +1313,8 @@
         <button type="button" onclick="window.app.closeCustomDatePicker()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors cursor-pointer">
           Batal
         </button>
-        <button type="button" onclick="window.app.applyCustomDatePicker()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
-          Pilih Tanggal Ini
+        <button type="button" onclick="window.app.applyCustomDatePicker()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+          Pilih
         </button>
       </div>
 
@@ -1336,7 +1331,7 @@
         <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-2 sm:hidden"></div>
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-indigo-600 flex-shrink-0"></span>
+            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-600 flex-shrink-0"></span>
             <h3 class="text-xs sm:text-base font-bold text-slate-900 tracking-wide font-mono truncate">TAMBAH / EDIT AGENDA EKSEKUTIF</h3>
           </div>
           <button type="button" onclick="window.app.closeAddTaskModal()" aria-label="Tutup Modal" class="p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer flex-shrink-0">
@@ -1354,8 +1349,8 @@
         <!-- Preset Cepat Waktu Tidur & Rutinitas -->
         <div class="flex items-center justify-between gap-2 flex-wrap pb-1">
           <span class="text-[10px] text-slate-400 font-mono">Preset Cepat:</span>
-          <button type="button" onclick="window.app.presetSleepSchedule()" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs">
-            <svg class="w-3.5 h-3.5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <button type="button" onclick="window.app.presetSleepSchedule()" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
             <span>Pasang Waktu Tidur Rutin (23:00 - 05:00 WIB)</span>
           </button>
         </div>
@@ -1363,7 +1358,7 @@
         <!-- 1. Judul Agenda WITH AUTOCOMPLETE RECOMMENDATIONS -->
         <div class="relative">
           <input type="text" id="task-title" required autocomplete="off" placeholder="Tambahkan judul agenda... (Ketik untuk rekomendasi)" 
-            class="w-full bg-transparent border-b-2 border-slate-300 hover:border-slate-400 focus:border-indigo-600 px-1 py-2 text-base md:text-lg font-semibold text-slate-900 placeholder-slate-400 focus:outline-none transition-colors">
+            class="w-full bg-transparent border-b-2 border-slate-300 hover:border-slate-400 focus:border-emerald-600 px-1 py-2 text-base md:text-lg font-semibold text-slate-900 placeholder-slate-400 focus:outline-none transition-colors">
           
           <!-- Floating Recommendation Dropdown -->
           <div id="title-autocomplete-dropdown" class="autocomplete-dropdown hidden"></div>
@@ -1375,7 +1370,7 @@
           <!-- Mode Switch: Sekali Saja vs Rutinitas Berulang -->
           <div class="flex items-center gap-1.5 p-1 bg-white rounded-lg border border-slate-200 shadow-sm">
             <button type="button" id="btn-mode-once" onclick="window.app.setTaskScheduleMode('once')" 
-              class="flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer">
+              class="flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-sm cursor-pointer">
               <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               <span>Sekali Saja (Hanya Tanggal Ini)</span>
             </button>
@@ -1388,14 +1383,14 @@
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-              <span id="section-date-title" class="text-xs font-bold text-indigo-700 font-mono">TANGGAL PELAKSANAAN (SEKALI SAJA)</span>
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span id="section-date-title" class="text-xs font-bold text-emerald-700 font-mono">TANGGAL PELAKSANAAN (SEKALI SAJA)</span>
             </div>
             <!-- Quick Date Presets (Hanya Tampil di Mode Sekali Saja) -->
             <div id="container-quick-date-presets" class="flex items-center gap-1.5 flex-wrap text-[11px] font-mono transition-all">
-              <button type="button" onclick="window.app.setTaskDatePreset('today')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer">Hari Ini</button>
+              <button type="button" onclick="window.app.setTaskDatePreset('today')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer">Hari</button>
               <button type="button" onclick="window.app.setTaskDatePreset('tomorrow')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer">Besok</button>
-              <button type="button" onclick="window.app.setTaskDatePreset('next_monday')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition-colors cursor-pointer font-semibold">Senin Depan</button>
+              <button type="button" onclick="window.app.setTaskDatePreset('next_monday')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer font-semibold">Senin Depan</button>
               <button type="button" onclick="window.app.setTaskDatePreset('next_week')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition-colors cursor-pointer">Minggu Depan</button>
             </div>
           </div>
@@ -1406,15 +1401,15 @@
             
             <!-- Custom Indonesian Date Picker Trigger Button -->
             <button type="button" onclick="window.app.openCustomDatePicker('task-target-date')" 
-              class="flex-1 flex items-center justify-between bg-white hover:bg-slate-50 border border-slate-300 hover:border-indigo-500 rounded-lg px-3.5 py-2 text-xs text-slate-900 font-medium shadow-sm transition-all cursor-pointer group">
+              class="flex-1 flex items-center justify-between bg-white hover:bg-slate-50 border border-slate-300 hover:border-emerald-500 rounded-lg px-3.5 py-2 text-xs text-slate-900 font-medium shadow-sm transition-all cursor-pointer group">
               <div class="flex items-center gap-2 truncate">
-                <svg class="w-4 h-4 text-indigo-600 group-hover:scale-110 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <svg class="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span id="task-target-date-display" class="font-bold text-slate-800 font-mono truncate">Pilih Tanggal...</span>
               </div>
-              <span class="text-[10px] font-mono font-semibold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded group-hover:bg-indigo-600 group-hover:text-white transition-colors flex-shrink-0">Kalender Indo</span>
+              <span class="text-[10px] font-mono font-semibold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded group-hover:bg-emerald-600 group-hover:text-white transition-colors flex-shrink-0">Kalender Indo</span>
             </button>
 
-            <span id="task-date-day-label" class="text-xs font-semibold text-slate-700 font-mono px-3 py-2 rounded-lg bg-white border border-slate-200 shadow-sm flex-shrink-0">Hari Ini</span>
+            <span id="task-date-day-label" class="text-xs font-semibold text-slate-700 font-mono px-3 py-2 rounded-lg bg-white border border-slate-200 shadow-sm flex-shrink-0">Hari</span>
           </div>
 
           <!-- Dynamic helper notice for single date -->
@@ -1431,7 +1426,7 @@
               <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
               <span class="text-xs font-bold text-amber-700 font-mono">WAKTU UTAMA</span>
             </div>
-            <button type="button" onclick="window.app.openClockPicker('task-start-time')" class="text-[11px] text-indigo-600 hover:text-indigo-800 font-medium flex items-center gap-1 cursor-pointer">
+            <button type="button" onclick="window.app.openClockPicker('task-start-time')" class="text-[11px] text-emerald-600 hover:text-emerald-800 font-medium flex items-center gap-1 cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               Buka Jam Putar
             </button>
@@ -1441,7 +1436,7 @@
             <div>
               <label class="block text-[11px] font-medium text-slate-600 mb-1">Dari Jam (Mulai):</label>
               <div class="flex items-center gap-2">
-                <input type="time" id="task-start-time" value="09:00" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-indigo-600 shadow-sm">
+                <input type="time" id="task-start-time" value="09:00" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-emerald-600 shadow-sm">
                 <button type="button" onclick="window.app.openClockPicker('task-start-time')" title="Pilih dengan Jam Bulat" class="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer shadow-sm">
                   <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </button>
@@ -1451,7 +1446,7 @@
             <div>
               <label class="block text-[11px] font-medium text-slate-600 mb-1">Sampai Jam (Selesai):</label>
               <div class="flex items-center gap-2">
-                <input type="time" id="task-end-time" value="10:30" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-indigo-600 shadow-sm">
+                <input type="time" id="task-end-time" value="10:30" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-emerald-600 shadow-sm">
                 <button type="button" onclick="window.app.openClockPicker('task-end-time')" title="Pilih dengan Jam Bulat" class="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer shadow-sm">
                   <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </button>
@@ -1465,8 +1460,8 @@
           <div class="flex items-center justify-between">
             <label class="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" id="toggle-session2" class="custom-checkbox" onchange="window.app.toggleSession2UI()">
-              <span class="text-xs font-bold text-indigo-700 font-mono flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+              <span class="text-xs font-bold text-emerald-700 font-mono flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 TAMBAH SESI 2 (WAKTU MALAM)
               </span>
             </label>
@@ -1477,7 +1472,7 @@
             <div>
               <label class="block text-[11px] font-medium text-slate-600 mb-1">Dari Jam Malam (Mulai):</label>
               <div class="flex items-center gap-2">
-                <input type="time" id="task-session2-start" value="19:30" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-indigo-600 shadow-sm">
+                <input type="time" id="task-session2-start" value="19:30" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-emerald-600 shadow-sm">
                 <button type="button" onclick="window.app.openClockPicker('task-session2-start')" title="Pilih dengan Jam Bulat" class="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer shadow-sm">
                   <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </button>
@@ -1486,7 +1481,7 @@
             <div>
               <label class="block text-[11px] font-medium text-slate-600 mb-1">Sampai Jam Malam (Selesai):</label>
               <div class="flex items-center gap-2">
-                <input type="time" id="task-session2-end" value="20:30" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-indigo-600 shadow-sm">
+                <input type="time" id="task-session2-end" value="20:30" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-emerald-600 shadow-sm">
                 <button type="button" onclick="window.app.openClockPicker('task-session2-end')" title="Pilih dengan Jam Bulat" class="p-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer shadow-sm">
                   <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </button>
@@ -1510,14 +1505,14 @@
             <div class="flex items-center gap-1.5 flex-wrap sm:flex-nowrap flex-shrink-0">
               <!-- Expand / Shrink Card Button -->
               <button type="button" id="btn-toggle-expand-card" onclick="window.app.toggleTimelineCardExpand()" 
-                class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 transition-all cursor-pointer flex items-center gap-1 shadow-2xs">
-                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all cursor-pointer flex items-center gap-1 shadow-2xs">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
                 <span>Perbesar Peta</span>
               </button>
 
               <div class="flex items-center gap-1 bg-white border border-slate-200 rounded-md p-0.5">
                 <span class="text-[9px] text-slate-400 font-sans px-1">Skala:</span>
-                <button type="button" onclick="window.app.setTimelineZoom('fit')" id="btn-zoom-fit" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-600 text-white shadow-2xs transition-colors cursor-pointer" title="Tampilan Pas Lebar Normal">Normal</button>
+                <button type="button" onclick="window.app.setTimelineZoom('fit')" id="btn-zoom-fit" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-600 text-white shadow-2xs transition-colors cursor-pointer" title="Tampilan Pas Lebar Normal">Normal</button>
                 <button type="button" onclick="window.app.setTimelineZoom('2x')" id="btn-zoom-2x" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer" title="Perbesar 2x Lebar dengan Geser Horizontal">2x</button>
                 <button type="button" onclick="window.app.setTimelineZoom('3x')" id="btn-zoom-3x" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-white text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer" title="Detail Presisi Tinggi 3x Lebar">3x</button>
                 <button type="button" onclick="window.app.scrollToCurrentTaskTime()" class="px-1.5 py-0.5 rounded text-[10px] font-medium text-slate-600 hover:text-slate-900 cursor-pointer" title="Geser ke Jam Agenda">
@@ -1528,11 +1523,11 @@
           </div>
 
           <!-- Live Selected Time & Duration Summary -->
-          <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-indigo-50/70 border border-indigo-100 text-xs">
+          <div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-emerald-50/70 border border-emerald-100 text-xs">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] font-mono text-slate-600">Pilihan Waktu Agenda:</span>
-              <span id="timeline-selected-time-badge" class="font-bold text-indigo-800 font-mono text-xs sm:text-sm">09:00 - 10:30 WIB</span>
-              <span id="timeline-selected-duration-badge" class="font-bold text-indigo-600 font-mono text-xs">(1 Jam 30 Menit)</span>
+              <span id="timeline-selected-time-badge" class="font-bold text-emerald-800 font-mono text-xs sm:text-sm">09:00 - 10:30 WIB</span>
+              <span id="timeline-selected-duration-badge" class="font-bold text-emerald-600 font-mono text-xs">(1 Jam 30 Menit)</span>
             </div>
             <span class="text-[10px] font-mono text-slate-400 hidden sm:inline">Klik bar atau pilih durasi di bawah</span>
           </div>
@@ -1540,27 +1535,27 @@
           <!-- 1-Click Durasi Cepat Pills -->
           <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
             <span class="text-[10px] font-mono text-slate-500 font-medium mr-0.5">Durasi 1-Klik:</span>
-            <button type="button" data-mins="15" onclick="window.app.setTaskDurationMinutes(15)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">15m</button>
-            <button type="button" data-mins="30" onclick="window.app.setTaskDurationMinutes(30)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">30m</button>
-            <button type="button" data-mins="45" onclick="window.app.setTaskDurationMinutes(45)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">45m</button>
-            <button type="button" data-mins="60" onclick="window.app.setTaskDurationMinutes(60)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">1 Jam</button>
-            <button type="button" data-mins="90" onclick="window.app.setTaskDurationMinutes(90)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">1.5 Jam</button>
-            <button type="button" data-mins="120" onclick="window.app.setTaskDurationMinutes(120)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">2 Jam</button>
-            <button type="button" data-mins="180" onclick="window.app.setTaskDurationMinutes(180)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">3 Jam</button>
-            <button type="button" data-mins="240" onclick="window.app.setTaskDurationMinutes(240)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer transition-all shadow-2xs">4 Jam</button>
+            <button type="button" data-mins="15" onclick="window.app.setTaskDurationMinutes(15)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">15m</button>
+            <button type="button" data-mins="30" onclick="window.app.setTaskDurationMinutes(30)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">30m</button>
+            <button type="button" data-mins="45" onclick="window.app.setTaskDurationMinutes(45)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">45m</button>
+            <button type="button" data-mins="60" onclick="window.app.setTaskDurationMinutes(60)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">1 Jam</button>
+            <button type="button" data-mins="90" onclick="window.app.setTaskDurationMinutes(90)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">1.5 Jam</button>
+            <button type="button" data-mins="120" onclick="window.app.setTaskDurationMinutes(120)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">2 Jam</button>
+            <button type="button" data-mins="180" onclick="window.app.setTaskDurationMinutes(180)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">3 Jam</button>
+            <button type="button" data-mins="240" onclick="window.app.setTaskDurationMinutes(240)" class="duration-pill px-2 py-1 rounded-md text-[10px] font-medium bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer transition-all shadow-2xs">4 Jam</button>
           </div>
 
           <!-- 1-Click Jam Mulai Populer Presets -->
           <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
             <span class="text-[10px] font-mono text-slate-500 font-medium mr-0.5">Mulai Cepat:</span>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('08:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">08:00 Pagi</button>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('09:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">09:00</button>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('10:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">10:00</button>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('13:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">13:00 Siang</button>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('14:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">14:00</button>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('16:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">16:00 Sore</button>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('19:30')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">19:30 Malam</button>
-            <button type="button" onclick="window.app.setTaskStartTimePreset('21:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">21:00</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('08:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">08:00 Pagi</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('09:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">09:00</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('10:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">10:00</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('13:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">13:00 Siang</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('14:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">14:00</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('16:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">16:00 Sore</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('19:30')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">19:30 Malam</button>
+            <button type="button" onclick="window.app.setTaskStartTimePreset('21:00')" class="px-2 py-0.5 rounded text-[10px] font-medium bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 cursor-pointer transition-colors shadow-2xs">21:00</button>
           </div>
 
           <!-- Scrollable Viewport Wrapper -->
@@ -1591,13 +1586,13 @@
 
           <!-- Direct Click Hint & Precision Info -->
           <div class="flex items-center justify-between text-[10px] sm:text-[11px] pt-1">
-            <div class="flex items-center gap-1.5 text-indigo-700 font-medium truncate">
-              <svg class="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+            <div class="flex items-center gap-1.5 text-emerald-700 font-medium truncate">
+              <svg class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
               <span id="timeline-hover-tip">Arahkan kursor atau klik pada peta waktu untuk isi jam instan</span>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0 font-mono text-[10px]">
               <span class="text-slate-500">Snap 15m</span>
-              <span id="timeline-hover-clock" class="font-bold text-indigo-600">--:--</span>
+              <span id="timeline-hover-clock" class="font-bold text-emerald-600">--:--</span>
             </div>
           </div>
 
@@ -1617,16 +1612,16 @@
         <div id="container-recurrence-section" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-3.5 space-y-3 transition-all">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span class="text-xs font-bold text-indigo-700 font-mono">PENGATURAN RUTINITAS BERULANG</span>
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span class="text-xs font-bold text-emerald-700 font-mono">PENGATURAN RUTINITAS BERULANG</span>
             </div>
-            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Mode Rutin</span>
+            <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Mode Rutin</span>
           </div>
           
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-medium text-slate-600 mb-1">Frekuensi Perulangan:</label>
-              <select id="task-recurrence" onchange="window.app.handleRecurrenceChange()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600 shadow-sm">
+              <select id="task-recurrence" onchange="window.app.handleRecurrenceChange()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600 shadow-sm">
                 <optgroup label="Pilihan Umum">
                   <option value="daily" selected>Setiap Hari (Senin - Minggu)</option>
                   <option value="weekdays">Hari Kerja (Senin - Jumat)</option>
@@ -1651,7 +1646,7 @@
 
             <div>
               <label class="block text-[11px] font-medium text-slate-600 mb-1">Masa Berlaku Berakhir:</label>
-              <select id="task-validity-preset" onchange="window.app.handleValidityPresetChange()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600 shadow-sm">
+              <select id="task-validity-preset" onchange="window.app.handleValidityPresetChange()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600 shadow-sm">
                 <option value="until_completed">Sampai Pekerjaan Selesai / Dihapus</option>
                 <option value="1_month">Batas 1 Bulan ke Depan</option>
                 <option value="1_year">Batas 1 Tahun ke Depan</option>
@@ -1665,9 +1660,9 @@
             <label class="block text-[11px] font-medium text-slate-600 mb-1">Tanggal Batas Akhir:</label>
             <input type="hidden" id="task-valid-until" value="">
             <button type="button" onclick="window.app.openCustomDatePicker('task-valid-until')" 
-              class="w-full flex items-center justify-between bg-white hover:bg-slate-50 border border-slate-300 hover:border-indigo-500 rounded-lg px-3 py-2 text-xs text-slate-800 font-mono shadow-sm transition-all cursor-pointer">
+              class="w-full flex items-center justify-between bg-white hover:bg-slate-50 border border-slate-300 hover:border-emerald-500 rounded-lg px-3 py-2 text-xs text-slate-800 font-mono shadow-sm transition-all cursor-pointer">
               <span id="task-valid-until-display">Pilih Tanggal Batas Akhir...</span>
-              <span class="text-[10px] text-indigo-600 font-semibold bg-indigo-50 px-2 py-0.5 rounded">Kalender Indo</span>
+              <span class="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded">Kalender Indo</span>
             </button>
           </div>
         </div>
@@ -1676,15 +1671,15 @@
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <label class="block text-xs font-bold text-slate-800 font-mono flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+              <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
               <span>LABEL & KATEGORI AGENDA</span>
             </label>
-            <button type="button" onclick="window.app.closeAddTaskModal(); window.app.switchTab('settings')" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 cursor-pointer" title="Kelola nama dan warna label di Tab Pengaturan">
-              <span>Kelola di Tab Pengaturan &rarr;</span>
+            <button type="button" onclick="window.app.closeAddTaskModal(); window.app.switchTab('settings')" class="text-[11px] font-semibold text-emerald-600 hover:text-emerald-800 flex items-center gap-1 cursor-pointer" title="Kelola nama dan warna label di Tab Pengaturan">
+              <span>Kelola</span>
             </button>
           </div>
           <div class="flex items-center gap-2">
-            <select id="task-label-select" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-600 shadow-sm font-medium">
+            <select id="task-label-select" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-emerald-600 shadow-sm font-medium">
               <!-- Rendered via JS -->
             </select>
           </div>
@@ -1693,7 +1688,7 @@
         <!-- 8. Catatan Tambahan -->
         <div>
           <input type="text" id="task-note" placeholder="Tambahkan catatan instruksi kerja atau link pendukung (opsional)..." 
-            class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-600 shadow-sm">
+            class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-emerald-600 shadow-sm">
         </div>
 
         <!-- 9. Pengingat WhatsApp untuk Agenda ini -->
@@ -1720,13 +1715,13 @@
           <span class="text-[11px] text-slate-500 hidden sm:inline">Agenda tersimpan permanen dan otomatis dievaluasi.</span>
           <div class="flex items-center gap-2 ml-auto w-full sm:w-auto justify-end">
             <button type="button" id="btn-cancel-edit" onclick="window.app.cancelEdit()" class="hidden px-3.5 py-2 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 border border-rose-200 rounded-xl transition-colors cursor-pointer">
-              Batal Edit
+              Batal
             </button>
             <button type="reset" class="px-3 sm:px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer">
               Reset
             </button>
-            <button type="submit" id="btn-save-task" class="flex-1 sm:flex-none justify-center px-4 sm:px-5 py-2.5 sm:py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
-              <span id="btn-save-task-text">+ Simpan ke Jadwal</span>
+            <button type="submit" id="btn-save-task" class="flex-1 sm:flex-none justify-center px-4 sm:px-5 py-2.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+              <span id="btn-save-task-text">Simpan</span>
             </button>
           </div>
         </div>
@@ -1739,11 +1734,11 @@
   <div id="modal-dashboard-lock" class="fixed inset-0 z-[100] bg-slate-900/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-5 sm:p-8 w-full max-w-md shadow-2xl space-y-4 sm:space-y-6 text-slate-800 relative">
       <div class="text-center space-y-2">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-indigo-200">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-600 flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-indigo-200">
           A
         </div>
-        <h2 class="text-xl font-black text-slate-900 tracking-tight font-mono">AURA<span class="text-indigo-600">.DESK</span></h2>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-mono font-medium">
+        <h2 class="text-xl font-black text-slate-900 tracking-tight font-mono">AURA<span class="text-emerald-600">.DESK</span></h2>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono font-medium">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           Executive Protection
         </div>
@@ -1757,7 +1752,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5 font-mono">KODE AKSES OTORISASI:</label>
           <div class="relative">
             <input type="password" id="input-dashboard-pin" autocomplete="current-password" required placeholder="Masukkan PIN akses..." 
-              class="w-full bg-slate-50 border-2 border-slate-200 focus:border-indigo-600 rounded-xl px-4 py-3 text-sm font-mono text-slate-900 placeholder-slate-400 focus:outline-none transition-colors">
+              class="w-full bg-slate-50 border-2 border-slate-200 focus:border-emerald-600 rounded-xl px-4 py-3 text-sm font-mono text-slate-900 placeholder-slate-400 focus:outline-none transition-colors">
             <button type="button" onclick="window.app.togglePinVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
               <svg id="eye-icon-pin" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
             </button>
@@ -1768,9 +1763,9 @@
           </p>
         </div>
 
-        <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 transition-all cursor-pointer flex items-center justify-center gap-2">
+        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 transition-all cursor-pointer flex items-center justify-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
-          <span>Buka Dashboard</span>
+          <span>Buka</span>
         </button>
       </form>
 
@@ -1778,7 +1773,7 @@
         <p class="text-[11px] text-slate-500">
           Klien atau publik yang ingin mengajukan jadwal pertemuan / konsultasi?
         </p>
-        <a href="/meet" class="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors">
+        <a href="/meet" class="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:text-emerald-800 transition-colors">
           <span>Buka Portal Pengajuan Publik</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
@@ -1791,7 +1786,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-full max-w-2xl shadow-xl space-y-3 sm:space-y-4 text-slate-800 relative my-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-200">
         <div class="flex items-center gap-2">
-          <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+          <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           </span>
           <div>
@@ -1805,8 +1800,8 @@
       </div>
 
       <div class="space-y-3.5 text-xs text-slate-700 max-h-[65vh] overflow-y-auto pr-1">
-        <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-100 space-y-1">
-          <h4 class="font-bold text-indigo-900 flex items-center gap-1.5 font-mono text-[11px] uppercase">
+        <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 space-y-1">
+          <h4 class="font-bold text-emerald-900 flex items-center gap-1.5 font-mono text-[11px] uppercase">
             <span>1. Alokasi Waktu 24 Jam & Rasio Waktu Terpakai</span>
           </h4>
           <p class="text-slate-600 leading-relaxed text-[11px]">
@@ -1845,7 +1840,7 @@
 
       <div class="pt-2 border-t border-slate-200 flex justify-end">
         <button type="button" onclick="window.app.closeUserGuideModal()" class="px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl cursor-pointer">
-          Tutup Panduan
+          Tutup
         </button>
       </div>
     </div>
@@ -1902,7 +1897,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-full max-w-md shadow-2xl space-y-3 sm:space-y-4 text-slate-800">
       <div class="flex items-center justify-between pb-2.5 border-b border-slate-200">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
           <h3 id="modal-5y-year-title" class="text-xs sm:text-sm font-bold text-slate-900 font-mono uppercase">EDIT TAHUN ROADMAP</h3>
         </div>
         <button type="button" onclick="window.app.close5YYearModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
@@ -1914,20 +1909,20 @@
         <input type="hidden" id="input-5y-year-id">
         <div>
           <label class="block text-[11px] font-mono font-bold text-slate-700 mb-1">ANGKA TAHUN:</label>
-          <input type="number" id="input-5y-year-number" required min="2020" max="2099" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-indigo-600 shadow-sm">
+          <input type="number" id="input-5y-year-number" required min="2020" max="2099" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 font-mono focus:outline-none focus:border-emerald-600 shadow-sm">
         </div>
 
         <div>
           <label class="block text-[11px] font-mono font-bold text-slate-700 mb-1">JUDUL TARGET / FOKUS UTAMA:</label>
-          <input type="text" id="input-5y-year-title-text" placeholder="Tuliskan fokus atau judul target tahun ini..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-sm">
+          <input type="text" id="input-5y-year-title-text" placeholder="Tuliskan fokus atau judul target tahun ini..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 shadow-sm">
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
           <button type="button" onclick="window.app.close5YYearModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
             Batal
           </button>
-          <button type="submit" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
-            Simpan Tahun
+          <button type="submit" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
+            Simpan
           </button>
         </div>
       </form>
@@ -1939,7 +1934,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-full max-w-md shadow-2xl space-y-3 sm:space-y-4 text-slate-800">
       <div class="flex items-center justify-between pb-2.5 border-b border-slate-200">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
           <h3 id="modal-5y-step-heading" class="text-xs sm:text-sm font-bold text-slate-900 font-mono uppercase">TARGET ROADMAP</h3>
         </div>
         <button type="button" onclick="window.app.close5YStepModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer">
@@ -1954,20 +1949,20 @@
 
         <div>
           <label class="block text-[11px] font-mono font-bold text-slate-700 mb-1">TARGET / KEGIATAN:</label>
-          <input type="text" id="input-5y-step-title-text" required placeholder="Tuliskan target atau langkah kegiatan..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-sm">
+          <input type="text" id="input-5y-step-title-text" required placeholder="Tuliskan target atau langkah kegiatan..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 shadow-sm">
         </div>
 
         <div>
           <label class="block text-[11px] font-mono font-bold text-slate-700 mb-1">CATATAN PENDUKUNG (OPSIONAL):</label>
-          <input type="text" id="input-5y-step-note-text" placeholder="Misal: batas waktu, dokumen, dsb..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 shadow-sm">
+          <input type="text" id="input-5y-step-note-text" placeholder="Misal: batas waktu, dokumen, dsb..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-600 shadow-sm">
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
           <button type="button" onclick="window.app.close5YStepModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
             Batal
           </button>
-          <button type="submit" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
-            Simpan Target
+          <button type="submit" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer">
+            Simpan
           </button>
         </div>
       </form>
@@ -1979,7 +1974,7 @@
     <div class="flex items-center gap-2">
       <span>© 2026 Ilham Pradani, S.H. • Executive Productivity Suite</span>
       <span class="text-slate-300">|</span>
-      <span class="font-mono text-indigo-600">productivity.ilhampradani.me</span>
+      <span class="font-mono text-emerald-600">productivity.ilhampradani.me</span>
     </div>
     <div class="text-[11px] text-slate-400 font-mono">
       Sistem Terintegrasi

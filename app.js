@@ -596,7 +596,7 @@ class ProductivityApp {
       ? "bg-slate-900 text-white border-l-4 border-emerald-500" 
       : type === "error" 
       ? "bg-rose-900 text-white border-l-4 border-rose-500" 
-      : "bg-slate-900 text-white border-l-4 border-indigo-500";
+      : "bg-slate-900 text-white border-l-4 border-emerald-500";
     toast.className = `p-3.5 rounded-xl shadow-xl text-xs font-medium pointer-events-auto flex items-center justify-between gap-3 transform translate-y-2 opacity-0 transition-all duration-300 ${bgClass}`;
     toast.innerHTML = `<span>${this.escapeHtml(msg)}</span>`;
     container.appendChild(toast);
@@ -663,7 +663,7 @@ class ProductivityApp {
     this.meetingFilter = filter;
     document.querySelectorAll(".meeting-filter-btn").forEach(btn => {
       if (btn.dataset.meetingFilter === filter) {
-        btn.className = "meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer shadow-sm";
+        btn.className = "meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white cursor-pointer shadow-sm";
       } else {
         btn.className = "meeting-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
       }
@@ -721,7 +721,7 @@ class ProductivityApp {
                   <span>${this.escapeHtml(m.client_phone)}</span>
                 </a>
                 <span>•</span>
-                <span class="text-indigo-700 font-medium">${this.escapeHtml(m.category || "Konsultasi")}</span>
+                <span class="text-emerald-700 font-medium">${this.escapeHtml(m.category || "Konsultasi")}</span>
               </div>
             </div>
             <div>
@@ -736,7 +736,7 @@ class ProductivityApp {
             </div>
             <div>
               <span class="text-slate-400 block text-[10px]">Waktu:</span>
-              <span class="font-bold text-indigo-700">${m.start_time} - ${m.end_time} WIB</span>
+              <span class="font-bold text-emerald-700">${m.start_time} - ${m.end_time} WIB</span>
             </div>
             <div>
               <span class="text-slate-400 block text-[10px]">Metode Pertemuan:</span>
@@ -1104,9 +1104,9 @@ class ProductivityApp {
     document.querySelectorAll(".tab-pill").forEach(el => {
       if (el.dataset.tab === tab) {
         el.classList.remove("text-slate-600", "bg-transparent");
-        el.classList.add("bg-indigo-600", "text-white", "shadow-sm");
+        el.classList.add("bg-emerald-600", "text-white", "shadow-sm");
       } else {
-        el.classList.remove("bg-indigo-600", "text-white", "shadow-sm");
+        el.classList.remove("bg-emerald-600", "text-white", "shadow-sm");
         el.classList.add("text-slate-600");
       }
     });
@@ -1114,7 +1114,7 @@ class ProductivityApp {
     // Update Drawer Tab Highlight
     document.querySelectorAll("[data-drawer-tab]").forEach(el => {
       if (el.dataset.drawerTab === tab) {
-        el.className = "drawer-pill flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 transition-all cursor-pointer text-left";
+        el.className = "drawer-pill flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-all cursor-pointer text-left";
       } else {
         el.className = "drawer-pill flex items-center justify-between p-2.5 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 transition-all cursor-pointer text-left";
       }
@@ -1190,15 +1190,15 @@ class ProductivityApp {
       // Top Tick & AM/PM Label
       topHtml += `
         <div class="timeline-ruler-tick" style="left: ${leftPct.toFixed(2)}%;">
-          <span class="block ${isMajor ? 'text-indigo-700 font-bold' : 'text-slate-600 font-medium'} text-[9px] leading-tight">${amPm}</span>
-          <div class="w-[1px] h-1.5 ${isMajor ? 'bg-indigo-400' : 'bg-slate-300'} mx-auto mt-0.5"></div>
+          <span class="block ${isMajor ? 'text-emerald-700 font-bold' : 'text-slate-600 font-medium'} text-[9px] leading-tight">${amPm}</span>
+          <div class="w-[1px] h-1.5 ${isMajor ? 'bg-emerald-400' : 'bg-slate-300'} mx-auto mt-0.5"></div>
         </div>
       `;
 
       // Bottom Tick & 24h Label
       bottomHtml += `
         <div class="timeline-ruler-tick" style="left: ${leftPct.toFixed(2)}%;">
-          <div class="w-[1px] h-1.5 ${isMajor ? 'bg-indigo-300' : 'bg-slate-200'} mx-auto mb-0.5"></div>
+          <div class="w-[1px] h-1.5 ${isMajor ? 'bg-emerald-300' : 'bg-slate-200'} mx-auto mb-0.5"></div>
           <span class="block text-[8px] text-slate-400 font-mono leading-tight">${h24}</span>
         </div>
       `;
@@ -1220,7 +1220,7 @@ class ProductivityApp {
 
     [btnFit, btn2x, btn3x].forEach(b => {
       if (b) {
-        b.classList.remove("bg-indigo-600", "text-white");
+        b.classList.remove("bg-emerald-600", "text-white");
         b.classList.add("bg-white", "text-slate-700");
       }
     });
@@ -1230,7 +1230,7 @@ class ProductivityApp {
       bar.style.height = "48px";
       if (btn2x) {
         btn2x.classList.remove("bg-white", "text-slate-700");
-        btn2x.classList.add("bg-indigo-600", "text-white");
+        btn2x.classList.add("bg-emerald-600", "text-white");
       }
       setTimeout(() => this.scrollToCurrentTaskTime(), 50);
     } else if (mode === "3x") {
@@ -1238,7 +1238,7 @@ class ProductivityApp {
       bar.style.height = "56px";
       if (btn3x) {
         btn3x.classList.remove("bg-white", "text-slate-700");
-        btn3x.classList.add("bg-indigo-600", "text-white");
+        btn3x.classList.add("bg-emerald-600", "text-white");
       }
       setTimeout(() => this.scrollToCurrentTaskTime(), 50);
     } else {
@@ -1247,7 +1247,7 @@ class ProductivityApp {
       bar.style.height = "38px";
       if (btnFit) {
         btnFit.classList.remove("bg-white", "text-slate-700");
-        btnFit.classList.add("bg-indigo-600", "text-white");
+        btnFit.classList.add("bg-emerald-600", "text-white");
       }
     }
 
@@ -1278,11 +1278,11 @@ class ProductivityApp {
     
     if (btn) {
       if (isExp) {
-        btn.innerHTML = `<svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg><span>Kecilkan Peta</span>`;
-        btn.classList.add("bg-indigo-50", "text-indigo-800", "border-indigo-300");
+        btn.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg><span>Kecilkan Peta</span>`;
+        btn.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-300");
       } else {
-        btn.innerHTML = `<svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg><span>Perbesar Peta</span>`;
-        btn.classList.remove("bg-indigo-50", "text-indigo-800", "border-indigo-300");
+        btn.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg><span>Perbesar Peta</span>`;
+        btn.classList.remove("bg-emerald-50", "text-emerald-800", "border-emerald-300");
       }
     }
 
@@ -1490,7 +1490,7 @@ class ProductivityApp {
             <p class="text-[10px] text-slate-500 truncate">${item.note ? this.escapeHtml(item.note) : item.source}</p>
           </div>
           <div class="flex items-center gap-1.5 flex-shrink-0 text-[10px] font-mono">
-            <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200">
+            <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
               ${item.timeStart} - ${item.timeEnd}
             </span>
           </div>
@@ -2317,8 +2317,8 @@ Semoga hari Bapak selalu lancar!
     } else {
       if (badgeEl) {
         if (isSleepOverride) {
-          badgeEl.innerHTML = `<svg class="w-3.5 h-3.5 text-purple-600 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg> <span class="text-purple-700">Slot Aman (Menimpa Waktu Istirahat)</span>`;
-          badgeEl.className = "font-bold text-purple-700 flex items-center gap-1.5 flex-shrink-0";
+          badgeEl.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-600 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg> <span class="text-emerald-700">Slot Aman (Menimpa Waktu Istirahat)</span>`;
+          badgeEl.className = "font-bold text-emerald-700 flex items-center gap-1.5 flex-shrink-0";
         } else {
           const sleepNotice = isOvernightAgenda ? " (Lintas Malam)" : "";
           badgeEl.innerHTML = `${ICONS.checkCircle} <span>Slot Aman${sleepNotice}</span>`;
@@ -2583,7 +2583,7 @@ Semoga hari Bapak selalu lancar!
     if (btnHour) {
       btnHour.textContent = String(h24).padStart(2, "0");
       if (this.clockUnit === "hour") {
-        btnHour.className = "text-3xl font-black font-mono text-indigo-700 bg-white border border-indigo-200 shadow-sm rounded-xl px-3 py-1 cursor-pointer transition-all";
+        btnHour.className = "text-3xl font-black font-mono text-emerald-700 bg-white border border-emerald-200 shadow-sm rounded-xl px-3 py-1 cursor-pointer transition-all";
       } else {
         btnHour.className = "text-3xl font-black font-mono text-slate-400 hover:text-slate-800 rounded-xl px-3 py-1 cursor-pointer transition-all";
       }
@@ -2592,7 +2592,7 @@ Semoga hari Bapak selalu lancar!
     if (btnMin) {
       btnMin.textContent = String(this.clockMinute).padStart(2, "0");
       if (this.clockUnit === "minute") {
-        btnMin.className = "text-3xl font-black font-mono text-indigo-700 bg-white border border-indigo-200 shadow-sm rounded-xl px-3 py-1 cursor-pointer transition-all";
+        btnMin.className = "text-3xl font-black font-mono text-emerald-700 bg-white border border-emerald-200 shadow-sm rounded-xl px-3 py-1 cursor-pointer transition-all";
       } else {
         btnMin.className = "text-3xl font-black font-mono text-slate-400 hover:text-slate-800 rounded-xl px-3 py-1 cursor-pointer transition-all";
       }
@@ -2603,7 +2603,7 @@ Semoga hari Bapak selalu lancar!
         btnDay.className = "px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 font-bold cursor-pointer flex items-center gap-1 shadow-sm";
         btnNight.className = "px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 cursor-pointer flex items-center gap-1";
       } else {
-        btnNight.className = "px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 border border-indigo-300 font-bold cursor-pointer flex items-center gap-1 shadow-sm";
+        btnNight.className = "px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold cursor-pointer flex items-center gap-1 shadow-sm";
         btnDay.className = "px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 cursor-pointer flex items-center gap-1";
       }
     }
@@ -2754,7 +2754,7 @@ Semoga hari Bapak selalu lancar!
 
     if (mode === "once") {
       if (btnOnce) {
-        btnOnce.className = "flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
+        btnOnce.className = "flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-sm cursor-pointer";
       }
       if (btnRecurring) {
         btnRecurring.className = "flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 bg-transparent cursor-pointer";
@@ -2780,7 +2780,7 @@ Semoga hari Bapak selalu lancar!
         btnOnce.className = "flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 bg-transparent cursor-pointer";
       }
       if (btnRecurring) {
-        btnRecurring.className = "flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
+        btnRecurring.className = "flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-sm cursor-pointer";
       }
       if (dateTitle) {
         dateTitle.textContent = "TANGGAL MULAI BERLAKU (BERULANG)";
@@ -2970,7 +2970,7 @@ Semoga hari Bapak selalu lancar!
         eveningRow = `
           <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
             <span class="text-slate-500">Waktu Santai / Pribadi:</span>
-            <span class="font-semibold text-indigo-700">${lastEndStr} - ${sStr} WIB (${dyn.eveningRelaxHours} Jam)</span>
+            <span class="font-semibold text-emerald-700">${lastEndStr} - ${sStr} WIB (${dyn.eveningRelaxHours} Jam)</span>
           </div>
         `;
       }
@@ -2992,7 +2992,7 @@ Semoga hari Bapak selalu lancar!
     card.innerHTML = `
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 shadow-2xs">
+          <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shadow-2xs">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           </div>
           <div>
@@ -3003,7 +3003,7 @@ Semoga hari Bapak selalu lancar!
         ${statusBadge}
       </div>
 
-      <div class="bg-gradient-to-r from-indigo-50/50 via-purple-50/40 to-slate-50 p-2.5 rounded-xl border border-indigo-100/80 flex items-center justify-between">
+      <div class="bg-gradient-to-r from-emerald-50/50 via-purple-50/40 to-slate-50 p-2.5 rounded-xl border border-emerald-100/80 flex items-center justify-between">
         <div>
           <span class="text-[10px] text-slate-500 block">Jadwal Tidur Terjadwal</span>
           <span class="font-mono font-bold text-slate-800 text-sm">${sStr} - ${eStr} WIB</span>
@@ -3060,7 +3060,7 @@ Semoga hari Bapak selalu lancar!
         const isChecked = idx === 0 ? "checked" : "";
         colorHtml += `
           <label class="cursor-pointer flex items-center gap-1.5 p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors">
-            <input type="radio" name="label-color-choice" value="${cKey}" ${isChecked} onchange="window.app.updateLabelPreview()" class="text-indigo-600 focus:ring-indigo-500">
+            <input type="radio" name="label-color-choice" value="${cKey}" ${isChecked} onchange="window.app.updateLabelPreview()" class="text-emerald-600 focus:ring-emerald-500">
             <span class="w-3 h-3 rounded-full flex-shrink-0" style="background-color: ${c.hex}"></span>
             <span class="text-[10px] font-mono capitalize text-slate-700 truncate">${cKey}</span>
           </label>
@@ -3106,13 +3106,13 @@ Semoga hari Bapak selalu lancar!
               ${this.escapeHtml(lbl.name)}
             </td>
             <td class="py-3 px-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${usageCount > 0 ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-slate-100 text-slate-500'} font-mono">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${usageCount > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500'} font-mono">
                 ${usageCount} Agenda
               </span>
             </td>
             <td class="py-3 px-3 text-right">
               <div class="flex items-center justify-end gap-1.5">
-                <button type="button" onclick="window.app.editLabel('${lbl.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-medium cursor-pointer transition-colors shadow-2xs">
+                <button type="button" onclick="window.app.editLabel('${lbl.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-medium cursor-pointer transition-colors shadow-2xs">
                   Ubah
                 </button>
                 <button type="button" onclick="window.app.deleteLabel('${lbl.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium cursor-pointer transition-colors shadow-2xs">
@@ -3219,7 +3219,7 @@ Semoga hari Bapak selalu lancar!
     }
     if (titleEl) {
       titleEl.innerHTML = `
-        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
         <span>UBAH LABEL: ${this.escapeHtml(lbl.name)}</span>
       `;
     }
@@ -3244,7 +3244,7 @@ Semoga hari Bapak selalu lancar!
     if (nameInput) nameInput.value = "";
     if (titleEl) {
       titleEl.innerHTML = `
-        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
         <span>TAMBAH LABEL BARU</span>
       `;
     }
@@ -3512,7 +3512,7 @@ Semoga hari Bapak selalu lancar!
 
       let recurrenceBadge = "";
       if (task.recurrence === "daily") {
-        recurrenceBadge = `<span class="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">${ICONS.repeat} <span>Tiap Hari</span></span>`;
+        recurrenceBadge = `<span class="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">${ICONS.repeat} <span>Tiap Hari</span></span>`;
       } else if (task.recurrence === "weekdays") {
         recurrenceBadge = `<span class="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">${ICONS.repeat} <span>Senin - Jumat</span></span>`;
       } else if (task.recurrence === "weekends") {
@@ -3579,7 +3579,7 @@ Semoga hari Bapak selalu lancar!
           missedBadgeHtml = `
             <button type="button" onclick="window.app.openMissedReasonModal('${task.id}', '${this.selectedDate}')" class="badge-missed-alert animate-pulse cursor-pointer">
               ${ICONS.alertTriangle}
-              <span>Wajib Isi Kendala</span>
+              <span>Kendala</span>
             </button>
           `;
         }
@@ -3618,7 +3618,7 @@ Semoga hari Bapak selalu lancar!
                       onclick="window.app.moveTaskPosition('${task.id}', -1)" 
                       title="Pindah ke Atas" 
                       ${idx === 0 ? 'disabled' : ''} 
-                      class="p-0.5 text-slate-400 hover:text-indigo-600 disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-colors leading-none">
+                      class="p-0.5 text-slate-400 hover:text-emerald-600 disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-colors leading-none">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
               </button>
               <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-slate-100 border border-slate-200/90 flex items-center justify-center text-[10px] sm:text-xs font-mono font-bold text-slate-700 shadow-2xs cursor-grab" title="Urutan #${idx + 1} (Klik panah atau drag kartu untuk geser)">
@@ -3628,7 +3628,7 @@ Semoga hari Bapak selalu lancar!
                       onclick="window.app.moveTaskPosition('${task.id}', 1)" 
                       title="Pindah ke Bawah" 
                       ${idx === tasks.length - 1 ? 'disabled' : ''} 
-                      class="p-0.5 text-slate-400 hover:text-indigo-600 disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-colors leading-none">
+                      class="p-0.5 text-slate-400 hover:text-emerald-600 disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-colors leading-none">
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </div>
@@ -3651,11 +3651,11 @@ Semoga hari Bapak selalu lancar!
               ${dur1 ? `<span class="text-[9px] sm:text-[10px] font-mono font-medium text-slate-500 mt-0.5">${dur1}</span>` : ''}
               
               ${task.hasSecondSession && task.session2Start ? `
-                <div class="flex items-center gap-1 text-[10px] sm:text-xs font-bold font-mono text-indigo-700 mt-1 sm:mt-1.5 pt-1 sm:pt-1.5 border-t border-slate-200 w-full justify-center">
+                <div class="flex items-center gap-1 text-[10px] sm:text-xs font-bold font-mono text-emerald-700 mt-1 sm:mt-1.5 pt-1 sm:pt-1.5 border-t border-slate-200 w-full justify-center">
                   ${ICONS.moon}
                   <span>${task.session2Start} - ${task.session2End || 'Selesai'}</span>
                 </div>
-                ${dur2 ? `<span class="text-[8px] sm:text-[9px] font-mono text-indigo-500">${dur2}</span>` : ''}
+                ${dur2 ? `<span class="text-[8px] sm:text-[9px] font-mono text-emerald-500">${dur2}</span>` : ''}
               ` : ''}
             </div>
 
@@ -3708,7 +3708,7 @@ Semoga hari Bapak selalu lancar!
 
             <!-- Mini Utilitas: Edit, WA, Hapus -->
             <div class="flex items-center gap-0.5 border-l border-slate-200 pl-1">
-              <button onclick="window.app.editTask('${task.id}')" title="Edit Agenda Ini" class="p-1 sm:p-1.5 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer">
+              <button onclick="window.app.editTask('${task.id}')" title="Edit Agenda Ini" class="p-1 sm:p-1.5 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer">
                 ${ICONS.edit}
               </button>
               <button onclick="window.app.sendTaskToWA('${task.id}')" title="Kirim Pengingat Tugas ini ke WhatsApp" class="p-1 sm:p-1.5 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer">
@@ -3734,7 +3734,7 @@ Semoga hari Bapak selalu lancar!
       const btn = document.getElementById(`btn-hist-${f}`);
       if (btn) {
         if (f === filter) {
-          btn.className = "px-3 py-1 rounded-lg bg-indigo-600 text-white font-medium cursor-pointer shadow-sm";
+          btn.className = "px-3 py-1 rounded-lg bg-emerald-600 text-white font-medium cursor-pointer shadow-sm";
         } else {
           btn.className = "px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium cursor-pointer border border-slate-200";
         }
@@ -3806,7 +3806,7 @@ Semoga hari Bapak selalu lancar!
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-slate-300 transition-all">
           <div class="flex-1 min-w-0 space-y-1">
             <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-              <span class="text-[10px] sm:text-[11px] font-mono text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md font-semibold">
+              <span class="text-[10px] sm:text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md font-semibold">
                 ${t.date} • ${t.timeStart} - ${t.timeEnd}
               </span>
               ${isDone ? `
@@ -3843,9 +3843,9 @@ Semoga hari Bapak selalu lancar!
                 Isi Kendala
               </button>
             ` : ''}
-            <button onclick="window.app.duplicateTaskToToday('${t.id}')" class="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-colors cursor-pointer flex items-center gap-1">
+            <button onclick="window.app.duplicateTaskToToday('${t.id}')" class="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-colors cursor-pointer flex items-center gap-1">
               ${ICONS.plus}
-              <span>Jadwalkan Lagi Hari Ini</span>
+              <span>Ulangi</span>
             </button>
           </div>
         </div>
@@ -4076,7 +4076,7 @@ Semoga hari Bapak selalu lancar!
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-slate-300 transition-all">
           <div class="flex-1 min-w-0 space-y-1">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[10px] sm:text-[11px] font-mono text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md font-semibold">
+              <span class="text-[10px] sm:text-[11px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md font-semibold">
                 ${t.date || '-'} • ${t.timeStart || '--:--'} - ${t.timeEnd || '--:--'}
               </span>
               ${statusBadge}
@@ -4094,12 +4094,12 @@ Semoga hari Bapak selalu lancar!
           <div class="flex items-center gap-1.5 flex-shrink-0 self-end sm:self-center pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 w-full sm:w-auto justify-end">
             ${t.date ? `
               <button onclick="window.app.openDateInDaily('${t.date}')" class="px-2.5 py-1 sm:py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] sm:text-xs font-semibold cursor-pointer">
-                Buka Tgl
+                Buka
               </button>
             ` : ''}
-            <button onclick="window.app.duplicateTaskToToday('${t.id}')" class="px-3 py-1 sm:py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-semibold shadow-sm cursor-pointer flex items-center gap-1">
+            <button onclick="window.app.duplicateTaskToToday('${t.id}')" class="px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-semibold shadow-sm cursor-pointer flex items-center gap-1">
               ${ICONS.plus}
-              <span>Jadwalkan Hari Ini</span>
+              <span>Ulangi</span>
             </button>
           </div>
         </div>
@@ -4872,7 +4872,7 @@ Semoga hari Bapak selalu lancar!
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600">
+              <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
                 <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               </span>
               <h2 class="text-sm sm:text-lg font-black text-slate-900 font-mono tracking-tight uppercase">
@@ -4889,7 +4889,7 @@ Semoga hari Bapak selalu lancar!
             <button onclick="window.app.changeMonthlyView(-1)" title="Bulan Sebelumnya" class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer border border-slate-200">
               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </button>
-            <span class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-indigo-50 text-indigo-700 font-bold border border-indigo-200 shadow-xs whitespace-nowrap text-xs sm:text-sm">
+            <span class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 shadow-xs whitespace-nowrap text-xs sm:text-sm">
               ${monthName} ${y}
             </span>
             <button onclick="window.app.changeMonthlyView(1)" title="Bulan Berikutnya" class="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer border border-slate-200">
@@ -4906,7 +4906,7 @@ Semoga hari Bapak selalu lancar!
           <div class="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-slate-50 border border-slate-200/80">
             <span class="text-[9px] sm:text-[10px] font-mono font-bold text-slate-400 uppercase block mb-0.5">Rata-Rata / Hari</span>
             <div class="flex items-baseline gap-1">
-              <span class="text-base sm:text-xl font-black font-mono text-indigo-600">${avgHoursClean}</span>
+              <span class="text-base sm:text-xl font-black font-mono text-emerald-600">${avgHoursClean}</span>
               <span class="text-[10px] sm:text-xs font-bold text-slate-500 font-mono">/ 24 Jam</span>
             </div>
             <span class="text-[9px] sm:text-[10px] text-slate-500 block mt-0.5">Rata-rata (${avgPct}%)</span>
@@ -4924,7 +4924,7 @@ Semoga hari Bapak selalu lancar!
           <div class="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-slate-50 border border-slate-200/80">
             <span class="text-[9px] sm:text-[10px] font-mono font-bold text-slate-400 uppercase block mb-0.5">Hari Terpadat</span>
             <span class="text-xs sm:text-sm font-bold text-slate-800 truncate block mt-0.5">${busiestDay.hours > 0 ? busiestDay.day : 'Belum Ada'}</span>
-            <span class="text-[9px] sm:text-[10px] text-indigo-600 font-mono block mt-0.5 font-semibold">${busiestDay.hours > 0 ? `${busiestDay.cleanHours}/24 Jam` : '-'}</span>
+            <span class="text-[9px] sm:text-[10px] text-emerald-600 font-mono block mt-0.5 font-semibold">${busiestDay.hours > 0 ? `${busiestDay.cleanHours}/24 Jam` : '-'}</span>
           </div>
 
           <div class="p-2.5 sm:p-3 rounded-lg sm:rounded-xl bg-slate-50 border border-slate-200/80">
@@ -4944,14 +4944,14 @@ Semoga hari Bapak selalu lancar!
               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span class="text-[11px] sm:text-xs font-bold font-mono tracking-wide">Sync & Audit Logs Gateway</span>
             </div>
-            <button onclick="window.app.openUserGuideModal()" class="text-[10px] sm:text-[11px] text-indigo-300 hover:text-white flex items-center gap-1 font-semibold transition-colors cursor-pointer">
+            <button onclick="window.app.openUserGuideModal()" class="text-[10px] sm:text-[11px] text-emerald-300 hover:text-white flex items-center gap-1 font-semibold transition-colors cursor-pointer">
               <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>User Guide & Documentation</span>
             </button>
           </div>
 
           <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-            <button onclick="window.app.manualSync()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
+            <button onclick="window.app.manualSync()" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
               <span>Sync Manual</span>
             </button>
@@ -4983,8 +4983,8 @@ Semoga hari Bapak selalu lancar!
             ratioColor = "text-emerald-600";
             barColor = "bg-emerald-500";
           } else if (item.cleanHours > 4 && item.cleanHours <= 8) {
-            ratioColor = "text-indigo-600";
-            barColor = "bg-indigo-600";
+            ratioColor = "text-emerald-600";
+            barColor = "bg-emerald-600";
           } else if (item.cleanHours > 8 && item.cleanHours <= 12) {
             ratioColor = "text-amber-600";
             barColor = "bg-amber-500";
@@ -5001,22 +5001,22 @@ Semoga hari Bapak selalu lancar!
             const isTopSleep = this.isSleepTask(topTask);
             previewHtml = `
               <div class="truncate text-slate-700 text-[11px] font-medium">
-                <span class="font-mono text-[10px] text-slate-500 font-semibold">[${topTask.timeStart || '00:00'}]</span> ${isTopSleep ? '<svg class="w-3 h-3 text-purple-600 inline mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>' : ''}${this.escapeHtml(topTask.title)}
+                <span class="font-mono text-[10px] text-slate-500 font-semibold">[${topTask.timeStart || '00:00'}]</span> ${isTopSleep ? '<svg class="w-3 h-3 text-emerald-600 inline mr-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>' : ''}${this.escapeHtml(topTask.title)}
               </div>
               ${item.tasks.length > 1 ? `<span class="text-[10px] text-slate-400 block">+${item.tasks.length - 1} agenda lainnya</span>` : ''}
             `;
           }
 
           return `
-            <div onclick="window.app.goToDate('${item.dayStr}')" class="p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white border ${item.isToday ? 'border-indigo-500 ring-2 ring-indigo-200 shadow-sm' : 'border-slate-200'} hover:border-indigo-400 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group min-h-[90px] sm:min-h-[135px]">
+            <div onclick="window.app.goToDate('${item.dayStr}')" class="p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white border ${item.isToday ? 'border-emerald-500 ring-2 ring-emerald-200 shadow-sm' : 'border-slate-200'} hover:border-emerald-400 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group min-h-[90px] sm:min-h-[135px]">
               <div>
                 <!-- Top Row: Tanggal, Nama Hari, Badge Hari Ini -->
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-1 sm:gap-1.5">
-                    <span class="text-sm sm:text-lg font-black font-mono ${item.isToday ? 'text-indigo-600' : 'text-slate-800'}">${item.d}</span>
+                    <span class="text-sm sm:text-lg font-black font-mono ${item.isToday ? 'text-emerald-600' : 'text-slate-800'}">${item.d}</span>
                     <span class="text-[10px] sm:text-xs font-semibold text-slate-500">${item.dayOfWeek}</span>
                   </div>
-                  ${item.isToday ? '<span class="px-1 py-0.2 rounded text-[8px] font-bold bg-indigo-600 text-white tracking-wider">HARI INI</span>' : ''}
+                  ${item.isToday ? '<span class="px-1 py-0.2 rounded text-[8px] font-bold bg-emerald-600 text-white tracking-wider">HARI INI</span>' : ''}
                 </div>
 
                 <!-- Middle: Rasio Jam (2/24 Jam, 14/24 Jam) & Waktu Pemulihan -->
@@ -5025,8 +5025,8 @@ Semoga hari Bapak selalu lancar!
                     <span class="text-xs sm:text-sm font-black font-mono ${ratioColor}">
                       ${item.cleanHours}<span class="text-[9px] sm:text-xs font-bold text-slate-400">/24 Jam</span>
                     </span>
-                    <span class="text-[9px] sm:text-[10px] font-mono text-purple-600 font-semibold flex items-center gap-1" title="Waktu Pemulihan & Tidur: ${item.sleepHours} Jam">
-                      <svg class="w-3 h-3 text-purple-600 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg> ${item.sleepHours}h
+                    <span class="text-[9px] sm:text-[10px] font-mono text-emerald-600 font-semibold flex items-center gap-1" title="Waktu Pemulihan & Tidur: ${item.sleepHours} Jam">
+                      <svg class="w-3 h-3 text-emerald-600 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg> ${item.sleepHours}h
                     </span>
                   </div>
                   <div class="w-full h-1 sm:h-1.5 bg-slate-100 rounded-full overflow-hidden flex">
@@ -5041,7 +5041,7 @@ Semoga hari Bapak selalu lancar!
                   <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider font-mono text-slate-500">
                     ${item.taskCount > 0 ? `${item.taskCount} Agenda` : 'Kosong'}
                   </span>
-                  <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 group-hover:text-indigo-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                  <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 group-hover:text-emerald-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </div>
                 <div class="hidden sm:block">
                   ${previewHtml}
@@ -5066,7 +5066,7 @@ Semoga hari Bapak selalu lancar!
         <div class="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-300 shadow-sm space-y-2">
           <p class="text-sm font-bold text-slate-700">Belum Ada Target Roadmap Tahunan</p>
           <p class="text-xs text-slate-500">Klik tombol "+ Tambah Tahun" di atas untuk menambahkan tahun dan target rencana kerja.</p>
-          <button onclick="window.app.openAdd5YYearModal()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-sm hover:bg-indigo-700 cursor-pointer">
+          <button onclick="window.app.openAdd5YYearModal()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-sm hover:bg-emerald-700 cursor-pointer">
             + Tambah Tahun Baru
           </button>
         </div>
@@ -5139,7 +5139,7 @@ Semoga hari Bapak selalu lancar!
           <!-- Top Row: Tahun & Judul & Aksi -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-slate-100">
             <div class="flex items-center gap-2 sm:gap-2.5 flex-1 min-w-0 flex-wrap sm:flex-nowrap">
-              <span class="text-xl sm:text-2xl font-black text-indigo-600 font-mono tracking-tight flex-shrink-0">${year.year}</span>
+              <span class="text-xl sm:text-2xl font-black text-emerald-600 font-mono tracking-tight flex-shrink-0">${year.year}</span>
               <div class="flex-1 min-w-0">
                 ${year.title ? `
                   <h3 class="text-xs sm:text-sm font-bold text-slate-900 break-words">${this.escapeHtml(year.title)}</h3>
@@ -5147,19 +5147,19 @@ Semoga hari Bapak selalu lancar!
                   <span class="text-xs text-slate-400 italic">Target Tahunan Mandiri (klik Edit untuk mengisi fokus/tema)</span>
                 `}
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${pctDone >= 80 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-indigo-50 text-indigo-700 border border-indigo-200'} whitespace-nowrap flex-shrink-0">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${pctDone >= 80 ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'} whitespace-nowrap flex-shrink-0">
                 ${pctDone}% Tercapai
               </span>
             </div>
 
             <!-- Action Buttons for this Year -->
             <div class="flex items-center gap-1.5 flex-shrink-0 self-start sm:self-center flex-wrap pt-1 sm:pt-0">
-              <button onclick="window.app.openAdd5YStepModal('${year.id}')" class="px-2.5 sm:px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-semibold flex items-center gap-1 cursor-pointer shadow-sm">
+              <button onclick="window.app.openAdd5YStepModal('${year.id}')" class="px-2.5 sm:px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] sm:text-xs font-semibold flex items-center gap-1 cursor-pointer shadow-sm">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 <span>+ Target</span>
               </button>
               <button onclick="window.app.openEdit5YYearModal('${year.id}')" title="Edit Judul & Angka Tahun" class="px-2.5 sm:px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] sm:text-xs font-medium flex items-center gap-1 cursor-pointer">
-                <svg class="w-3.5 h-3.5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 <span>Edit</span>
               </button>
               <button onclick="window.app.delete5YYear('${year.id}')" title="Hapus Tahun ${year.year}" class="p-1 rounded-lg bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 cursor-pointer">
@@ -5182,7 +5182,7 @@ Semoga hari Bapak selalu lancar!
             <div class="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200/80">
               <span class="text-[9px] sm:text-[10px] font-mono font-bold text-slate-400 uppercase block mb-0.5">Rata-Rata / Bulan</span>
               <div class="flex items-baseline gap-1">
-                <span class="text-base sm:text-xl font-black font-mono text-indigo-600">${avgPerMonth}</span>
+                <span class="text-base sm:text-xl font-black font-mono text-emerald-600">${avgPerMonth}</span>
                 <span class="text-[10px] sm:text-xs font-bold text-slate-400 font-mono">Target/Bln</span>
               </div>
               <span class="text-[9px] sm:text-[10px] text-slate-500 block mt-0.5">Pace 12 bulan</span>
@@ -5214,19 +5214,19 @@ Semoga hari Bapak selalu lancar!
             <div class="space-y-1">
               <div class="flex items-center justify-between text-[11px] font-mono">
                 <span class="text-slate-700 font-bold">Grafik Status Eksekusi Tahunan:</span>
-                <span class="font-bold text-indigo-700 font-mono">${pctDone}%</span>
+                <span class="font-bold text-emerald-700 font-mono">${pctDone}%</span>
               </div>
               <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden flex shadow-inner">
                 <div style="width: ${pctDone}%" class="bg-emerald-500 h-full transition-all" title="Selesai: ${displayDone}"></div>
-                <div style="width: ${inProgRate}%" class="bg-indigo-500 h-full transition-all" title="Dalam Proses: ${displayInProg}"></div>
+                <div style="width: ${inProgRate}%" class="bg-emerald-500 h-full transition-all" title="Dalam Proses: ${displayInProg}"></div>
                 <div style="width: ${failedRate}%" class="bg-rose-500 h-full transition-all" title="Kendala/Batal: ${displayFailed}"></div>
               </div>
               <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 pt-0.5 flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1 text-emerald-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Selesai (${displayDone})
                 </span>
-                <span class="inline-flex items-center gap-1 text-indigo-700 font-medium">
-                  <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Proses (${displayInProg})
+                <span class="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Proses (${displayInProg})
                 </span>
                 <span class="inline-flex items-center gap-1 text-rose-700 font-medium">
                   <span class="w-2 h-2 rounded-full bg-rose-500"></span> Kendala (${displayFailed})
@@ -5245,7 +5245,7 @@ Semoga hari Bapak selalu lancar!
                 <div class="p-1.5 sm:p-2 rounded-lg bg-white border border-slate-200 text-center flex flex-col justify-between">
                   <span class="text-[9px] sm:text-[10px] font-mono font-bold text-slate-600 block truncate">${q.name}</span>
                   <div class="w-full bg-slate-100 rounded-full h-1.5 sm:h-2 my-1 overflow-hidden">
-                    <div class="bg-indigo-600 h-full rounded-full transition-all" style="width: ${q.pct}%"></div>
+                    <div class="bg-emerald-600 h-full rounded-full transition-all" style="width: ${q.pct}%"></div>
                   </div>
                   <span class="text-[10px] sm:text-[11px] font-mono font-bold text-slate-800">${q.pct}%</span>
                 </div>

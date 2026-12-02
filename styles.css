@@ -4,12 +4,12 @@
   --bg-card: #ffffff;
   --bg-card-hover: #f1f5f9;
   --border-subtle: #e2e8f0;
-  --border-active: #4f46e5;
+  --border-active: #059669;
   --text-main: #0f172a;
   --text-muted: #64748b;
   --accent-wa: #25d366;
   --accent-wa-hover: #128c7e;
-  --accent-indigo: #4f46e5;
+  --accent-indigo: #059669;
   --accent-cyan: #0284c7;
   --accent-rose: #e11d48;
 }
@@ -607,4 +607,30 @@ body {
   cursor: default;
   opacity: 0.3;
   pointer-events: none;
+}
+
+/* Sharp, flat, fast executive UI overrides */
+.rounded-2xl,
+.rounded-xl,
+.rounded-lg {
+  border-radius: 3px !important;
+}
+
+.shadow-sm,
+.shadow-md,
+.shadow-lg,
+.shadow-xl,
+.shadow-2xs {
+  box-shadow: none !important;
+}
+
+.backdrop-blur,
+.backdrop-blur-sm {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.transition-all,
+.transition-colors {
+  transition: none !important;
 }
