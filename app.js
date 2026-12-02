@@ -3930,20 +3930,8 @@ Semoga hari Bapak selalu lancar!
     this.switchTab("daily");
   }
 
-  renderArchiveView() {
-    const list = document.getElementById("archive-list-container");
-    const badge = document.getElementById("archive-count-badge");
-    if (!list) return;
-
-    this.populateArchiveLabelDropdown();
+  getFilteredArchiveItems() {
     const f = this.archiveFilters;
-    const recLabels = {
-      none: "Sekali Saja",
-      daily: "Harian",
-      weekly: "Mingguan",
-      weekdays: "Hari Kerja",
-      monthly: "Bulanan"
-    };
 
     let items = (this.data.dailyTasks || []).map(t => {
       const isDone = t.status === "done" || (Array.isArray(t.completedDates) && t.completedDates.includes(t.date));
@@ -3986,6 +3974,75 @@ Semoga hari Bapak selalu lancar!
       if (f.sort === "title_asc") return (a.t.title || "").localeCompare(b.t.title || "");
       return (b.t.date || "").localeCompare(a.t.date || "") || (b.t.timeStart || "").localeCompare(a.t.timeStart || "");
     });
+
+    return items;
+  }
+
+  downloadArchiveJson() {
+    const items = this.getFilteredArchiveItems();
+    const compactItems = items.map(({ t, computedStatus, savedReason }) => {
+      const row = {
+        date: t.date || "",
+        time: `${t.timeStart || ""}-${t.timeEnd || ""}`,
+        title: t.title || "",
+        status: computedStatus
+      };
+      if (t.label) row.label = t.label;
+      if (t.recurrence && t.recurrence !== "none") row.recurrence = t.recurrence;
+      if (t.note) row.note = t.note;
+      if (savedReason) row.reason = savedReason;
+      if (Array.isArray(t.completedDates) && t.completedDates.length > 0 && t.recurrence && t.recurrence !== "none") {
+        row.completedDates = t.completedDates;
+      }
+      if (Array.isArray(t.cancelledDates) && t.cancelledDates.length > 0) {
+        row.cancelledDates = t.cancelledDates;
+      }
+      return row;
+    });
+
+    const activeFilters = {};
+    const f = this.archiveFilters;
+    if (f.label !== "all") activeFilters.label = f.label;
+    if (f.status !== "all") activeFilters.status = f.status;
+    if (f.dateFrom) activeFilters.dateFrom = f.dateFrom;
+    if (f.dateTo) activeFilters.dateTo = f.dateTo;
+    if (f.recurrence !== "all") activeFilters.recurrence = f.recurrence;
+    if (f.search.trim()) activeFilters.search = f.search.trim();
+
+    const payload = {
+      exportedAt: new Date().toISOString().slice(0, 19),
+      total: compactItems.length,
+      ...(Object.keys(activeFilters).length > 0 ? { filters: activeFilters } : {}),
+      items: compactItems
+    };
+
+    const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `arsip-agenda-${this.getTodayDateString()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    this.showToast(`JSON ringan (${compactItems.length} agenda) berhasil diunduh.`, "success");
+  }
+
+  renderArchiveView() {
+    const list = document.getElementById("archive-list-container");
+    const badge = document.getElementById("archive-count-badge");
+    if (!list) return;
+
+    this.populateArchiveLabelDropdown();
+    const recLabels = {
+      none: "Sekali Saja",
+      daily: "Harian",
+      weekly: "Mingguan",
+      weekdays: "Hari Kerja",
+      monthly: "Bulanan"
+    };
+
+    const items = this.getFilteredArchiveItems();
 
     if (badge) badge.textContent = `${items.length} Agenda`;
 
