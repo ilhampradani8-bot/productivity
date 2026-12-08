@@ -879,7 +879,17 @@ public class MainActivity extends Activity {
                 JSONArray todayTasks = new JSONArray();
                 AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
 
-                // Bersihkan seluruh alarm lama untuk semua agenda sebelum menjadwalkan ulang
+                // Bersihkan seluruh alarm lama (baik dari daftar baru maupun cache lama yang mungkin dihapus)
+                try {
+                    String prevStr = prefs.getString(KEY_CACHED_TASKS, null);
+                    if (prevStr != null && !prevStr.isEmpty()) {
+                        JSONArray prevArr = new JSONArray(prevStr);
+                        for (int p = 0; p < prevArr.length(); p++) {
+                            cancelTaskAlarms(context, am, prevArr.optJSONObject(p) != null ? prevArr.optJSONObject(p).optString("id", "") : "");
+                        }
+                    }
+                } catch (Exception ignored) {}
+                cancelTaskAlarms(context, am, "sleep_wakeup");
                 for (int c = 0; c < tasks.length(); c++) {
                     try {
                         JSONObject ct = tasks.getJSONObject(c);
@@ -1153,6 +1163,17 @@ public class MainActivity extends Activity {
 
                 // 5. Update Status Notifications (Agenda Akan Datang & Sudah Terlewat)
                 NotificationHelper.updateStatusNotifications(context, todayTasks);
+
+                // 6. Jadwalkan Auto-Sync Latar Belakang tiap 5 menit agar perubahan jam di Web otomatis masuk ke HP
+                try {
+                    Intent syncIntent = new Intent(context, AlarmReceiver.class);
+                    syncIntent.putExtra("action", "auto_sync");
+                    PendingIntent syncPi = PendingIntent.getBroadcast(
+                            context, 7777, syncIntent,
+                            PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)
+                    );
+                    setExactAlarm(am, System.currentTimeMillis() + (5 * 60 * 1000L), syncPi);
+                } catch (Exception ignored) {}
 
                 if (callback != null) {
                     callback.onSyncComplete(networkSuccess, scheduled, networkSuccess ? null : "Offline Mode");

@@ -4152,19 +4152,39 @@ Semoga hari Bapak selalu lancar!
     if (this.editingTaskId) {
       const task = this.data.dailyTasks.find(t => t.id === this.editingTaskId);
       if (task) {
+        const newTimeStart = formData.timeStart || "09:00";
+        const newTimeEnd = formData.timeEnd || "10:00";
+        const newHasS2 = !!formData.hasSecondSession;
+        const newS2Start = newHasS2 ? formData.session2Start : "";
+        const newS2End = newHasS2 ? formData.session2End : "";
+        const scheduleChanged = (
+          task.date !== targetDate ||
+          task.timeStart !== newTimeStart ||
+          task.timeEnd !== newTimeEnd ||
+          !!task.hasSecondSession !== newHasS2 ||
+          (task.session2Start || "") !== (newS2Start || "") ||
+          (task.session2End || "") !== (newS2End || "")
+        );
+
         task.date = targetDate;
         task.title = formData.title.trim();
-        task.timeStart = formData.timeStart || "09:00";
-        task.timeEnd = formData.timeEnd || "10:00";
-        task.hasSecondSession = !!formData.hasSecondSession;
-        task.session2Start = formData.hasSecondSession ? formData.session2Start : "";
-        task.session2End = formData.hasSecondSession ? formData.session2End : "";
+        task.timeStart = newTimeStart;
+        task.timeEnd = newTimeEnd;
+        task.hasSecondSession = newHasS2;
+        task.session2Start = newS2Start;
+        task.session2End = newS2End;
         task.recurrence = formData.recurrence || "none";
         task.validityType = formData.validityType || "until_completed";
         task.validUntil = formData.validUntil || "";
         task.note = formData.note ? formData.note.trim() : "";
         task.label = formData.label ? formData.label.trim() : "";
         task.waReminder = formData.waReminder !== false;
+
+        if (scheduleChanged) {
+          task.upcomingAlertSentDates = [];
+          task.startAlertSentDates = [];
+          task.alertSentDates = [];
+        }
       }
       this.editingTaskId = null;
       const submitTextEl = document.getElementById("btn-save-task-text");

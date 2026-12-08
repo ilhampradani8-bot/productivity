@@ -95,7 +95,12 @@ public class AlarmReceiver extends BroadcastReceiver {
             return;
         }
 
-        // 2. Memicu sinkronisasi dari Web Dashboard
+        // 2. Memicu sinkronisasi dari Web Dashboard / Background Auto-Sync
+        if ("auto_sync".equals(action)) {
+            MainActivity.syncAndScheduleAlarms(context, null);
+            return;
+        }
+
         if ("sync".equals(action)) {
             MainActivity.syncAndScheduleAlarms(context, new MainActivity.SyncCallback() {
                 @Override

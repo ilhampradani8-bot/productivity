@@ -1646,9 +1646,9 @@
   "device_heartbeat": {
     "online": true,
     "device": "Samsung Galaxy A10s (SM-A107F)",
-    "battery": "88%",
-    "last_sync": "2026-12-08T03:52:26.403Z",
-    "timestamp": 1796701946403
+    "battery": "14%",
+    "last_sync": "2026-12-08T05:28:29.386Z",
+    "timestamp": 1796707709387
   },
   "sync_signal": {
     "sync_at": "2026-11-28T00:17:33.768Z",
@@ -1658,5 +1658,1361 @@
     "triggered_at": "2026-11-27T12:56:33.034Z",
     "timestamp": 1795784193034,
     "task_title": "Uji Coba Alarm dari Web"
-  }
+  },
+  "alarm": {
+    "ringOnStart": false,
+    "ringBeforeMinutes": 0,
+    "ringOnEnd": false,
+    "ringOnWakeup": true
+  },
+  "tasks": [
+    {
+      "id": "t-1795711864119",
+      "title": "[Pertemuan] Prof. Dr. Ir. Budi Santoso - Konsultasi Hukum & Keamanan Siber",
+      "time_start": "10:00",
+      "time_end": "11:30",
+      "target_date": "2026-11-28",
+      "recurrence": "none",
+      "duration_years": null,
+      "validity_type": null,
+      "status": "todo",
+      "completed_dates": null,
+      "deleted_dates": null,
+      "missed_reasons": null,
+      "note": "Moda: virtual. Klien: Prof. Dr. Ir. Budi Santoso (6281298765432). Catatan: Diskusi audit forensik dan tata kelola kepatuhan sistem AI eksekutif.",
+      "has_second_session": null,
+      "session2_start": null,
+      "session2_end": null,
+      "raw_json": null,
+      "updated_at": "2026-11-26 16:51:03",
+      "hasSecondSession": false,
+      "validityType": "until_completed",
+      "completedDates": [],
+      "deletedDates": [],
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1",
+      "date": "2026-11-26",
+      "timeStart": "05:00",
+      "timeEnd": "06:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Executive Morning Routine, (Sholat, Olahraga, Tryout-CPns,Visualiasi)",
+      "note": "prepare mental",
+      "recurrence": "daily",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08"
+      ],
+      "deletedDates": [
+        "2026-11-26"
+      ],
+      "alertSentDates": [
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08"
+      ],
+      "updated_at": "2026-12-08T02:07:45.433Z",
+      "label": "",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "cancelledDates": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-07",
+        "2026-12-08"
+      ],
+      "cancellationReasons": {
+        "2026-12-04": "visual aja bisanya, gabisa full , ga makan, bangun jam 8 36",
+        "2026-12-05": "terlewat",
+        "2026-12-07": "Kondisi fisik kurang fit / butuh istirahat",
+        "2026-12-08": "Kondisi fisik kurang fit / butuh istirahat"
+      }
+    },
+    {
+      "id": "t-1796210625176",
+      "createdAt": 1796210625176,
+      "date": "2027-04-03",
+      "timeStart": "06:00",
+      "timeEnd": "07:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "3-12 APRIL SKB PELAKSANAAN",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1796210538659",
+      "createdAt": 1796210538659,
+      "date": "2027-02-01",
+      "timeStart": "06:00",
+      "timeEnd": "07:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PENGUMUMAN PESERTA SKD CPNS 26",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795910441592",
+      "createdAt": 1795910441592,
+      "date": "2027-01-20",
+      "timeStart": "06:00",
+      "timeEnd": "07:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR 22 JAN BAYAR/REGISTRASI UT - CEK JANGAN TELAT",
+      "note": "",
+      "label": "Ujian & Studi",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T00:01:02.567Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795883416959",
+      "date": "2026-12-02",
+      "timeStart": "06:00",
+      "timeEnd": "07:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "END PREPARE CPNS MEET",
+      "note": "PERSIAPAN DAN END SCEREANING TOPIK",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [
+        "2026-12-02_s1"
+      ],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "cancelled",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-28T16:30:19.605Z",
+      "alertSentDates": [
+        "2026-12-02"
+      ],
+      "cancelReason": "meet batal minggu ini",
+      "cancellationReasons": {
+        "2026-12-02": "meet batal minggu ini"
+      }
+    },
+    {
+      "id": "t-1795882904365",
+      "date": "2026-12-04",
+      "timeStart": "06:00",
+      "timeEnd": "10:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "UPDATE WEB PORTOFOLIO PRIBADI",
+      "note": "WEBSITE PRIBADI UPDATE DAN CEK BUG",
+      "label": "Istirahat & Pribadi",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [
+        "2026-12-04_s1"
+      ],
+      "recurrence": "weekly_friday",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [
+        "2026-12-04"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-12-04T03:21:18.525Z",
+      "alertSentDates": [
+        "2026-12-04"
+      ]
+    },
+    {
+      "id": "t-1795882788275",
+      "date": "2026-12-01",
+      "timeStart": "06:00",
+      "timeEnd": "10:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "FULL MIJ IF ANY (JOB)",
+      "note": "",
+      "label": "Eksekutif & Prioritas",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-01_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-01_s1",
+        "2026-12-08_s1"
+      ],
+      "recurrence": "weekly_tuesday",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [
+        "2026-12-08"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-12-08T02:07:56.466Z",
+      "alertSentDates": [
+        "2026-12-01",
+        "2026-12-08"
+      ],
+      "cancelledDates": [
+        "2026-12-01"
+      ],
+      "cancellationReasons": {
+        "2026-12-01": "GEMINI PRO LIMIT SEMUA TODAY - LAPORAN KE MIJ AJA ERP AMAN UNTUK MEET LANJUTAN"
+      }
+    },
+    {
+      "id": "t-1795792624784",
+      "date": "2026-11-29",
+      "timeStart": "06:00",
+      "timeEnd": "09:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "END PREPARE - UAS UT",
+      "note": "",
+      "label": "Eksekutif & Prioritas",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-11-29_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-29_s1"
+      ],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-28T23:47:45.369Z",
+      "alertSentDates": [
+        "2026-11-29"
+      ]
+    },
+    {
+      "id": "t-1795792552842",
+      "date": "2026-11-28",
+      "timeStart": "06:00",
+      "timeEnd": "07:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "cek erp dan bug fix abmalaya",
+      "note": "",
+      "label": "",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-27T22:52:31.373Z",
+      "alertSentDates": [
+        "2026-11-28"
+      ]
+    },
+    {
+      "id": "t-1796210420156",
+      "createdAt": 1796210420156,
+      "date": "2027-01-04",
+      "timeStart": "06:15",
+      "timeEnd": "07:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR SELEKSI ADMINISTRASI 27 NOV - 4 JAN 27",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1796210278876",
+      "createdAt": 1796210278876,
+      "date": "2026-12-21",
+      "timeStart": "06:30",
+      "timeEnd": "07:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR PENDAFTARAN CPNS 2026",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1796388406254",
+      "createdAt": 1796388406254,
+      "date": "2026-12-05",
+      "timeStart": "07:00",
+      "timeEnd": "09:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "persiapan meet cpns",
+      "note": "- pembahasan dari tryout pagi aja",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "alertSentDates": [
+        "2026-12-05"
+      ],
+      "updated_at": "2026-12-05T05:51:26.515Z"
+    },
+    {
+      "id": "t-1796210856769",
+      "createdAt": 1796210856769,
+      "date": "2026-12-03",
+      "timeStart": "07:00",
+      "timeEnd": "08:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "FULL CPNS LEARN PEMAHAMAN FEYNMAN",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": [
+        "2026-12-03"
+      ]
+    },
+    {
+      "id": "t-1795792743644",
+      "date": "2026-11-30",
+      "timeStart": "07:15",
+      "timeEnd": "08:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "OPEN ERP & CEK BUG - catat",
+      "note": "catat bug jika ada",
+      "label": "Sistem & Dev",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "recurrence": "weekly_monday",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [
+        "2026-11-30",
+        "2026-12-07"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-12-07T10:47:23.347Z",
+      "alertSentDates": [
+        "2026-11-30",
+        "2026-12-07"
+      ],
+      "cancelledDates": [],
+      "cancellationReasons": {}
+    },
+    {
+      "id": "t-1795793233416",
+      "date": "2026-11-28",
+      "timeStart": "08:00",
+      "timeEnd": "10:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "prepare cpns learn",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [
+        "2026-11-28"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-11-28T00:29:38.017Z",
+      "alertSentDates": [
+        "2026-11-28"
+      ]
+    },
+    {
+      "id": "t-1796211229541",
+      "createdAt": 1796211229541,
+      "date": "2026-12-03",
+      "timeStart": "08:15",
+      "timeEnd": "09:45",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "CEK BUG ABMALAY PERSIAPAN KALO BESOK JUMAT GMEET",
+      "note": "PERSIAPAN BESOK",
+      "label": "Finansial & Bisnis",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": [
+        "2026-12-03"
+      ]
+    },
+    {
+      "id": "t-1796210567590",
+      "createdAt": 1796210567590,
+      "date": "2027-02-21",
+      "timeStart": "08:15",
+      "timeEnd": "09:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PELAKSANAAN SKD CPNS 26",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-2",
+      "date": "2026-11-26",
+      "timeStart": "09:00",
+      "timeEnd": "10:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Pemeriksaan Telemetri Workstation UTM & Health Check Proxy",
+      "note": "Verifikasi kestabilan usque proxy & memory footprint",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [
+        "2026-11-26"
+      ],
+      "deletedDates": [
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28"
+      ],
+      "updated_at": "2026-11-27T09:19:46.393Z",
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795759310132",
+      "date": "2026-11-29",
+      "timeStart": "09:30",
+      "timeEnd": "10:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "UJIAN UAS UT",
+      "note": "UJIAN UAS EXAM BROWSER, HUKUM BISNIS",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T01:40:02.610Z",
+      "label": "Ujian & Studi",
+      "waReminder": true,
+      "alertSentDates": [
+        "2026-11-29"
+      ],
+      "cancellationReasons": {
+        "2026-11-29": "TGL BERUBAH KE 28 , JADI TGL 29 GA ADA UJIAN"
+      },
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": []
+    },
+    {
+      "id": "t-1796210500737",
+      "createdAt": 1796210500737,
+      "date": "2027-01-05",
+      "timeStart": "10:00",
+      "timeEnd": "11:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PENGUMUMAMAN HASIL ADMINISTRASI CPNS 26",
+      "note": "5-8 JAN",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1796184327412",
+      "createdAt": 1796184327412,
+      "date": "2026-12-02",
+      "timeStart": "10:00",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERBARUI WEB EASYMALL",
+      "note": "mlanjutkan update ui di rapikan",
+      "label": "Sistem & Dev",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T10:00:19.438Z",
+      "alertSentDates": [
+        "2026-12-02"
+      ]
+    },
+    {
+      "id": "t-1796026422673",
+      "createdAt": 1796026422673,
+      "date": "2026-11-30",
+      "timeStart": "10:00",
+      "timeEnd": "11:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Update web cpns + marketing di X",
+      "note": "",
+      "label": "Sistem & Dev",
+      "waReminder": false,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-30T08:13:46.561Z",
+      "alertSentDates": [
+        "2026-11-30"
+      ]
+    },
+    {
+      "id": "t-1796627434165",
+      "createdAt": 1796627434165,
+      "date": "2026-12-07",
+      "timeStart": "10:30",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "MIJ Digital — Threads Engine",
+      "note": "",
+      "label": "Finansial & Bisnis",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-07T07:10:36.261Z",
+      "alertSentDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "t-1796016307842",
+      "createdAt": 1796016307842,
+      "date": "2026-12-01",
+      "timeStart": "10:30",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Persiapan Berkas Cpns di SSCASN",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-01_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-01_s1"
+      ],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-01T04:31:13.855Z",
+      "alertSentDates": [
+        "2026-12-01"
+      ]
+    },
+    {
+      "id": "t-1795910401816",
+      "createdAt": 1795910401816,
+      "date": "2027-01-22",
+      "timeStart": "10:30",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "HARI TERAHIR BAYAR/REGISTRASI UT - CEK JANGAN TELAT",
+      "note": "",
+      "label": "Ujian & Studi",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T00:01:02.567Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-3",
+      "date": "2026-11-26",
+      "timeStart": "11:00",
+      "timeEnd": "12:30",
+      "hasSecondSession": true,
+      "session2Start": "20:00",
+      "session2End": "21:30",
+      "title": "Rancang & Bangun Arsitektur Web Produktivitas Bebas Bentrok",
+      "note": "Form Google-style, pemilih jam bulat putar siang & malam, anti-tabrakan 24 jam",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [
+        "2026-11-26"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-11-27T09:19:46.393Z",
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795787339368",
+      "date": "2026-11-28",
+      "timeStart": "11:00",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Prof ikhwan - gmeet",
+      "note": "temu abmalaya fiskal",
+      "label": "",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "cancelled",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-27T13:57:15.669Z",
+      "alertSentDates": [
+        "2026-11-28"
+      ],
+      "upcomingAlertSentDates": [
+        "2026-11-28_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-28_s1"
+      ],
+      "cancelReason": "Pekerjaan sudah selesai lebih awal - ganti ke CPNS web to",
+      "cancellationReasons": {
+        "2026-11-28": "Pekerjaan sudah selesai lebih awal - ganti ke CPNS web to"
+      }
+    },
+    {
+      "id": "t-1795782808734",
+      "date": "2026-11-29",
+      "timeStart": "12:15",
+      "timeEnd": "13:15",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Ke bobolu",
+      "note": "abis zhuhur, bawa buku laptop",
+      "label": "mkaan di luar",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T09:05:15.981Z",
+      "waReminder": true,
+      "alertSentDates": [
+        "2026-11-29"
+      ],
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": []
+    },
+    {
+      "id": "t-1796099508166",
+      "createdAt": 1796099508166,
+      "date": "2026-12-09",
+      "timeStart": "12:30",
+      "timeEnd": "13:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "SCANER BERKAS CPNS",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-01T04:32:01.746Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1796354891869",
+      "createdAt": 1796354891869,
+      "date": "2026-12-04",
+      "timeStart": "13:00",
+      "timeEnd": "14:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "TRYOUT + KOREKSI SIANG",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-04_s1",
+        "2026-12-07_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-04_s1",
+        "2026-12-07_s1"
+      ],
+      "recurrence": "daily",
+      "validityType": "custom_date",
+      "validUntil": "2027-01-31",
+      "status": "todo",
+      "completedDates": [
+        "2026-12-04",
+        "2026-12-06"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-12-06T02:48:03.944Z",
+      "alertSentDates": [
+        "2026-12-04",
+        "2026-12-06"
+      ],
+      "cancelledDates": [
+        "2026-12-05",
+        "2026-12-07"
+      ],
+      "cancellationReasons": {
+        "2026-12-05": "pembahsan soal",
+        "2026-12-07": "urus marketing bot"
+      }
+    },
+    {
+      "id": "t-1795882538801",
+      "date": "2026-12-06",
+      "timeStart": "13:00",
+      "timeEnd": "16:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS H4 - TRYOUT",
+      "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-06_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-06_s1"
+      ],
+      "recurrence": "weekly_sunday",
+      "validityType": "custom_date",
+      "validUntil": "2029-12-05",
+      "status": "todo",
+      "completedDates": [
+        "2026-12-06"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-12-06T12:48:40.864Z",
+      "alertSentDates": [
+        "2026-12-06"
+      ]
+    },
+    {
+      "id": "t-1795882423297",
+      "date": "2026-12-03",
+      "timeStart": "13:00",
+      "timeEnd": "16:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS H2",
+      "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
+      "label": "",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "weekly_thursday",
+      "validityType": "custom_date",
+      "validUntil": "2027-12-02",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-28T16:30:19.605Z",
+      "cancelledDates": [
+        "2026-12-03"
+      ],
+      "cancellationReasons": {
+        "2026-12-03": "Jadwal ditunda / reschedule pihak lain"
+      },
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795882362650",
+      "date": "2026-12-03",
+      "timeStart": "13:00",
+      "timeEnd": "16:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS H2",
+      "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "weekly_wednesday",
+      "validityType": "custom_date",
+      "validUntil": "2027-12-02",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-28T22:26:58.457Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795882279336",
+      "date": "2026-12-02",
+      "timeStart": "13:00",
+      "timeEnd": "16:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS",
+      "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "weekly_wednesday",
+      "validityType": "custom_date",
+      "validUntil": "2027-12-02",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-28T16:30:19.605Z",
+      "alertSentDates": [],
+      "cancelledDates": [
+        "2026-12-02"
+      ],
+      "cancellationReasons": {
+        "2026-12-02": "minggu ini batal meet"
+      }
+    },
+    {
+      "id": "t-1795857941099",
+      "date": "2026-11-28",
+      "timeStart": "13:00",
+      "timeEnd": "14:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS",
+      "note": "JANJI TRYOUT",
+      "label": "",
+      "waReminder": false,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "cancelled",
+      "completedDates": [],
+      "deletedDates": [],
+      "cancelReason": "Prioritas dialihkan ke urusan lain\nKak mizan off setelah ashar",
+      "cancellationReasons": {
+        "2026-11-28": "Prioritas dialihkan ke urusan lain\nKak mizan off setelah ashar"
+      },
+      "updated_at": "2026-11-28T09:26:10.327Z",
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795882701175",
+      "date": "2026-11-30",
+      "timeStart": "14:00",
+      "timeEnd": "15:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERBARUI WEB EASYMALL",
+      "note": "UPDATE, CEK BUG, PERBAIKAN, OPTIMALKAN, SAMPAI PUBLISH PLAYSTORE DAN STABIL  UNTUK PUBLIC",
+      "label": "Sistem & Dev",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-11-30_s1",
+        "2026-12-07_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-30_s1"
+      ],
+      "recurrence": "weekly_monday",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [
+        "2026-11-30"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-11-30T15:58:29.081Z",
+      "alertSentDates": [
+        "2026-11-30"
+      ],
+      "cancelledDates": [
+        "2026-12-07"
+      ],
+      "cancellationReasons": {
+        "2026-12-07": "Teknis"
+      }
+    },
+    {
+      "id": "t-1795882490849",
+      "date": "2026-12-05",
+      "timeStart": "14:00",
+      "timeEnd": "16:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS H3",
+      "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "weekly_saturday",
+      "validityType": "custom_date",
+      "validUntil": "2029-12-05",
+      "status": "todo",
+      "completedDates": [
+        "2026-11-28"
+      ],
+      "deletedDates": [],
+      "alertSentDates": [
+        "2026-11-28",
+        "2026-12-05"
+      ],
+      "updated_at": "2026-12-05T05:53:01.860Z"
+    },
+    {
+      "id": "t-4",
+      "date": "2026-11-26",
+      "timeStart": "14:00",
+      "timeEnd": "15:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Integrasi Gateway Notifikasi WhatsApp Port Ingress 3080",
+      "note": "Hubungkan API bot WhatsApp port 3055 ke dashboard",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [
+        "2026-11-26"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-11-27T09:19:46.393Z",
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "alertSentDates": []
+    },
+    {
+      "id": "t-1795943217773",
+      "createdAt": 1795943217773,
+      "date": "2026-11-29",
+      "timeStart": "14:30",
+      "timeEnd": "15:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERTEMUAN CPNS H4 - TRYOUT",
+      "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
+      "label": "cpns",
+      "waReminder": false,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-29T09:07:00.258Z",
+      "alertSentDates": [
+        "2026-11-29"
+      ]
+    },
+    {
+      "id": "t-1795782702119",
+      "date": "2026-11-28",
+      "timeStart": "15:00",
+      "timeEnd": "16:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "CPNS prepare",
+      "note": "abis ashar",
+      "label": "cpns",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-28T09:25:01.244Z",
+      "alertSentDates": [
+        "2026-11-28"
+      ],
+      "upcomingAlertSentDates": [
+        "2026-11-28_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-28_s1"
+      ]
+    },
+    {
+      "id": "t-5",
+      "date": "2026-11-26",
+      "timeStart": "16:30",
+      "timeEnd": "19:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Sesi Pembelajaran Mandiri & Review Materi Teknis CPNS + Tryout",
+      "note": "Baca modul materi strategis 60 menit DAN TRYOUT MANDIRI",
+      "recurrence": "daily",
+      "validityType": "1_year",
+      "validUntil": "2027-12-04",
+      "status": "todo",
+      "completedDates": [
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-04",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-12-07T10:47:33.414Z",
+      "alertSentDates": [
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "label": "",
+      "upcomingAlertSentDates": [
+        "2026-11-28_s1",
+        "2026-11-29_s1",
+        "2026-11-30_s1",
+        "2026-12-01_s1",
+        "2026-12-02_s1",
+        "2026-12-03_s1",
+        "2026-12-06_s1",
+        "2026-12-07_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-11-28_s1",
+        "2026-11-29_s1",
+        "2026-11-30_s1",
+        "2026-12-01_s1",
+        "2026-12-02_s1",
+        "2026-12-03_s1",
+        "2026-12-06_s1",
+        "2026-12-07_s1"
+      ],
+      "waReminder": true
+    },
+    {
+      "id": "t-1796210906797",
+      "createdAt": 1796210906797,
+      "date": "2026-12-03",
+      "timeStart": "19:30",
+      "timeEnd": "20:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "COBA PASANG IKLAN EASYMALL",
+      "note": "",
+      "label": "Finansial & Bisnis",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": [
+        "2026-12-03"
+      ]
+    },
+    {
+      "id": "t-1796125091830",
+      "createdAt": 1796125091830,
+      "date": "2026-12-01",
+      "timeStart": "19:30",
+      "timeEnd": "20:30",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "PERBARUI WEB EASYMALL",
+      "note": "Update - perbaikan dan optimalisasi notiifikasi pesan masuk web",
+      "label": "Sistem & Dev",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-01T11:38:15.894Z",
+      "alertSentDates": [
+        "2026-12-01"
+      ]
+    },
+    {
+      "id": "t-1795781221676",
+      "date": "2026-11-27",
+      "timeStart": "19:45",
+      "timeEnd": "20:45",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Erp abmalaya",
+      "note": "perubahan pada impa codelogika yang di minta dan perbaikan dan pengujian bug untuk hari sabtu",
+      "label": "",
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-11-27T12:54:46.435Z",
+      "alertSentDates": [
+        "2026-11-27"
+      ],
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": []
+    },
+    {
+      "id": "t-1796222625304",
+      "createdAt": 1796222625304,
+      "date": "2026-12-03",
+      "timeStart": "21:00",
+      "timeEnd": "22:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Baca Buku Ilmu Hukum sebelum tidur + BACA BUKU DOSA",
+      "note": "BACA BUKU RUTINITAS",
+      "label": "Istirahat & Pribadi",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "daily",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T14:43:47.466Z",
+      "alertSentDates": []
+    }
+  ]
 }

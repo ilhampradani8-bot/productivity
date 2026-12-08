@@ -483,6 +483,76 @@ Salam hormat,
   }
 }
 
+// Sinkronisasi berkala dari Cloudflare D1 ke local_cache.json agar perubahan jadwal di Web
+// langsung terbaca oleh WA Reminder & otomatis memicu sinkronisasi HP via ADB
+let lastD1ScheduleFingerprint = '';
+async function syncCacheFromD1() {
+  try {
+    const taskQuery = await queryD1("SELECT raw_json FROM tasks ORDER BY time_start ASC;");
+    const settingsQuery = await queryD1("SELECT key, value FROM settings WHERE key IN ('notifications', 'alarm');");
+    if (!taskQuery?.success || !taskQuery?.result?.[0]?.results) return;
+
+    const d1Tasks = taskQuery.result[0].results.map(r => {
+      try { return r.raw_json ? JSON.parse(r.raw_json) : null; } catch { return null; }
+    }).filter(Boolean);
+
+    const cacheFile = path.join(__dirname, 'data', 'local_cache.json');
+    let localData = { tasks: [], notifications: {}, alarm: {} };
+    if (fs.existsSync(cacheFile)) {
+      try { localData = JSON.parse(fs.readFileSync(cacheFile, 'utf8')); } catch {}
+    }
+
+    // Pertahankan status alert WA lokal hanya jika tanggal & jam agenda tidak berubah
+    const localMap = new Map((localData.tasks || []).map(t => [t.id, t]));
+    const mergedTasks = d1Tasks.map(dt => {
+      const lt = localMap.get(dt.id);
+      if (
+        lt &&
+        lt.date === dt.date &&
+        lt.timeStart === dt.timeStart &&
+        lt.timeEnd === dt.timeEnd &&
+        !!lt.hasSecondSession === !!dt.hasSecondSession &&
+        (lt.session2Start || '') === (dt.session2Start || '') &&
+        (lt.session2End || '') === (dt.session2End || '')
+      ) {
+        const unionArr = (a, b) => Array.from(new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]));
+        dt.upcomingAlertSentDates = unionArr(dt.upcomingAlertSentDates, lt.upcomingAlertSentDates);
+        dt.startAlertSentDates = unionArr(dt.startAlertSentDates, lt.startAlertSentDates);
+        dt.alertSentDates = unionArr(dt.alertSentDates, lt.alertSentDates);
+      }
+      return dt;
+    });
+
+    if (settingsQuery?.success && settingsQuery?.result?.[0]?.results) {
+      for (const s of settingsQuery.result[0].results) {
+        try {
+          const parsed = JSON.parse(s.value);
+          if (s.key === 'notifications') localData.notifications = { ...(localData.notifications || {}), ...parsed };
+          if (s.key === 'alarm') localData.alarm = { ...(localData.alarm || {}), ...parsed };
+        } catch {}
+      }
+    }
+
+    const fingerprint = JSON.stringify(mergedTasks.map(t => [
+      t.id, t.date, t.timeStart, t.timeEnd, t.hasSecondSession, t.session2Start, t.session2End, t.status, t.recurrence, t.completedDates, t.cancelledDates
+    ]));
+
+    localData.tasks = mergedTasks;
+    fs.writeFileSync(cacheFile, JSON.stringify(localData, null, 2), 'utf8');
+
+    if (lastD1ScheduleFingerprint && fingerprint !== lastD1ScheduleFingerprint) {
+      console.log('[D1 Sync] Perubahan jadwal terdeteksi, memicu sync ke HP Samsung via ADB...');
+      exec('adb -s 127.0.0.1:5555 shell am broadcast -n me.ilhampradani.productivity.alarm/.AlarmReceiver --es action auto_sync', { timeout: 5000 }, () => {});
+    }
+    lastD1ScheduleFingerprint = fingerprint;
+  } catch (err) {
+    // Suppress transient D1 sync errors
+  }
+}
+
+setInterval(syncCacheFromD1, 20000);
+setTimeout(syncCacheFromD1, 1500);
+
 // Jalankan scheduler agenda terlewat setiap 30 detik (24/7 di background)
 setInterval(checkServerMissedTasks, 30000);
 setTimeout(checkServerMissedTasks, 2000);
