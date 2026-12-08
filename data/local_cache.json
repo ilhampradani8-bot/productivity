@@ -278,6 +278,126 @@
   },
   "dailyTasks": [
     {
+      "id": "t-1796627434165",
+      "createdAt": 1796627434165,
+      "date": "2026-12-07",
+      "timeStart": "10:30",
+      "timeEnd": "12:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "MIJ Digital — Threads Engine",
+      "note": "",
+      "label": "Finansial & Bisnis",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-07T07:10:36.261Z",
+      "alertSentDates": [
+        "2026-12-07"
+      ]
+    },
+    {
+      "id": "t-1796388406254",
+      "createdAt": 1796388406254,
+      "date": "2026-12-05",
+      "timeStart": "07:00",
+      "timeEnd": "09:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "persiapan meet cpns",
+      "note": "- pembahasan dari tryout pagi aja",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "none",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "done",
+      "completedDates": [],
+      "deletedDates": [],
+      "alertSentDates": [
+        "2026-12-05"
+      ],
+      "updated_at": "2026-12-05T05:51:26.515Z"
+    },
+    {
+      "id": "t-1796354891869",
+      "createdAt": 1796354891869,
+      "date": "2026-12-04",
+      "timeStart": "13:00",
+      "timeEnd": "14:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "TRYOUT + KOREKSI SIANG",
+      "note": "",
+      "label": "cpns",
+      "waReminder": true,
+      "upcomingAlertSentDates": [
+        "2026-12-04_s1",
+        "2026-12-07_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-04_s1",
+        "2026-12-07_s1"
+      ],
+      "recurrence": "daily",
+      "validityType": "custom_date",
+      "validUntil": "2027-01-31",
+      "status": "todo",
+      "completedDates": [
+        "2026-12-04",
+        "2026-12-06"
+      ],
+      "deletedDates": [],
+      "updated_at": "2026-12-06T02:48:03.944Z",
+      "alertSentDates": [
+        "2026-12-04",
+        "2026-12-06"
+      ],
+      "cancelledDates": [
+        "2026-12-05",
+        "2026-12-07"
+      ],
+      "cancellationReasons": {
+        "2026-12-05": "pembahsan soal",
+        "2026-12-07": "urus marketing bot"
+      }
+    },
+    {
+      "id": "t-1796222625304",
+      "createdAt": 1796222625304,
+      "date": "2026-12-03",
+      "timeStart": "21:00",
+      "timeEnd": "22:00",
+      "hasSecondSession": false,
+      "session2Start": "",
+      "session2End": "",
+      "title": "Baca Buku Ilmu Hukum sebelum tidur + BACA BUKU DOSA",
+      "note": "BACA BUKU RUTINITAS",
+      "label": "Istirahat & Pribadi",
+      "waReminder": true,
+      "upcomingAlertSentDates": [],
+      "startAlertSentDates": [],
+      "recurrence": "daily",
+      "validityType": "until_completed",
+      "validUntil": "",
+      "status": "todo",
+      "completedDates": [],
+      "deletedDates": [],
+      "updated_at": "2026-12-02T14:43:47.466Z",
+      "alertSentDates": []
+    },
+    {
       "id": "t-1796211229541",
       "createdAt": 1796211229541,
       "date": "2026-12-03",
@@ -290,15 +410,22 @@
       "note": "PERSIAPAN BESOK",
       "label": "Finansial & Bisnis",
       "waReminder": true,
-      "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "upcomingAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-03_s1"
+      ],
       "recurrence": "none",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-12-02T11:33:51.684Z"
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": [
+        "2026-12-03"
+      ]
     },
     {
       "id": "t-1796210906797",
@@ -313,22 +440,29 @@
       "note": "",
       "label": "Finansial & Bisnis",
       "waReminder": true,
-      "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "upcomingAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-03_s1"
+      ],
       "recurrence": "none",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-12-02T11:33:51.684Z"
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": [
+        "2026-12-03"
+      ]
     },
     {
       "id": "t-1796210856769",
       "createdAt": 1796210856769,
       "date": "2026-12-03",
-      "timeStart": "06:00",
-      "timeEnd": "07:00",
+      "timeStart": "07:00",
+      "timeEnd": "08:00",
       "hasSecondSession": false,
       "session2Start": "",
       "session2End": "",
@@ -336,15 +470,22 @@
       "note": "",
       "label": "cpns",
       "waReminder": true,
-      "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "upcomingAlertSentDates": [
+        "2026-12-03_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-03_s1"
+      ],
       "recurrence": "none",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
       "completedDates": [],
       "deletedDates": [],
-      "updated_at": "2026-12-02T11:33:51.684Z"
+      "updated_at": "2026-12-02T11:33:51.684Z",
+      "alertSentDates": [
+        "2026-12-03"
+      ]
     },
     {
       "id": "t-1796210625176",
@@ -732,14 +873,21 @@
       "label": "Istirahat & Pribadi",
       "waReminder": true,
       "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "startAlertSentDates": [
+        "2026-12-04_s1"
+      ],
       "recurrence": "weekly_friday",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
-      "completedDates": [],
+      "completedDates": [
+        "2026-12-04"
+      ],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z"
+      "updated_at": "2026-12-04T03:21:18.525Z",
+      "alertSentDates": [
+        "2026-12-04"
+      ]
     },
     {
       "id": "t-1795882788275",
@@ -757,17 +905,21 @@
         "2026-12-01_s1"
       ],
       "startAlertSentDates": [
-        "2026-12-01_s1"
+        "2026-12-01_s1",
+        "2026-12-08_s1"
       ],
       "recurrence": "weekly_tuesday",
       "validityType": "until_completed",
       "validUntil": "",
       "status": "todo",
-      "completedDates": [],
+      "completedDates": [
+        "2026-12-08"
+      ],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z",
+      "updated_at": "2026-12-08T02:07:56.466Z",
       "alertSentDates": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-08"
       ],
       "cancelledDates": [
         "2026-12-01"
@@ -789,7 +941,8 @@
       "label": "Sistem & Dev",
       "waReminder": true,
       "upcomingAlertSentDates": [
-        "2026-11-30_s1"
+        "2026-11-30_s1",
+        "2026-12-07_s1"
       ],
       "startAlertSentDates": [
         "2026-11-30_s1"
@@ -805,7 +958,13 @@
       "updated_at": "2026-11-30T15:58:29.081Z",
       "alertSentDates": [
         "2026-11-30"
-      ]
+      ],
+      "cancelledDates": [
+        "2026-12-07"
+      ],
+      "cancellationReasons": {
+        "2026-12-07": "Teknis"
+      }
     },
     {
       "id": "t-1795882538801",
@@ -819,20 +978,29 @@
       "note": "BELAJAR APAPUN UNTUK PERSIAPAN CPNS FOKUS TIU BULAN 1",
       "label": "cpns",
       "waReminder": true,
-      "upcomingAlertSentDates": [],
-      "startAlertSentDates": [],
+      "upcomingAlertSentDates": [
+        "2026-12-06_s1"
+      ],
+      "startAlertSentDates": [
+        "2026-12-06_s1"
+      ],
       "recurrence": "weekly_sunday",
       "validityType": "custom_date",
       "validUntil": "2029-12-05",
       "status": "todo",
-      "completedDates": [],
+      "completedDates": [
+        "2026-12-06"
+      ],
       "deletedDates": [],
-      "updated_at": "2026-11-28T16:30:19.605Z"
+      "updated_at": "2026-12-06T12:48:40.864Z",
+      "alertSentDates": [
+        "2026-12-06"
+      ]
     },
     {
       "id": "t-1795882490849",
       "date": "2026-12-05",
-      "timeStart": "13:00",
+      "timeStart": "14:00",
       "timeEnd": "16:30",
       "hasSecondSession": false,
       "session2Start": "",
@@ -852,9 +1020,10 @@
       ],
       "deletedDates": [],
       "alertSentDates": [
-        "2026-11-28"
+        "2026-11-28",
+        "2026-12-05"
       ],
-      "updated_at": "2026-11-28T16:59:49.529Z"
+      "updated_at": "2026-12-05T05:53:01.860Z"
     },
     {
       "id": "t-1795882423297",
@@ -882,7 +1051,8 @@
       ],
       "cancellationReasons": {
         "2026-12-03": "Jadwal ditunda / reschedule pihak lain"
-      }
+      },
+      "alertSentDates": []
     },
     {
       "id": "t-1795882362650",
@@ -996,7 +1166,7 @@
       "hasSecondSession": false,
       "session2Start": "",
       "session2End": "",
-      "title": "Executive Morning Routine, (Sholat, Olahraga, Prepare,Visualiasi)",
+      "title": "Executive Morning Routine, (Sholat, Olahraga, Tryout-CPns,Visualiasi)",
       "note": "prepare mental",
       "recurrence": "daily",
       "validityType": "until_completed",
@@ -1009,7 +1179,11 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08"
       ],
       "deletedDates": [
         "2026-11-26"
@@ -1021,9 +1195,15 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08"
       ],
-      "updated_at": "2026-12-02T01:15:55.334Z",
+      "updated_at": "2026-12-08T02:07:45.433Z",
       "label": "",
       "waReminder": true,
       "upcomingAlertSentDates": [
@@ -1031,7 +1211,19 @@
       ],
       "startAlertSentDates": [
         "2026-11-30_s1"
-      ]
+      ],
+      "cancelledDates": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-07",
+        "2026-12-08"
+      ],
+      "cancellationReasons": {
+        "2026-12-04": "visual aja bisanya, gabisa full , ga makan, bangun jam 8 36",
+        "2026-12-05": "terlewat",
+        "2026-12-07": "Kondisi fisik kurang fit / butuh istirahat",
+        "2026-12-08": "Kondisi fisik kurang fit / butuh istirahat"
+      }
     },
     {
       "id": "t-2",
@@ -1065,11 +1257,11 @@
       "hasSecondSession": false,
       "session2Start": "",
       "session2End": "",
-      "title": "Sesi Pembelajaran Mandiri & Review Materi Teknis CPNS",
+      "title": "Sesi Pembelajaran Mandiri & Review Materi Teknis CPNS + Tryout",
       "note": "Baca modul materi strategis 60 menit DAN TRYOUT MANDIRI",
       "recurrence": "daily",
       "validityType": "1_year",
-      "validUntil": "2027-12-01",
+      "validUntil": "2027-12-04",
       "status": "todo",
       "completedDates": [
         "2026-11-26",
@@ -1078,17 +1270,25 @@
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-04",
+        "2026-12-06",
+        "2026-12-07"
       ],
       "deletedDates": [],
-      "updated_at": "2026-12-02T13:29:36.496Z",
+      "updated_at": "2026-12-07T10:47:33.414Z",
       "alertSentDates": [
         "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-11-30",
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
       ],
       "label": "",
       "upcomingAlertSentDates": [
@@ -1096,14 +1296,20 @@
         "2026-11-29_s1",
         "2026-11-30_s1",
         "2026-12-01_s1",
-        "2026-12-02_s1"
+        "2026-12-02_s1",
+        "2026-12-03_s1",
+        "2026-12-06_s1",
+        "2026-12-07_s1"
       ],
       "startAlertSentDates": [
         "2026-11-28_s1",
         "2026-11-29_s1",
         "2026-11-30_s1",
         "2026-12-01_s1",
-        "2026-12-02_s1"
+        "2026-12-02_s1",
+        "2026-12-03_s1",
+        "2026-12-06_s1",
+        "2026-12-07_s1"
       ],
       "waReminder": true
     },
@@ -1221,13 +1427,17 @@
       "validUntil": "",
       "status": "todo",
       "completedDates": [
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-07"
       ],
       "deletedDates": [],
-      "updated_at": "2026-11-30T05:24:21.602Z",
+      "updated_at": "2026-12-07T10:47:23.347Z",
       "alertSentDates": [
-        "2026-11-30"
-      ]
+        "2026-11-30",
+        "2026-12-07"
+      ],
+      "cancelledDates": [],
+      "cancellationReasons": {}
     },
     {
       "id": "t-1795792624784",
@@ -1437,8 +1647,8 @@
     "online": true,
     "device": "Samsung Galaxy A10s (SM-A107F)",
     "battery": "88%",
-    "last_sync": "2026-12-02T05:26:57.348Z",
-    "timestamp": 1796189217348
+    "last_sync": "2026-12-08T03:52:26.403Z",
+    "timestamp": 1796701946403
   },
   "sync_signal": {
     "sync_at": "2026-11-28T00:17:33.768Z",

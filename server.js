@@ -618,48 +618,54 @@ Salam hormat,
     }
   }
 
-  // API: Status Perangkat Alarm (Samsung Galaxy A10s via Cloud Heartbeat & ADB)
+  // API: Status Perangkat Alarm (Live ADB terlebih dahulu, lalu fallback Cloud Heartbeat)
   if (pathname === '/api/alarm/device-status' && req.method === 'GET') {
-    const cacheFile = path.join(__dirname, 'data', 'local_cache.json');
-    let cloudOnline = false;
-    let cloudHb = null;
-    if (fs.existsSync(cacheFile)) {
-      try {
-        const localData = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
-        cloudHb = localData.device_heartbeat;
-        if (cloudHb && cloudHb.timestamp && (Date.now() - cloudHb.timestamp < 30 * 60 * 1000)) {
-          cloudOnline = true;
-        }
-      } catch (e) {}
-    }
-
-    if (cloudOnline && cloudHb) {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({
-        online: true,
-        device: cloudHb.device || 'Samsung Galaxy A10s (SM-A107F)',
-        endpoint: 'Cloudflare D1 Real-time Sync',
-        state: 'online',
-        battery: cloudHb.battery || '88%',
-        lastSeen: cloudHb.last_sync || new Date().toISOString()
-      }));
-    }
-
-    // Fallback: periksa ADB lokal jika sedang dicolok USB/port 5555
-    exec('adb -s 127.0.0.1:5555 get-state && adb -s 127.0.0.1:5555 shell dumpsys battery', (err, stdout) => {
+    exec('adb -s 127.0.0.1:5555 get-state && adb -s 127.0.0.1:5555 shell "getprop ro.product.model; getprop ro.build.version.release; dumpsys battery"', { timeout: 4000 }, (err, stdout) => {
       const output = stdout || '';
-      const isOnline = output.includes('device');
-      let batteryLevel = 'Unknown';
-      const m = output.match(/level:\s*(\d+)/);
-      if (m) batteryLevel = m[1] + '%';
+      const isAdbOnline = !err && output.includes('device');
+      if (isAdbOnline) {
+        const lines = output.split('\n').map(s => s.trim()).filter(Boolean);
+        const model = lines[1] || 'SM-A107F';
+        const androidVer = lines[2] || '--';
+        const batMatch = output.match(/level:\s*(\d+)/);
+        const batteryLevel = batMatch ? `${batMatch[1]}%` : '--';
+        const charging = /AC powered:\s*true|USB powered:\s*true|Wireless powered:\s*true/i.test(output);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({
+          online: true,
+          device: `Samsung ${model}`,
+          model,
+          android: androidVer,
+          endpoint: 'ADB 127.0.0.1:5555',
+          state: 'online',
+          battery: batteryLevel,
+          charging,
+          lastSeen: new Date().toISOString()
+        }));
+      }
+
+      const cacheFile = path.join(__dirname, 'data', 'local_cache.json');
+      let cloudHb = null;
+      if (fs.existsSync(cacheFile)) {
+        try {
+          cloudHb = JSON.parse(fs.readFileSync(cacheFile, 'utf8')).device_heartbeat || null;
+        } catch (e) {}
+      }
+      const isFresh = cloudHb && cloudHb.timestamp && (Date.now() - cloudHb.timestamp < 5 * 60 * 1000);
+      const isOnline = !!(isFresh && cloudHb.online !== false);
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({
         online: isOnline,
-        device: 'Samsung Galaxy A10s (SM-A107F)',
-        endpoint: '127.0.0.1:5555',
-        state: isOnline ? 'device' : 'offline',
-        battery: batteryLevel
+        device: cloudHb?.device || 'Perangkat Android',
+        model: cloudHb?.model || '--',
+        android: cloudHb?.android || '--',
+        endpoint: cloudHb?.endpoint || 'Offline',
+        state: isOnline ? 'online' : 'offline',
+        battery: cloudHb?.battery || '--',
+        charging: !!cloudHb?.charging,
+        lastSeen: cloudHb?.last_sync || null
       }));
     });
     return;

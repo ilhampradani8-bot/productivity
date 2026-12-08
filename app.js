@@ -5677,24 +5677,45 @@ Semoga hari Bapak selalu lancar!
   async refreshDeviceStatus() {
     const textEl = document.getElementById("alarm-device-status-text");
     const badgeEl = document.getElementById("alarm-device-status-badge");
+    const dotEl = document.getElementById("alarm-device-status-dot");
+    const modelEl = document.getElementById("alarm-device-model-badge");
+    const titleEl = document.getElementById("alarm-device-title");
+    const metaEl = document.getElementById("alarm-device-meta-text");
     if (!textEl) return;
 
     try {
-      const res = await fetch("/api/alarm/device-status");
+      const res = await fetch(`/api/alarm/device-status?t=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
+      const model = data.model && data.model !== "--" ? data.model : "--";
+      const android = data.android && data.android !== "--" ? `Android ${data.android}` : "";
+      const battery = data.battery && data.battery !== "--" ? `Baterai ${data.battery}${data.charging ? " (Mengisi)" : ""}` : "Baterai --";
+      const lastSeenStr = data.lastSeen
+        ? new Date(data.lastSeen).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " WIB"
+        : "Belum ada sinkron";
+
+      if (modelEl) modelEl.textContent = model;
+      if (titleEl) titleEl.textContent = data.device ? `Kontrol HP • ${data.device}` : "Kontrol & Data HP";
+      if (metaEl) {
+        metaEl.textContent = [android, battery, data.endpoint || "", `Update ${lastSeenStr}`].filter(Boolean).join(" • ");
+      }
+
       if (data && data.online) {
-        textEl.textContent = `${data.device} • ONLINE • Baterai ${data.battery || '100%'}`;
+        textEl.textContent = `ONLINE • ${data.battery || "--"}`;
+        if (dotEl) dotEl.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
         if (badgeEl) {
           badgeEl.className = "px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-mono font-bold flex items-center gap-2";
         }
       } else {
-        textEl.textContent = "Samsung Galaxy A10s • OFFLINE";
+        textEl.textContent = "OFFLINE";
+        if (dotEl) dotEl.className = "w-2.5 h-2.5 rounded-full bg-rose-400";
         if (badgeEl) {
           badgeEl.className = "px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-mono font-bold flex items-center gap-2";
         }
       }
     } catch (e) {
-      textEl.textContent = "Status HP Tidak Terdeteksi";
+      textEl.textContent = "ERROR";
+      if (metaEl) metaEl.textContent = "Gagal mengambil data telemetri perangkat.";
+      if (dotEl) dotEl.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
       if (badgeEl) {
         badgeEl.className = "px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-mono font-bold flex items-center gap-2";
       }

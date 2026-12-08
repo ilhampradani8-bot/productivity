@@ -352,7 +352,7 @@ Salam hormat,
     }
   }
 
-  // 4b. Status Perangkat Alarm (Samsung Galaxy A10s via Cloud Heartbeat)
+  // 4b. Status Perangkat HP (Real-time dari Cloud Heartbeat / ADB Telemetry)
   if (path === "/api/alarm/device-status" && method === "GET") {
     const row = await db.prepare("SELECT value FROM settings WHERE key = 'device_heartbeat'").first();
     let hb = null;
@@ -360,15 +360,39 @@ Salam hormat,
       try { hb = JSON.parse(row.value); } catch {}
     }
     const now = Date.now();
-    const isOnline = hb && hb.timestamp && (now - hb.timestamp < 30 * 60 * 1000);
+    const isFresh = hb && hb.timestamp && (now - hb.timestamp < 5 * 60 * 1000);
+    const isOnline = !!(isFresh && hb.online !== false);
     return jsonResponse({
-      online: !!isOnline,
-      device: hb?.device || "Samsung Galaxy A10s (SM-A107F)",
-      endpoint: "Cloudflare D1 Real-time Sync",
+      online: isOnline,
+      device: hb?.device || "Perangkat Android",
+      model: hb?.model || "--",
+      android: hb?.android || "--",
+      endpoint: hb?.endpoint || "Cloudflare D1",
       state: isOnline ? "online" : "offline",
-      battery: hb?.battery || (isOnline ? "88%" : "Unknown"),
-      lastSeen: hb?.last_sync || "Belum ada heartbeat"
+      battery: hb?.battery || "--",
+      charging: !!hb?.charging,
+      lastSeen: hb?.last_sync || null
     });
+  }
+
+  // 4b-2. Terima Telemetry Live Perangkat HP (dari UTM ADB Watchdog atau Aplikasi HP)
+  if (path === "/api/alarm/heartbeat" && method === "POST") {
+    const body = await request.json().catch(() => ({}));
+    const payload = JSON.stringify({
+      online: body.online !== false,
+      device: body.device || "Perangkat Android",
+      model: body.model || "--",
+      android: body.android || "--",
+      battery: body.battery || "--",
+      charging: !!body.charging,
+      endpoint: body.endpoint || "ADB 127.0.0.1:5555",
+      last_sync: body.last_sync || new Date().toISOString(),
+      timestamp: Date.now()
+    });
+    await db.prepare("INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('device_heartbeat', ?, datetime('now'))")
+      .bind(payload)
+      .run();
+    return jsonResponse({ success: true });
   }
 
   // 4c. Trigger Test Alarm ke HP Samsung via Cloud Edge
@@ -405,14 +429,17 @@ Salam hormat,
     const deviceId = request.headers.get("x-device-id") || request.headers.get("user-agent") || "";
     const isSamsung = (deviceId.includes("Samsung") || deviceId.includes("A10s") || deviceId.includes("SM-A107F") || deviceId.includes("Dalvik"));
     if (isSamsung || request.headers.get("x-device-id")) {
-      const battery = request.headers.get("x-battery-level") || "88%";
-      const hb = JSON.stringify({
+      const batteryHeader = request.headers.get("x-battery-level");
+      const hbObj = {
         online: true,
-        device: "Samsung Galaxy A10s (SM-A107F)",
-        battery: battery,
+        device: request.headers.get("x-device-name") || "Samsung Galaxy A10s",
+        model: request.headers.get("x-device-model") || "SM-A107F",
+        endpoint: "App Sync",
         last_sync: new Date().toISOString(),
         timestamp: Date.now()
-      });
+      };
+      if (batteryHeader) hbObj.battery = batteryHeader;
+      const hb = JSON.stringify(hbObj);
       ctx.waitUntil(db.prepare("INSERT OR REPLACE INTO settings (key, value, updated_at) VALUES ('device_heartbeat', ?, datetime('now'))").bind(hb).run());
     }
 

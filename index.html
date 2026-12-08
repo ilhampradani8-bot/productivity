@@ -534,19 +534,19 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0zM7 3l-4 4m18-4l-4 4"/></svg>
             </div>
             <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-sm sm:text-base font-black tracking-tight text-white font-mono uppercase">Pusat Kontrol & Aturan Alarm HP Samsung A10s</h2>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-[10px] font-mono font-bold">SM-A107F</span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="alarm-device-title" class="text-sm sm:text-base font-black tracking-tight text-white font-mono uppercase">Kontrol &amp; Data HP</h2>
+                <span id="alarm-device-model-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-[10px] font-mono font-bold">--</span>
               </div>
-              <p class="text-xs text-slate-300 mt-0.5">Konfigurasi kapan alarm berdering otomatis di HP Samsung dan sinkronisasi live ke database.</p>
+              <p id="alarm-device-meta-text" class="text-xs text-slate-300 mt-0.5">Memuat telemetri perangkat secara real-time...</p>
             </div>
           </div>
 
           <!-- Status Koneksi Live Perangkat -->
           <div class="flex items-center gap-2 flex-wrap">
             <div id="alarm-device-status-badge" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-mono font-bold flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="alarm-device-status-text">Memeriksa HP Samsung...</span>
+              <span id="alarm-device-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span id="alarm-device-status-text">Memeriksa...</span>
             </div>
             <button onclick="window.app.refreshDeviceStatus()" title="Muat ulang status HP" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 transition-colors cursor-pointer">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
